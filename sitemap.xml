@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://windrunner0707.tech/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/han-shu-shi-bian-cheng-yi-zhong-you-ya-dan-bu-bi-mi-xin-de-bian-cheng-fang-shi/</loc>
+    <loc>https://windrunner0707.tech/post/functional-programming-pragmatic-view/</loc>
     <lastmod>2026-09-25T23:00:24+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -16,7 +16,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/ai-shi-dai-hou-duan-gong-cheng-shi-wei-shi-me-ying-gai-xue-xi-qian-duan/</loc>
+    <loc>https://windrunner0707.tech/post/why-backend-devs-learn-frontend/</loc>
     <lastmod>2026-09-24T00:10:26+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -25,7 +25,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/yin-hang-zai-xian-kai-hu-liu-cheng-jia-gou-she-ji/</loc>
+    <loc>https://windrunner0707.tech/post/bank-online-onboarding-architecture/</loc>
     <lastmod>2026-09-18T23:09:42+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -34,7 +34,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/wan-zhi-pai-ru-men-wu-se-yan-se-lun-yu-ka-pai-mei-xue/</loc>
+    <loc>https://windrunner0707.tech/post/mtg-basics-color-pie/</loc>
     <lastmod>2026-09-20T00:15:00+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -43,7 +43,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/vibe-coding-gong-ju-lian-tan-suo/</loc>
+    <loc>https://windrunner0707.tech/post/vibe-coding-toolchain/</loc>
     <lastmod>2026-09-06T10:38:49+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -52,7 +52,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/yuan-shu-ju-qu-dong-de-duo-zu-hu-erp-saas-chan-pin-jia-gou-she-ji-yu-nan-dian/</loc>
+    <loc>https://windrunner0707.tech/post/metadata-driven-multi-tenant-erp/</loc>
     <lastmod>2026-07-12T00:00:00+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -61,7 +61,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/cong-llm-dao-rag-yi-ge-ben-di-pdf-wen-da-xiang-mu-de-ai-shi-jian/</loc>
+    <loc>https://windrunner0707.tech/post/local-pdf-qa-llm-to-rag/</loc>
     <lastmod>2026-07-12T13:46:01+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -70,7 +70,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/dian-zi-jiao-yi-ku-cun-xi-tong-cong-zheng-pi-yu-liu-dao-tong-yi-ku-cun-jiao-yi-yin-qing/</loc>
+    <loc>https://windrunner0707.tech/post/trading-inventory-engine-retrospective/</loc>
     <lastmod>2026-07-11T18:16:00+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -79,7 +79,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/jin-rong-xiang-mu-zhong-de-gitops-shi-jian-fu-pan/</loc>
+    <loc>https://windrunner0707.tech/post/gitops-in-finance-retrospective/</loc>
     <lastmod>2026-07-12T13:48:56+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -88,7 +88,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/mian-shi-ba-gu-wen-de-shi-ji-ying-yong-wei-fu-wu-jiao-sha-shi-jie-ou/</loc>
+    <loc>https://windrunner0707.tech/post/strangler-fig-microservice-decoupling/</loc>
     <lastmod>2026-07-11T16:50:35+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -97,16 +97,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/kubernetes-ji-chu-zu-jian-xiang-jie/</loc>
-    <lastmod>2026-07-11T17:35:46+08:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://windrunner0707.tech/post-images/kubernetes-ji-chu-zu-jian-xiang-jie.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://windrunner0707.tech/post/api-led-jia-gou-jie-xi-cong-li-nian-dao-shi-jian/</loc>
+    <loc>https://windrunner0707.tech/post/api-led-architecture/</loc>
     <lastmod>2026-07-11T17:35:56+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -115,7 +106,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/api-xue-xi-lu-xian-tu-quan-jie-xi-cong-ru-men-dao-jin-jie/</loc>
+    <loc>https://windrunner0707.tech/post/api-learning-roadmap/</loc>
     <lastmod>2026-07-11T18:24:11+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -124,7 +115,16 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/fan-yi-jie-kai-shu-ju-ku-suo-yin-de-shen-mi-mian-sha-suo-yin-lei-xing-yu-yong-li/</loc>
+    <loc>https://windrunner0707.tech/post/kubernetes-core-components/</loc>
+    <lastmod>2026-07-11T17:35:46+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://windrunner0707.tech/post-images/kubernetes-ji-chu-zu-jian-xiang-jie.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://windrunner0707.tech/post/database-index-types-and-use-cases/</loc>
     <lastmod>2026-07-05T15:29:17+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -133,8 +133,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/yi-bei-shou-chong-ka-pei-de-lu-cheng-cong-li-shi-ji-fa-dao-dou-zi-de-ling-hun/</loc>
-    <lastmod>2026-07-12T13:49:31+08:00</lastmod>
+    <loc>https://windrunner0707.tech/post/pour-over-coffee-basics/</loc>
+    <lastmod>2026-12-07T22:07:00+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -142,7 +142,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/a-li-yun-k3sgithub-action-da-jian-kai-fa-huan-jing/</loc>
+    <loc>https://windrunner0707.tech/post/aliyun-k3s-github-actions-setup/</loc>
     <lastmod>2026-07-12T00:00:00+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -151,7 +151,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/cong-yi-bi-shua-qia-jiao-yi-chu-fa-shou-dan-yin-hang-ye-wu-xi-tong-xiang-mu-fu-pan/</loc>
+    <loc>https://windrunner0707.tech/post/acquiring-bank-system-retrospective/</loc>
     <lastmod>2026-07-11T17:15:06+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -160,7 +160,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/spring-bean-zhu-ru-xun-huan-yi-lai-yu-gou-zao-qi-zhu-ru-zui-jia-shi-jian/</loc>
+    <loc>https://windrunner0707.tech/post/spring-bean-circular-dependency/</loc>
     <lastmod>2026-07-05T15:29:33+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -169,7 +169,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/clean-gitrang-dai-ma-ban-ben-kong-zhi-geng-qing-xi-geng-gao-xiao-de-shi-jian-zhi-nan/</loc>
+    <loc>https://windrunner0707.tech/post/clean-git-guide/</loc>
     <lastmod>2026-09-06T22:36:44+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -178,7 +178,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/quan-wu-ding-zhi-cong-ban-cai-dao-bao-jia-de-yi-ci-gong-ke/</loc>
+    <loc>https://windrunner0707.tech/post/custom-cabinetry-buying-guide/</loc>
     <lastmod>2026-09-25T22:29:12+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -187,7 +187,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/lu-you-qi-li-mian-de-yi-xie-ru-men-gai-nian/</loc>
+    <loc>https://windrunner0707.tech/post/home-router-basics/</loc>
     <lastmod>2026-09-25T22:27:44+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -205,7 +205,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/mian-shi-ba-gu-wen-xian-shang-wen-ti-pai-cha/</loc>
+    <loc>https://windrunner0707.tech/post/production-troubleshooting-notes/</loc>
     <lastmod>2026-09-25T22:26:44+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -214,7 +214,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/mian-shi-ba-gu-wen-shu-ju-ku-shi-wu-ge-chi-ji-bie/</loc>
+    <loc>https://windrunner0707.tech/post/database-transactions-isolation-levels/</loc>
     <lastmod>2026-09-25T22:26:29+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -223,7 +223,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/mian-shi-ba-gu-wen-si-suo/</loc>
+    <loc>https://windrunner0707.tech/post/deadlock-fundamentals/</loc>
     <lastmod>2026-09-25T22:26:16+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -232,7 +232,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://windrunner0707.tech/post/typescript-xue-xi-lu-xian-cong-ji-chu-lei-xing-dao-fan-xing-yu-mo-kuai/</loc>
+    <loc>https://windrunner0707.tech/post/typescript-learning-roadmap/</loc>
     <lastmod>2026-07-12T00:22:54+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -242,199 +242,199 @@
   </url>
   <url>
     <loc>https://windrunner0707.tech/post/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/memos/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tags/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/archives/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/git/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/github/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/kubernetes/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/spring/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/shou-chong-ka-fei/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/shu-ju-ku/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/a-li-yun/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/mian-shi-ba-gu-wen/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/wei-fu-wu/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/jia-gou-she-ji/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/zhi-fu/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/api/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/ci-cd/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/yun-yuan-sheng/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/fen-bu-shi-xi-tong/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/xing-neng-you-hua/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/java/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/lu-you-qi/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/typescript/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/riichi-mahjong/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/ren-gong-zhi-neng/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/rag/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/quan-wu-ding-zhi/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/wan-zhi-pai/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/tag/han-shu-shi-bian-cheng/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/categories/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/category/tech/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/category/life/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://windrunner0707.tech/links/</loc>
-    <lastmod>2026-12-07T17:12:43+08:00</lastmod>
+    <lastmod>2026-12-07T22:19:02+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
