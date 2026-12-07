@@ -129,27 +129,188 @@
   padding: 14px 18px;
   color: var(--color-text-primary);
   font-weight: 600;
+  font-size: 14px;
   cursor: pointer;
 }
 
 .article-toc__list {
   display: grid;
-  gap: 8px;
-  padding: 0 18px 18px;
+  gap: 6px;
+  padding: 0 18px 16px;
 }
 
 .article-toc__item--h3 {
-  padding-left: 18px;
+  padding-left: 14px;
 }
 
 .article-toc__link {
+  display: block;
   color: var(--color-text-secondary);
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.5;
+  padding: 2px 0;
+  transition: color var(--transition-fast);
 }
 
-.article-toc__link:hover {
+.article-toc__link:hover,
+.article-toc__link.is-active {
   color: var(--color-accent-hover);
+}
+
+.article-toc__link.is-active {
+  font-weight: 500;
+}
+
+@media (min-width: 1280px) {
+  .article-container.has-toc {
+    max-width: 1020px;
+  }
+
+  .article-container.has-toc .article-header,
+  .article-container.has-toc .article-feature,
+  .article-container.has-toc .post-nav,
+  .article-container.has-toc .comments-section {
+    max-width: var(--content-width);
+  }
+
+  .article-container.has-toc .article-body {
+    display: grid;
+    grid-template-columns: minmax(0, var(--content-width)) 220px;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .article-container.has-toc .article-content {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .article-container.has-toc .article-toc {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: calc(var(--top-bar-height) + 32px);
+    max-height: calc(100vh - var(--top-bar-height) - 64px);
+    overflow-y: auto;
+    margin: 0;
+    border: none;
+    border-left: 1px solid var(--color-border);
+    border-radius: 0;
+    background: transparent;
+    padding-left: 16px;
+  }
+
+  .article-container.has-toc .article-toc__summary {
+    padding: 0 0 10px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+    list-style: none;
+  }
+
+  .article-container.has-toc .article-toc__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .article-container.has-toc .article-toc__list {
+    padding: 0;
+    gap: 5px;
+  }
+
+  .article-container.has-toc .article-toc__link {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+}
+
+/* ── Code Block Wrapper & Copy Button ── */
+.code-block {
+  position: relative;
+  margin: 1.5em 0;
+}
+
+.code-block pre {
+  margin: 0;
+}
+
+.code-copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  padding: 4px 10px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.code-block:hover .code-copy-btn,
+.code-copy-btn:focus-visible,
+.code-copy-btn.is-copied {
+  opacity: 1;
+}
+
+.code-copy-btn:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-hover);
+}
+
+.code-copy-btn.is-copied {
+  color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+@media (hover: none) {
+  .code-copy-btn {
+    opacity: 0.85;
+  }
+}
+
+/* ── Back to Top Button ── */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 28px;
+  z-index: 900;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+@media (max-width: 768px) {
+  .back-to-top {
+    right: 16px;
+    bottom: 20px;
+  }
 }
 
 .article-content h4 {

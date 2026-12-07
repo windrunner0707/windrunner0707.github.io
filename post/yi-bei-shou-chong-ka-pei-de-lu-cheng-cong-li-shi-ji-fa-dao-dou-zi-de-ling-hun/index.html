@@ -12,7 +12,7 @@
     display: flex;
     align-items: center;
     height: auto;
-    min-height: 260px;
+    min-height: 0;
     background-color: var(--color-bg);
   }
   .hero-section--text .hero-content {
@@ -20,7 +20,7 @@
     inset: auto;
     transform: none;
     margin: 0 auto;
-    padding: 64px 24px;
+    padding: 36px 24px 28px;
   }
   .hero-section--text .hero-title {
     color: var(--color-text-primary);
@@ -30,10 +30,10 @@
   }
   @media (max-width: 768px) {
     .hero-section--text {
-      min-height: 220px;
+      min-height: 0;
     }
     .hero-section--text .hero-content {
-      padding: 48px 16px;
+      padding: 28px 16px 22px;
     }
   }
 </style>
@@ -49,10 +49,12 @@
 
 
 <style>
-  :root { --color-accent-hover: #FFFF00; }
+  :root {
+    --color-accent-hover: #2563eb;
+    --color-accent-hover: color-mix(in srgb, #2563eb 72%, #ffffff);
+  }
   :root.theme-light {
-    --color-accent-hover: #765800;
-    --color-accent-hover: color-mix(in srgb, #FFFF00 45%, #000000);
+    --color-accent-hover: #2563eb;
   }
 </style>
 
@@ -111,8 +113,6 @@
       <nav class="top-bar__nav" id="sectionBar">
         
         
-        <a class="nav-item" href="/">首页</a>
-        
         <a class="nav-item" href="/category/tech/">技术</a>
         
         <a class="nav-item" href="/category/life/">生活</a>
@@ -121,10 +121,6 @@
         
         <a class="nav-item" href="/archives">归档</a>
         
-        <a class="nav-item" href="/tags">标签</a>
-        
-        <a class="nav-item" href="/links">友链</a>
-        
         <a class="nav-item" href="/post/about">关于</a>
         
         
@@ -132,13 +128,16 @@
 
       
       <div class="top-bar__right">
-        <button class="btn-icon btn-search search-btn" id="btnSearch" type="button" aria-label="搜索">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        
+        <button class="btn-icon btn-search search-btn" id="btnSearch" type="button" aria-label="搜索 (⌘K 或 /)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
+          <kbd class="search-btn__kbd" aria-hidden="true">⌘K</kbd>
         </button>
+        
         <button class="btn-icon theme-toggle theme-toggle-sun" id="themeToggleSun" type="button"
           aria-label="切换到浅色模式">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -190,6 +189,25 @@
         nav.classList.remove('top-bar__nav--open');
         if (hamburger) hamburger.classList.remove('is-active');
       });
+    });
+  }
+
+  if (nav) {
+    var normPath = function(p){
+      if (!p) return '/';
+      p = p.replace(/\/+$/, '');
+      return p || '/';
+    };
+    var current = normPath(window.location.pathname);
+    nav.querySelectorAll('.nav-item').forEach(function(item){
+      try {
+        var target = normPath(new URL(item.getAttribute('href'), window.location.origin).pathname);
+        var isActive = target === '/' ? current === '/' : (current === target || current.indexOf(target + '/') === 0);
+        if (isActive) {
+          item.classList.add('nav-item--active');
+          item.setAttribute('aria-current', 'page');
+        }
+      } catch (e) {}
     });
   }
 
@@ -248,15 +266,16 @@
   </div>
   
 
-  <nav class="article-toc" id="articleToc" aria-label="文章目录" hidden>
-    <details class="article-toc__details">
-      <summary class="article-toc__summary">文章目录</summary>
-      <ol class="article-toc__list" id="articleTocList"></ol>
-    </details>
-  </nav>
+  <div class="article-body">
+    <nav class="article-toc" id="articleToc" aria-label="文章目录" hidden>
+      <details class="article-toc__details">
+        <summary class="article-toc__summary">文章目录</summary>
+        <ol class="article-toc__list" id="articleTocList"></ol>
+      </details>
+    </nav>
 
-  <div class="article-content">
-    <p>第一次接触手冲时，我以为它不过是把热水倒在咖啡粉上。自己冲了几次，才发现研磨粗细、水温和注水速度稍有变化，杯里的味道就会不同。</p>
+    <div class="article-content">
+      <p>第一次接触手冲时，我以为它不过是把热水倒在咖啡粉上。自己冲了几次，才发现研磨粗细、水温和注水速度稍有变化，杯里的味道就会不同。</p>
 <p>这篇文章从手冲的由来讲起，再分享一套容易上手的冲煮方法，以及几种常见产区的风味。器具不必一步到位，先把手边的一包豆子冲明白更重要。</p>
 <h2 id="heading">一、手冲咖啡是怎么来的</h2>
 <p>现代纸滤咖啡通常从 1908 年讲起。德国人梅丽塔·本茨（Melitta Bentz）不喜欢杯底残留的咖啡渣，于是用打孔的黄铜杯和吸墨纸过滤咖啡。同年，她为这套方法申请了专利，并创办了 Melitta 公司。</p>
@@ -339,6 +358,7 @@
 <p>器具买得多，不会自动让咖啡变好喝；照搬别人的参数，也未必适合手里这包豆子。更靠谱的方法是记住喝到的味道，再对应调整：觉得酸，就试着磨细一点；觉得苦涩，就降一点水温或把研磨调粗。</p>
 <p>先从 15 克豆、240 克水开始。冲完趁热喝一口，放凉后再喝一口，把差别记下来。下一杯只改一个地方，这就够了。</p>
 <!-- more -->
+    </div>
   </div>
 
   
@@ -401,8 +421,6 @@
     
     <nav class="footer-nav" aria-label="页脚导航">
       
-      <a class="footer-nav__link" href="/">首页</a>
-      
       <a class="footer-nav__link" href="/category/tech/">技术</a>
       
       <a class="footer-nav__link" href="/category/life/">生活</a>
@@ -411,12 +429,10 @@
       
       <a class="footer-nav__link" href="/archives">归档</a>
       
-      <a class="footer-nav__link" href="/tags">标签</a>
-      
-      <a class="footer-nav__link" href="/links">友链</a>
-      
       <a class="footer-nav__link" href="/post/about">关于</a>
       
+      <a class="footer-nav__link" href="/tags">标签</a>
+      <a class="footer-nav__link" href="/links">友链</a>
     </nav>
     
 

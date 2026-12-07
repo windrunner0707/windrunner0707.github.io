@@ -211,13 +211,13 @@ input,
    ============================================================================ */
 
 ::selection {
-  background-color: #ffff00;
-  color: #000000;
+  background-color: var(--color-accent-hover);
+  color: #ffffff;
 }
 
 ::-moz-selection {
-  background-color: #ffff00;
-  color: #000000;
+  background-color: var(--color-accent-hover);
+  color: #ffffff;
 }
 
 

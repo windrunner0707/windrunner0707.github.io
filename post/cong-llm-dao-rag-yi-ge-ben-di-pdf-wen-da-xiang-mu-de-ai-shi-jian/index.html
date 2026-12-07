@@ -12,7 +12,7 @@
     display: flex;
     align-items: center;
     height: auto;
-    min-height: 260px;
+    min-height: 0;
     background-color: var(--color-bg);
   }
   .hero-section--text .hero-content {
@@ -20,7 +20,7 @@
     inset: auto;
     transform: none;
     margin: 0 auto;
-    padding: 64px 24px;
+    padding: 36px 24px 28px;
   }
   .hero-section--text .hero-title {
     color: var(--color-text-primary);
@@ -30,10 +30,10 @@
   }
   @media (max-width: 768px) {
     .hero-section--text {
-      min-height: 220px;
+      min-height: 0;
     }
     .hero-section--text .hero-content {
-      padding: 48px 16px;
+      padding: 28px 16px 22px;
     }
   }
 </style>
@@ -49,10 +49,12 @@
 
 
 <style>
-  :root { --color-accent-hover: #FFFF00; }
+  :root {
+    --color-accent-hover: #2563eb;
+    --color-accent-hover: color-mix(in srgb, #2563eb 72%, #ffffff);
+  }
   :root.theme-light {
-    --color-accent-hover: #765800;
-    --color-accent-hover: color-mix(in srgb, #FFFF00 45%, #000000);
+    --color-accent-hover: #2563eb;
   }
 </style>
 
@@ -111,8 +113,6 @@
       <nav class="top-bar__nav" id="sectionBar">
         
         
-        <a class="nav-item" href="/">首页</a>
-        
         <a class="nav-item" href="/category/tech/">技术</a>
         
         <a class="nav-item" href="/category/life/">生活</a>
@@ -121,10 +121,6 @@
         
         <a class="nav-item" href="/archives">归档</a>
         
-        <a class="nav-item" href="/tags">标签</a>
-        
-        <a class="nav-item" href="/links">友链</a>
-        
         <a class="nav-item" href="/post/about">关于</a>
         
         
@@ -132,13 +128,16 @@
 
       
       <div class="top-bar__right">
-        <button class="btn-icon btn-search search-btn" id="btnSearch" type="button" aria-label="搜索">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        
+        <button class="btn-icon btn-search search-btn" id="btnSearch" type="button" aria-label="搜索 (⌘K 或 /)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
+          <kbd class="search-btn__kbd" aria-hidden="true">⌘K</kbd>
         </button>
+        
         <button class="btn-icon theme-toggle theme-toggle-sun" id="themeToggleSun" type="button"
           aria-label="切换到浅色模式">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -190,6 +189,25 @@
         nav.classList.remove('top-bar__nav--open');
         if (hamburger) hamburger.classList.remove('is-active');
       });
+    });
+  }
+
+  if (nav) {
+    var normPath = function(p){
+      if (!p) return '/';
+      p = p.replace(/\/+$/, '');
+      return p || '/';
+    };
+    var current = normPath(window.location.pathname);
+    nav.querySelectorAll('.nav-item').forEach(function(item){
+      try {
+        var target = normPath(new URL(item.getAttribute('href'), window.location.origin).pathname);
+        var isActive = target === '/' ? current === '/' : (current === target || current.indexOf(target + '/') === 0);
+        if (isActive) {
+          item.classList.add('nav-item--active');
+          item.setAttribute('aria-current', 'page');
+        }
+      } catch (e) {}
     });
   }
 
@@ -252,15 +270,16 @@
   </div>
   
 
-  <nav class="article-toc" id="articleToc" aria-label="文章目录" hidden>
-    <details class="article-toc__details">
-      <summary class="article-toc__summary">文章目录</summary>
-      <ol class="article-toc__list" id="articleTocList"></ol>
-    </details>
-  </nav>
+  <div class="article-body">
+    <nav class="article-toc" id="articleToc" aria-label="文章目录" hidden>
+      <details class="article-toc__details">
+        <summary class="article-toc__summary">文章目录</summary>
+        <ol class="article-toc__list" id="articleTocList"></ol>
+      </details>
+    </nav>
 
-  <div class="article-content">
-    <p>最近我做了一个本地 PDF 问答 Demo：上传一本电子书，系统提取内容并建立知识库；在页面中选中这本书后，就可以针对书里的内容提问。模型、数据库和应用都运行在本机，不依赖云端 AI 服务。完整项目代码已经上传到 GitHub：<a href="https://github.com/windrunner0707/ai-tooling">windrunner0707/ai-tooling</a>。</p>
+    <div class="article-content">
+      <p>最近我做了一个本地 PDF 问答 Demo：上传一本电子书，系统提取内容并建立知识库；在页面中选中这本书后，就可以针对书里的内容提问。模型、数据库和应用都运行在本机，不依赖云端 AI 服务。完整项目代码已经上传到 GitHub：<a href="https://github.com/windrunner0707/ai-tooling">windrunner0707/ai-tooling</a>。</p>
 <p>这个项目不大，却把几个常见的 AI 概念放进了一条实际链路：LLM、Prompt、Embedding、向量数据库、LiteLLM 和 RAG。单独记住名词并不难，动手时更需要弄清每个组件负责什么、数据怎样流动，以及怎样减少模型一本正经地“编答案”。</p>
 <p>本文不追求搭建一个生产级 AI 平台，而是结合项目中的实际代码，记录我从“调用模型”到“让模型基于本地资料回答”的一次简单实践。</p>
 <!-- more -->
@@ -444,6 +463,7 @@ npm run dev
 <p>这个 Demo 做完后，这些缩写终于连到了一起。LLM 负责理解和生成语言，Prompt 描述任务，Embedding 把语义变成可检索的向量，pgvector 保存并搜索向量，LiteLLM 提供统一的模型入口。一次 RAG 问答会经过文档提取、切分、向量检索、Prompt 组装和模型生成，每层都会影响最后的回答。</p>
 <p>我会先保留这个本地、可观察的小闭环，再逐步加入评估、监控和安全控制。一开始就堆上大量 AI 框架，反而容易看不清答案究竟是在哪一层变坏的。</p>
 
+    </div>
   </div>
 
   
@@ -506,8 +526,6 @@ npm run dev
     
     <nav class="footer-nav" aria-label="页脚导航">
       
-      <a class="footer-nav__link" href="/">首页</a>
-      
       <a class="footer-nav__link" href="/category/tech/">技术</a>
       
       <a class="footer-nav__link" href="/category/life/">生活</a>
@@ -516,12 +534,10 @@ npm run dev
       
       <a class="footer-nav__link" href="/archives">归档</a>
       
-      <a class="footer-nav__link" href="/tags">标签</a>
-      
-      <a class="footer-nav__link" href="/links">友链</a>
-      
       <a class="footer-nav__link" href="/post/about">关于</a>
       
+      <a class="footer-nav__link" href="/tags">标签</a>
+      <a class="footer-nav__link" href="/links">友链</a>
     </nav>
     
 

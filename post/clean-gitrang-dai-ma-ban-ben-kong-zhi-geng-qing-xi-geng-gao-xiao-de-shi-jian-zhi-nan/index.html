@@ -12,7 +12,7 @@
     display: flex;
     align-items: center;
     height: auto;
-    min-height: 260px;
+    min-height: 0;
     background-color: var(--color-bg);
   }
   .hero-section--text .hero-content {
@@ -20,7 +20,7 @@
     inset: auto;
     transform: none;
     margin: 0 auto;
-    padding: 64px 24px;
+    padding: 36px 24px 28px;
   }
   .hero-section--text .hero-title {
     color: var(--color-text-primary);
@@ -30,10 +30,10 @@
   }
   @media (max-width: 768px) {
     .hero-section--text {
-      min-height: 220px;
+      min-height: 0;
     }
     .hero-section--text .hero-content {
-      padding: 48px 16px;
+      padding: 28px 16px 22px;
     }
   }
 </style>
@@ -49,10 +49,12 @@
 
 
 <style>
-  :root { --color-accent-hover: #FFFF00; }
+  :root {
+    --color-accent-hover: #2563eb;
+    --color-accent-hover: color-mix(in srgb, #2563eb 72%, #ffffff);
+  }
   :root.theme-light {
-    --color-accent-hover: #765800;
-    --color-accent-hover: color-mix(in srgb, #FFFF00 45%, #000000);
+    --color-accent-hover: #2563eb;
   }
 </style>
 
@@ -111,8 +113,6 @@
       <nav class="top-bar__nav" id="sectionBar">
         
         
-        <a class="nav-item" href="/">首页</a>
-        
         <a class="nav-item" href="/category/tech/">技术</a>
         
         <a class="nav-item" href="/category/life/">生活</a>
@@ -121,10 +121,6 @@
         
         <a class="nav-item" href="/archives">归档</a>
         
-        <a class="nav-item" href="/tags">标签</a>
-        
-        <a class="nav-item" href="/links">友链</a>
-        
         <a class="nav-item" href="/post/about">关于</a>
         
         
@@ -132,13 +128,16 @@
 
       
       <div class="top-bar__right">
-        <button class="btn-icon btn-search search-btn" id="btnSearch" type="button" aria-label="搜索">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        
+        <button class="btn-icon btn-search search-btn" id="btnSearch" type="button" aria-label="搜索 (⌘K 或 /)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
+          <kbd class="search-btn__kbd" aria-hidden="true">⌘K</kbd>
         </button>
+        
         <button class="btn-icon theme-toggle theme-toggle-sun" id="themeToggleSun" type="button"
           aria-label="切换到浅色模式">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -190,6 +189,25 @@
         nav.classList.remove('top-bar__nav--open');
         if (hamburger) hamburger.classList.remove('is-active');
       });
+    });
+  }
+
+  if (nav) {
+    var normPath = function(p){
+      if (!p) return '/';
+      p = p.replace(/\/+$/, '');
+      return p || '/';
+    };
+    var current = normPath(window.location.pathname);
+    nav.querySelectorAll('.nav-item').forEach(function(item){
+      try {
+        var target = normPath(new URL(item.getAttribute('href'), window.location.origin).pathname);
+        var isActive = target === '/' ? current === '/' : (current === target || current.indexOf(target + '/') === 0);
+        if (isActive) {
+          item.classList.add('nav-item--active');
+          item.setAttribute('aria-current', 'page');
+        }
+      } catch (e) {}
     });
   }
 
@@ -248,15 +266,16 @@
   </div>
   
 
-  <nav class="article-toc" id="articleToc" aria-label="文章目录" hidden>
-    <details class="article-toc__details">
-      <summary class="article-toc__summary">文章目录</summary>
-      <ol class="article-toc__list" id="articleTocList"></ol>
-    </details>
-  </nav>
+  <div class="article-body">
+    <nav class="article-toc" id="articleToc" aria-label="文章目录" hidden>
+      <details class="article-toc__details">
+        <summary class="article-toc__summary">文章目录</summary>
+        <ol class="article-toc__list" id="articleTocList"></ol>
+      </details>
+    </nav>
 
-  <div class="article-content">
-    <h2 id="heading">概述</h2>
+    <div class="article-content">
+      <h2 id="heading">概述</h2>
 <p>Git 历史一旦混入大量 <code>fix</code>、临时提交和无意义的合并记录，代码审查与问题回溯都会变慢。本文整理提交、分支、冲突、补丁和 Git Hooks 的常用做法，并补充对应的 IDEA 操作。涉及重写历史的命令，使用前要先确认提交是否已经共享。</p>
 <h2 id="heading-1">提交历史优化</h2>
 <p>好的提交历史应让人看出每次改动解决了什么问题。<code>rebase</code>、<code>commit --amend</code> 和 squash 可以整理本地提交，但都会改写提交哈希；已经推送且被他人使用的分支不要随意重写。</p>
@@ -514,6 +533,7 @@ exec mvn test
 <p>Clean Git 的目标很朴素：后来的人能容易审查、定位和撤销改动。团队可以先统一提交粒度、分支命名和合并策略，碰到重复冲突或漏跑检查时，再引入 <code>rerere</code>、Hooks 或自动化。</p>
 <p>一开始就写下十几条规范，却没有工具帮忙执行，这些规范很快就会变成另一份没人看的文档。</p>
 <!-- more -->
+    </div>
   </div>
 
   
@@ -576,8 +596,6 @@ exec mvn test
     
     <nav class="footer-nav" aria-label="页脚导航">
       
-      <a class="footer-nav__link" href="/">首页</a>
-      
       <a class="footer-nav__link" href="/category/tech/">技术</a>
       
       <a class="footer-nav__link" href="/category/life/">生活</a>
@@ -586,12 +604,10 @@ exec mvn test
       
       <a class="footer-nav__link" href="/archives">归档</a>
       
-      <a class="footer-nav__link" href="/tags">标签</a>
-      
-      <a class="footer-nav__link" href="/links">友链</a>
-      
       <a class="footer-nav__link" href="/post/about">关于</a>
       
+      <a class="footer-nav__link" href="/tags">标签</a>
+      <a class="footer-nav__link" href="/links">友链</a>
     </nav>
     
 

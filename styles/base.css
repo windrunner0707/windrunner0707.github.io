@@ -33,7 +33,7 @@
 
   /* ── Layout ── */
   --max-width: 1200px;
-  --content-width: 900px;
+  --content-width: 740px;
   --sidebar-width: 280px;
   --grid-gap: 48px;
 
@@ -204,7 +204,7 @@ body {
 }
 
 .hero-section + .container {
-  margin-top: 40px;
+  margin-top: 28px;
 }
 
 /* ── Meta text ── */
@@ -253,7 +253,7 @@ body {
   --color-text-muted: #737373;
   --color-text-body: #222222;
   --color-accent: #1f1f1f;
-  --color-accent-hover: #765800;
+  --color-accent-hover: #2563eb;
   --color-badge-gold: #b88a00;
 }
 
@@ -270,8 +270,8 @@ body {
 }
 
 .theme-light mark {
-  background-color: rgba(255, 235, 59, 0.45);
-  color: #6a5200;
+  background-color: rgba(37, 99, 235, 0.14);
+  color: #1d4ed8;
 }
 
 /* 文章内容：blockquote / 行内代码 在浅色下需要单独处理硬编码颜色 */
@@ -298,8 +298,8 @@ body {
 }
 
 .theme-light .search-result-item__tag--hit {
-  color: #6a5200;
-  background: rgba(255, 235, 59, 0.45);
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.12);
 }
 
 .theme-light .search-result-item__date {

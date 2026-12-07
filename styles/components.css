@@ -12,10 +12,10 @@
   display: flex;
   align-items: center;
   height: auto;
-  min-height: 260px;
+  min-height: 0;
   border-bottom: 1px solid var(--color-border);
   background:
-    radial-gradient(circle at 82% 20%, rgba(84, 103, 94, 0.28), transparent 34%),
+    radial-gradient(circle at 82% 20%, rgba(37, 99, 235, 0.12), transparent 36%),
     var(--color-bg);
 }
 
@@ -25,18 +25,18 @@
   left: auto;
   transform: none;
   margin: 0 auto;
-  padding: 64px 24px;
+  padding: 36px 24px 28px;
 }
 
 .hero-section--text .hero-title {
   max-width: 760px;
-  font-size: 2.5rem;
+  font-size: 2rem;
   color: var(--color-text-primary);
 }
 
 .hero-section--text .hero-subtitle {
   max-width: 760px;
-  font-size: 16px;
+  font-size: 15px;
   color: var(--color-text-secondary);
 }
 

@@ -309,11 +309,20 @@
       });
     }
 
-    // Open: Cmd+K / Ctrl+K
+    // Open: Cmd+K / Ctrl+K or '/' (outside editable fields)
     document.addEventListener('keydown', function (e) {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      if ((e.metaKey || e.ctrlKey) && e.key && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         ensureData(openSearch);
+        return;
+      }
+      if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+        var isEditable = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+        if (!isEditable && overlay.getAttribute('aria-hidden') === 'true') {
+          e.preventDefault();
+          ensureData(openSearch);
+        }
       }
     });
 

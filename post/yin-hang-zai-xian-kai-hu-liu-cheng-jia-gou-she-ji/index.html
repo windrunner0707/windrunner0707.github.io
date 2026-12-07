@@ -12,7 +12,7 @@
     display: flex;
     align-items: center;
     height: auto;
-    min-height: 260px;
+    min-height: 0;
     background-color: var(--color-bg);
   }
   .hero-section--text .hero-content {
@@ -20,7 +20,7 @@
     inset: auto;
     transform: none;
     margin: 0 auto;
-    padding: 64px 24px;
+    padding: 36px 24px 28px;
   }
   .hero-section--text .hero-title {
     color: var(--color-text-primary);
@@ -30,10 +30,10 @@
   }
   @media (max-width: 768px) {
     .hero-section--text {
-      min-height: 220px;
+      min-height: 0;
     }
     .hero-section--text .hero-content {
-      padding: 48px 16px;
+      padding: 28px 16px 22px;
     }
   }
 </style>
@@ -49,10 +49,12 @@
 
 
 <style>
-  :root { --color-accent-hover: #FFFF00; }
+  :root {
+    --color-accent-hover: #2563eb;
+    --color-accent-hover: color-mix(in srgb, #2563eb 72%, #ffffff);
+  }
   :root.theme-light {
-    --color-accent-hover: #765800;
-    --color-accent-hover: color-mix(in srgb, #FFFF00 45%, #000000);
+    --color-accent-hover: #2563eb;
   }
 </style>
 
@@ -111,8 +113,6 @@
       <nav class="top-bar__nav" id="sectionBar">
         
         
-        <a class="nav-item" href="/">首页</a>
-        
         <a class="nav-item" href="/category/tech/">技术</a>
         
         <a class="nav-item" href="/category/life/">生活</a>
@@ -121,10 +121,6 @@
         
         <a class="nav-item" href="/archives">归档</a>
         
-        <a class="nav-item" href="/tags">标签</a>
-        
-        <a class="nav-item" href="/links">友链</a>
-        
         <a class="nav-item" href="/post/about">关于</a>
         
         
@@ -132,13 +128,16 @@
 
       
       <div class="top-bar__right">
-        <button class="btn-icon btn-search search-btn" id="btnSearch" type="button" aria-label="搜索">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        
+        <button class="btn-icon btn-search search-btn" id="btnSearch" type="button" aria-label="搜索 (⌘K 或 /)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
+          <kbd class="search-btn__kbd" aria-hidden="true">⌘K</kbd>
         </button>
+        
         <button class="btn-icon theme-toggle theme-toggle-sun" id="themeToggleSun" type="button"
           aria-label="切换到浅色模式">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -190,6 +189,25 @@
         nav.classList.remove('top-bar__nav--open');
         if (hamburger) hamburger.classList.remove('is-active');
       });
+    });
+  }
+
+  if (nav) {
+    var normPath = function(p){
+      if (!p) return '/';
+      p = p.replace(/\/+$/, '');
+      return p || '/';
+    };
+    var current = normPath(window.location.pathname);
+    nav.querySelectorAll('.nav-item').forEach(function(item){
+      try {
+        var target = normPath(new URL(item.getAttribute('href'), window.location.origin).pathname);
+        var isActive = target === '/' ? current === '/' : (current === target || current.indexOf(target + '/') === 0);
+        if (isActive) {
+          item.classList.add('nav-item--active');
+          item.setAttribute('aria-current', 'page');
+        }
+      } catch (e) {}
     });
   }
 
@@ -252,15 +270,16 @@
   </div>
   
 
-  <nav class="article-toc" id="articleToc" aria-label="文章目录" hidden>
-    <details class="article-toc__details">
-      <summary class="article-toc__summary">文章目录</summary>
-      <ol class="article-toc__list" id="articleTocList"></ol>
-    </details>
-  </nav>
+  <div class="article-body">
+    <nav class="article-toc" id="articleToc" aria-label="文章目录" hidden>
+      <details class="article-toc__details">
+        <summary class="article-toc__summary">文章目录</summary>
+        <ol class="article-toc__list" id="articleTocList"></ol>
+      </details>
+    </nav>
 
-  <div class="article-content">
-    <p>在线开户不是一条同步接口：用户可以在 Web 或 Mobile 上分多次填资料，身份核验和风控又依赖外部系统，最终的账户开立还必须防止重复。若把这些动作塞进一次 HTTP 请求，超时、重复提交和外部依赖抖动很快会让流程失控。</p>
+    <div class="article-content">
+      <p>在线开户不是一条同步接口：用户可以在 Web 或 Mobile 上分多次填资料，身份核验和风控又依赖外部系统，最终的账户开立还必须防止重复。若把这些动作塞进一次 HTTP 请求，超时、重复提交和外部依赖抖动很快会让流程失控。</p>
 <p>本文设计一套以 Java、MongoDB 和 AWS Step Functions Standard 为主的参考实现。EAPI（Experience API）面向 Web 和 Mobile 提供接口；开户服务在用户提交前管理资料采集和首轮核验，提交后启动云工作流，完成后续检查、决策、核心开户和网银激活。每次申请以 <code>application</code> 持久化。文中规则用于说明设计，具体检查项由产品和适用政策决定。</p>
 <!-- more -->
 <h2 id="heading">一、目标与边界</h2>
@@ -537,6 +556,7 @@ public TransitionResult transition(TransitionCommand cmd) {
 <p>如果这三份记录对不上，再多中间件也只会让排查路径更长。</p>
 <p>当这些基础能力具备后，新增一项检查通常只是扩展 <code>checks</code>、任务和迁移规则，而不需要重写整个开户接口。这也是把开户建模为长期运行的业务流程，而不是“一次提交表单”的价值所在。</p>
 
+    </div>
   </div>
 
   
@@ -599,8 +619,6 @@ public TransitionResult transition(TransitionCommand cmd) {
     
     <nav class="footer-nav" aria-label="页脚导航">
       
-      <a class="footer-nav__link" href="/">首页</a>
-      
       <a class="footer-nav__link" href="/category/tech/">技术</a>
       
       <a class="footer-nav__link" href="/category/life/">生活</a>
@@ -609,12 +627,10 @@ public TransitionResult transition(TransitionCommand cmd) {
       
       <a class="footer-nav__link" href="/archives">归档</a>
       
-      <a class="footer-nav__link" href="/tags">标签</a>
-      
-      <a class="footer-nav__link" href="/links">友链</a>
-      
       <a class="footer-nav__link" href="/post/about">关于</a>
       
+      <a class="footer-nav__link" href="/tags">标签</a>
+      <a class="footer-nav__link" href="/links">友链</a>
     </nav>
     
 

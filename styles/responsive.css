@@ -95,7 +95,20 @@
   }
 
   /* ── Search kbd shortcut ── */
-  .search-kbd {
+  .search-kbd,
+  .search-btn__kbd {
+    display: none;
+  }
+
+  .search-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: none;
+    border-color: transparent;
+  }
+
+  .top-bar__nav .nav-item--active::after {
     display: none;
   }
 
@@ -149,12 +162,12 @@
 
   .hero-section--text {
     height: auto;
-    min-height: 220px;
+    min-height: 0;
   }
 
   .hero-section--text .hero-content {
     bottom: auto;
-    padding: 48px 16px;
+    padding: 28px 16px 22px;
   }
 
   .hero-content {
@@ -167,7 +180,7 @@
   }
 
   .hero-section--text .hero-title {
-    font-size: 2rem;
+    font-size: 1.65rem;
   }
 
   /* ── Header Spacer (collapsed — no section bar visible) ── */
