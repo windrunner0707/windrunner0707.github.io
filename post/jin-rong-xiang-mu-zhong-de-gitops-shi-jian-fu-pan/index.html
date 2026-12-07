@@ -70,24 +70,24 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.3.1">
   <title>金融项目中的 GitOps 实践复盘：从自动部署到可审计的持续交付 | 0707&#39;s Blog</title>
   
 <meta name="description" content="在金融项目里，把应用自动部署到 Kubernetes 只是起点。更难的是每次变更都经过授权、能够追踪和复现，出现问题时还要安全恢复。 我曾参与过一个收单银行相关项目，其中交付团队、平台团队和云基础设施团队共同维护运行环境。随着应用和集群数量增加，脚本、人工操作和分散配置带来的问题越来越明显：同一份配置在不同环境中不一致，线上变更难以还原，部署权限边界也不够清晰。 GitOps 的价值在于把系统期望状态、审批记录和实际运行状态连成一个可以持续校验的闭环。文中部分细节已作泛化处理。">
 <link rel="canonical" href="https://windrunner0707.tech/post/jin-rong-xiang-mu-zhong-de-gitops-shi-jian-fu-pan/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"金融项目中的 GitOps 实践复盘：从自动部署到可审计的持续交付","url":"https://windrunner0707.tech/post/jin-rong-xiang-mu-zhong-de-gitops-shi-jian-fu-pan/","description":"在金融项目里，把应用自动部署到 Kubernetes 只是起点。更难的是每次变更都经过授权、能够追踪和复现，出现问题时还要安全恢复。 我曾参与过一个收单银行相关项目，其中交付团队、平台团队和云基础设施团队共同维护运行环境。随着应用和集群数量增加，脚本、人工操作和分散配置带来的问题越来越明显：同一份配置在不同环境中不一致，线上变更难以还原，部署权限边界也不够清晰。 GitOps 的价值在于把系统期望状态、审批记录和实际运行状态连成一个可以持续校验的闭环。文中部分细节已作泛化处理。","image":"/post-images/jin-rong-xiang-mu-zhong-de-gitops-shi-jian-fu-pan-unsplash.webp","datePublished":"2026-05-06T00:00:00+08:00","dateModified":"2026-07-12T13:48:56+08:00","author":{"@type":"Person","name":"0707's Blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"0707's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"金融项目中的 GitOps 实践复盘：从自动部署到可审计的持续交付","url":"https://windrunner0707.tech/post/jin-rong-xiang-mu-zhong-de-gitops-shi-jian-fu-pan/","description":"在金融项目里，把应用自动部署到 Kubernetes 只是起点。更难的是每次变更都经过授权、能够追踪和复现，出现问题时还要安全恢复。 我曾参与过一个收单银行相关项目，其中交付团队、平台团队和云基础设施团队共同维护运行环境。随着应用和集群数量增加，脚本、人工操作和分散配置带来的问题越来越明显：同一份配置在不同环境中不一致，线上变更难以还原，部署权限边界也不够清晰。 GitOps 的价值在于把系统期望状态、审批记录和实际运行状态连成一个可以持续校验的闭环。文中部分细节已作泛化处理。","image":"https://windrunner0707.tech/post-images/jin-rong-xiang-mu-zhong-de-gitops-shi-jian-fu-pan-unsplash.webp","datePublished":"2026-05-06T00:00:00+08:00","dateModified":"2026-07-12T13:48:56+08:00","author":{"@type":"Person","name":"Qiqi Bai","url":"https://windrunner0707.tech/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://windrunner0707.tech/images/avatar.png"},"name":"0707's Blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://windrunner0707.tech","name":"0707's Blog","position":1},{"@type":"ListItem","item":"https://windrunner0707.tech/post/jin-rong-xiang-mu-zhong-de-gitops-shi-jian-fu-pan/","name":"金融项目中的 GitOps 实践复盘：从自动部署到可审计的持续交付","position":2}]}</script>
 <meta property="og:title" content="金融项目中的 GitOps 实践复盘：从自动部署到可审计的持续交付">
 <meta property="og:description" content="在金融项目里，把应用自动部署到 Kubernetes 只是起点。更难的是每次变更都经过授权、能够追踪和复现，出现问题时还要安全恢复。 我曾参与过一个收单银行相关项目，其中交付团队、平台团队和云基础设施团队共同维护运行环境。随着应用和集群数量增加，脚本、人工操作和分散配置带来的问题越来越明显：同一份配置在不同环境中不一致，线上变更难以还原，部署权限边界也不够清晰。 GitOps 的价值在于把系统期望状态、审批记录和实际运行状态连成一个可以持续校验的闭环。文中部分细节已作泛化处理。">
 <meta property="og:url" content="https://windrunner0707.tech/post/jin-rong-xiang-mu-zhong-de-gitops-shi-jian-fu-pan/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="0707's Blog">
-<meta property="og:image" content="/post-images/jin-rong-xiang-mu-zhong-de-gitops-shi-jian-fu-pan-unsplash.webp">
+<meta property="og:image" content="https://windrunner0707.tech/post-images/jin-rong-xiang-mu-zhong-de-gitops-shi-jian-fu-pan-unsplash.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://windrunner0707.tech/post/jin-rong-xiang-mu-zhong-de-gitops-shi-jian-fu-pan/">
 <meta name="twitter:title" content="金融项目中的 GitOps 实践复盘：从自动部署到可审计的持续交付">
 <meta name="twitter:description" content="在金融项目里，把应用自动部署到 Kubernetes 只是起点。更难的是每次变更都经过授权、能够追踪和复现，出现问题时还要安全恢复。 我曾参与过一个收单银行相关项目，其中交付团队、平台团队和云基础设施团队共同维护运行环境。随着应用和集群数量增加，脚本、人工操作和分散配置带来的问题越来越明显：同一份配置在不同环境中不一致，线上变更难以还原，部署权限边界也不够清晰。 GitOps 的价值在于把系统期望状态、审批记录和实际运行状态连成一个可以持续校验的闭环。文中部分细节已作泛化处理。">
-<meta name="twitter:image" content="/post-images/jin-rong-xiang-mu-zhong-de-gitops-shi-jian-fu-pan-unsplash.webp">
+<meta name="twitter:image" content="https://windrunner0707.tech/post-images/jin-rong-xiang-mu-zhong-de-gitops-shi-jian-fu-pan-unsplash.webp">
 </head>
 <body class="flavor-theme">
 
@@ -285,7 +285,7 @@
 <p><em>图：Git 中的期望状态、GitOps 控制器与 Kubernetes 实际状态持续协调。来源：<a href="https://www.cncf.io/blog/2022/08/10/add-gitops-without-throwing-out-your-ci-tools/">CNCF / Weaveworks</a></em></p>
 <h2 id="gitopscicd--iac-">二、GitOps、CI/CD 与 IaC 的边界</h2>
 <p>这几个概念经常混在一起，项目中最好明确分工。</p>
-<p>**IaC（Infrastructure as Code）**关注如何用声明式代码创建和管理网络、集群、数据库等基础设施。Terraform 是典型工具，但把 Terraform 文件存进 Git，并不会自动获得完整的 GitOps 能力。</p>
+<p><strong>IaC（Infrastructure as Code）</strong>关注如何用声明式代码创建和管理网络、集群、数据库等基础设施。Terraform 是典型工具，但把 Terraform 文件存进 Git，并不会自动获得完整的 GitOps 能力。</p>
 <p><strong>CI</strong>负责验证和生产制品，例如编译、测试、依赖与许可证扫描、镜像构建、CVE 扫描和签名。CI 的输出应该是不可变制品，生产部署应引用镜像 digest 或唯一版本，而不是会变化的 <code>latest</code>。</p>
 <p><strong>GitOps CD</strong>负责把已经审批的期望状态持续同步到目标环境。CI 不需要持有生产集群的直接部署权限，它只需要构建制品并更新配置仓库；部署动作由集群内或受控网络中的 GitOps 控制器完成。</p>
 <pre><code class="language-text">应用代码仓库
@@ -517,6 +517,6 @@
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.3.1 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

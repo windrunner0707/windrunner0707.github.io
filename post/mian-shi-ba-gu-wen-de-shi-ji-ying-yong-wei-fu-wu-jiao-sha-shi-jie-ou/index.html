@@ -70,24 +70,24 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.3.1">
   <title>面试八股文的实际应用：用绞杀者模式完成商品与库存微服务解耦 | 0707&#39;s Blog</title>
   
 <meta name="description" content="很多面试题看起来像是在背概念：微服务为什么要独立数据库？ThreadLocal 有什么风险？AOP 适合解决什么问题？配置中心如何实现动态开关？同步调用和异步调用有什么区别？ 做系统改造时，这些“八股文”常常会在同一天出现。一个动态开关，背后可能同时牵出 ThreadLocal、AOP、配置中心、线程池和跨服务调用。 本文以一次商品与库存微服务解耦为背景，复盘如何使用绞杀者模式、动态 Toggle、AOP、Apollo、ThreadLocal 和 HTTP 接口，在不中断线上业务的前提下，将共享数据库逐步改造成边界清晰的微服务架构。">
 <link rel="canonical" href="https://windrunner0707.tech/post/mian-shi-ba-gu-wen-de-shi-ji-ying-yong-wei-fu-wu-jiao-sha-shi-jie-ou/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"面试八股文的实际应用：用绞杀者模式完成商品与库存微服务解耦","url":"https://windrunner0707.tech/post/mian-shi-ba-gu-wen-de-shi-ji-ying-yong-wei-fu-wu-jiao-sha-shi-jie-ou/","description":"很多面试题看起来像是在背概念：微服务为什么要独立数据库？ThreadLocal 有什么风险？AOP 适合解决什么问题？配置中心如何实现动态开关？同步调用和异步调用有什么区别？ 做系统改造时，这些“八股文”常常会在同一天出现。一个动态开关，背后可能同时牵出 ThreadLocal、AOP、配置中心、线程池和跨服务调用。 本文以一次商品与库存微服务解耦为背景，复盘如何使用绞杀者模式、动态 Toggle、AOP、Apollo、ThreadLocal 和 HTTP 接口，在不中断线上业务的前提下，将共享数据库逐步改造成边界清晰的微服务架构。","image":"/post-images/mian-shi-ba-gu-wen-de-shi-ji-ying-yong-wei-fu-wu-jiao-sha-shi-jie-ou.jpg","datePublished":"2025-12-25T00:00:00+08:00","dateModified":"2026-07-11T16:50:35+08:00","author":{"@type":"Person","name":"0707's Blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"0707's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"面试八股文的实际应用：用绞杀者模式完成商品与库存微服务解耦","url":"https://windrunner0707.tech/post/mian-shi-ba-gu-wen-de-shi-ji-ying-yong-wei-fu-wu-jiao-sha-shi-jie-ou/","description":"很多面试题看起来像是在背概念：微服务为什么要独立数据库？ThreadLocal 有什么风险？AOP 适合解决什么问题？配置中心如何实现动态开关？同步调用和异步调用有什么区别？ 做系统改造时，这些“八股文”常常会在同一天出现。一个动态开关，背后可能同时牵出 ThreadLocal、AOP、配置中心、线程池和跨服务调用。 本文以一次商品与库存微服务解耦为背景，复盘如何使用绞杀者模式、动态 Toggle、AOP、Apollo、ThreadLocal 和 HTTP 接口，在不中断线上业务的前提下，将共享数据库逐步改造成边界清晰的微服务架构。","image":"https://windrunner0707.tech/post-images/mian-shi-ba-gu-wen-de-shi-ji-ying-yong-wei-fu-wu-jiao-sha-shi-jie-ou.jpg","datePublished":"2025-12-25T00:00:00+08:00","dateModified":"2026-07-11T16:50:35+08:00","author":{"@type":"Person","name":"Qiqi Bai","url":"https://windrunner0707.tech/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://windrunner0707.tech/images/avatar.png"},"name":"0707's Blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://windrunner0707.tech","name":"0707's Blog","position":1},{"@type":"ListItem","item":"https://windrunner0707.tech/post/mian-shi-ba-gu-wen-de-shi-ji-ying-yong-wei-fu-wu-jiao-sha-shi-jie-ou/","name":"面试八股文的实际应用：用绞杀者模式完成商品与库存微服务解耦","position":2}]}</script>
 <meta property="og:title" content="面试八股文的实际应用：用绞杀者模式完成商品与库存微服务解耦">
 <meta property="og:description" content="很多面试题看起来像是在背概念：微服务为什么要独立数据库？ThreadLocal 有什么风险？AOP 适合解决什么问题？配置中心如何实现动态开关？同步调用和异步调用有什么区别？ 做系统改造时，这些“八股文”常常会在同一天出现。一个动态开关，背后可能同时牵出 ThreadLocal、AOP、配置中心、线程池和跨服务调用。 本文以一次商品与库存微服务解耦为背景，复盘如何使用绞杀者模式、动态 Toggle、AOP、Apollo、ThreadLocal 和 HTTP 接口，在不中断线上业务的前提下，将共享数据库逐步改造成边界清晰的微服务架构。">
 <meta property="og:url" content="https://windrunner0707.tech/post/mian-shi-ba-gu-wen-de-shi-ji-ying-yong-wei-fu-wu-jiao-sha-shi-jie-ou/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="0707's Blog">
-<meta property="og:image" content="/post-images/mian-shi-ba-gu-wen-de-shi-ji-ying-yong-wei-fu-wu-jiao-sha-shi-jie-ou.jpg">
+<meta property="og:image" content="https://windrunner0707.tech/post-images/mian-shi-ba-gu-wen-de-shi-ji-ying-yong-wei-fu-wu-jiao-sha-shi-jie-ou.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://windrunner0707.tech/post/mian-shi-ba-gu-wen-de-shi-ji-ying-yong-wei-fu-wu-jiao-sha-shi-jie-ou/">
 <meta name="twitter:title" content="面试八股文的实际应用：用绞杀者模式完成商品与库存微服务解耦">
 <meta name="twitter:description" content="很多面试题看起来像是在背概念：微服务为什么要独立数据库？ThreadLocal 有什么风险？AOP 适合解决什么问题？配置中心如何实现动态开关？同步调用和异步调用有什么区别？ 做系统改造时，这些“八股文”常常会在同一天出现。一个动态开关，背后可能同时牵出 ThreadLocal、AOP、配置中心、线程池和跨服务调用。 本文以一次商品与库存微服务解耦为背景，复盘如何使用绞杀者模式、动态 Toggle、AOP、Apollo、ThreadLocal 和 HTTP 接口，在不中断线上业务的前提下，将共享数据库逐步改造成边界清晰的微服务架构。">
-<meta name="twitter:image" content="/post-images/mian-shi-ba-gu-wen-de-shi-ji-ying-yong-wei-fu-wu-jiao-sha-shi-jie-ou.jpg">
+<meta name="twitter:image" content="https://windrunner0707.tech/post-images/mian-shi-ba-gu-wen-de-shi-ji-ying-yong-wei-fu-wu-jiao-sha-shi-jie-ou.jpg">
 </head>
 <body class="flavor-theme">
 
@@ -638,6 +638,6 @@ executor.execute(() -&gt; {
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.3.1 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

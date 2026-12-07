@@ -1614,7 +1614,7 @@ WHERE stock_key = :stockKey
 <p><em>图：Git 中的期望状态、GitOps 控制器与 Kubernetes 实际状态持续协调。来源：<a href="https://www.cncf.io/blog/2022/08/10/add-gitops-without-throwing-out-your-ci-tools/">CNCF / Weaveworks</a></em></p>
 <h2 id="gitopscicd--iac-">二、GitOps、CI/CD 与 IaC 的边界</h2>
 <p>这几个概念经常混在一起，项目中最好明确分工。</p>
-<p>**IaC（Infrastructure as Code）**关注如何用声明式代码创建和管理网络、集群、数据库等基础设施。Terraform 是典型工具，但把 Terraform 文件存进 Git，并不会自动获得完整的 GitOps 能力。</p>
+<p><strong>IaC（Infrastructure as Code）</strong>关注如何用声明式代码创建和管理网络、集群、数据库等基础设施。Terraform 是典型工具，但把 Terraform 文件存进 Git，并不会自动获得完整的 GitOps 能力。</p>
 <p><strong>CI</strong>负责验证和生产制品，例如编译、测试、依赖与许可证扫描、镜像构建、CVE 扫描和签名。CI 的输出应该是不可变制品，生产部署应引用镜像 digest 或唯一版本，而不是会变化的 <code>latest</code>。</p>
 <p><strong>GitOps CD</strong>负责把已经审批的期望状态持续同步到目标环境。CI 不需要持有生产集群的直接部署权限，它只需要构建制品并更新配置仓库；部署动作由集群内或受控网络中的 GitOps 控制器完成。</p>
 <pre><code class="language-text">应用代码仓库

@@ -70,24 +70,24 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.3.1">
   <title>面试八股文-线上问题排查 | 0707&#39;s Blog</title>
   
 <meta name="description" content="线上排障不能只背工具名。回答时先说明如何确认影响范围和时间点，再用指标、日志和线程或堆转储验证假设，最后才谈修复。下面以 Java 服务的 CPU、内存和死锁问题为例，并补充 Arthas 与可观测性体系的实战用法。 先确认现象和影响 先确认问题从什么时候开始、影响哪些实例和请求，再根据现象判断方向。 在线上系统中，当 CPU 或内存负载过高时，通常会导致以下现象： C&amp;hellip;">
 <link rel="canonical" href="https://windrunner0707.tech/post/mian-shi-ba-gu-wen-xian-shang-wen-ti-pai-cha/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"面试八股文-线上问题排查","url":"https://windrunner0707.tech/post/mian-shi-ba-gu-wen-xian-shang-wen-ti-pai-cha/","description":"线上排障不能只背工具名。回答时先说明如何确认影响范围和时间点，再用指标、日志和线程或堆转储验证假设，最后才谈修复。下面以 Java 服务的 CPU、内存和死锁问题为例，并补充 Arthas 与可观测性体系的实战用法。 先确认现象和影响 先确认问题从什么时候开始、影响哪些实例和请求，再根据现象判断方向。 在线上系统中，当 CPU 或内存负载过高时，通常会导致以下现象： C\u0026hellip;","image":"/post-images/mian-shi-ba-gu-wen-xian-shang-wen-ti-pai-cha.webp","datePublished":"2023-10-25T00:00:00+08:00","dateModified":"2026-09-25T22:26:44+08:00","author":{"@type":"Person","name":"0707's Blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"0707's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"面试八股文-线上问题排查","url":"https://windrunner0707.tech/post/mian-shi-ba-gu-wen-xian-shang-wen-ti-pai-cha/","description":"线上排障不能只背工具名。回答时先说明如何确认影响范围和时间点，再用指标、日志和线程或堆转储验证假设，最后才谈修复。下面以 Java 服务的 CPU、内存和死锁问题为例，并补充 Arthas 与可观测性体系的实战用法。 先确认现象和影响 先确认问题从什么时候开始、影响哪些实例和请求，再根据现象判断方向。 在线上系统中，当 CPU 或内存负载过高时，通常会导致以下现象： C\u0026hellip;","image":"https://windrunner0707.tech/post-images/mian-shi-ba-gu-wen-xian-shang-wen-ti-pai-cha.webp","datePublished":"2023-10-25T00:00:00+08:00","dateModified":"2026-09-25T22:26:44+08:00","author":{"@type":"Person","name":"Qiqi Bai","url":"https://windrunner0707.tech/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://windrunner0707.tech/images/avatar.png"},"name":"0707's Blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://windrunner0707.tech","name":"0707's Blog","position":1},{"@type":"ListItem","item":"https://windrunner0707.tech/post/mian-shi-ba-gu-wen-xian-shang-wen-ti-pai-cha/","name":"面试八股文-线上问题排查","position":2}]}</script>
 <meta property="og:title" content="面试八股文-线上问题排查">
 <meta property="og:description" content="线上排障不能只背工具名。回答时先说明如何确认影响范围和时间点，再用指标、日志和线程或堆转储验证假设，最后才谈修复。下面以 Java 服务的 CPU、内存和死锁问题为例，并补充 Arthas 与可观测性体系的实战用法。 先确认现象和影响 先确认问题从什么时候开始、影响哪些实例和请求，再根据现象判断方向。 在线上系统中，当 CPU 或内存负载过高时，通常会导致以下现象： C&amp;hellip;">
 <meta property="og:url" content="https://windrunner0707.tech/post/mian-shi-ba-gu-wen-xian-shang-wen-ti-pai-cha/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="0707's Blog">
-<meta property="og:image" content="/post-images/mian-shi-ba-gu-wen-xian-shang-wen-ti-pai-cha.webp">
+<meta property="og:image" content="https://windrunner0707.tech/post-images/mian-shi-ba-gu-wen-xian-shang-wen-ti-pai-cha.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://windrunner0707.tech/post/mian-shi-ba-gu-wen-xian-shang-wen-ti-pai-cha/">
 <meta name="twitter:title" content="面试八股文-线上问题排查">
 <meta name="twitter:description" content="线上排障不能只背工具名。回答时先说明如何确认影响范围和时间点，再用指标、日志和线程或堆转储验证假设，最后才谈修复。下面以 Java 服务的 CPU、内存和死锁问题为例，并补充 Arthas 与可观测性体系的实战用法。 先确认现象和影响 先确认问题从什么时候开始、影响哪些实例和请求，再根据现象判断方向。 在线上系统中，当 CPU 或内存负载过高时，通常会导致以下现象： C&amp;hellip;">
-<meta name="twitter:image" content="/post-images/mian-shi-ba-gu-wen-xian-shang-wen-ti-pai-cha.webp">
+<meta name="twitter:image" content="https://windrunner0707.tech/post-images/mian-shi-ba-gu-wen-xian-shang-wen-ti-pai-cha.webp">
 </head>
 <body class="flavor-theme">
 
@@ -588,6 +588,6 @@ heapdump /tmp/service-heap.hprof
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.3.1 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

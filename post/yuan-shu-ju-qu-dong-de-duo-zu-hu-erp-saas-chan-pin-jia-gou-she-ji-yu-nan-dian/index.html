@@ -70,24 +70,24 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.2.2">
+  <meta name="generator" content="Gridea Pro 1.3.1">
   <title>元数据驱动的多租户 ERP：SaaS 产品架构设计与难点 | 0707&#39;s Blog</title>
   
 <meta name="description" content="大型企业级 SaaS ERP 的难点，不只是处理订单、库存和结算，还要让一套标准产品服务多个客户，同时允许客户安全地扩展字段、页面和业务规则。公共能力要能持续升级，租户定制也不能牵动核心交易的稳定性。 一种做法是把系统分成两层：Java 标品负责稳定的领域逻辑，租户差异由元数据和受控 DSL 承载。标品在关键方法上声明扩展点，通过 Spring AOP 调用独立部署的 Lambda DSL 服务，把租户规则接入业务生命周期。本文以销售订单为例，分析头行聚合、状态机、并发控制、租户隔离、跨子领域通信和最终一致性。">
 <link rel="canonical" href="https://windrunner0707.tech/post/yuan-shu-ju-qu-dong-de-duo-zu-hu-erp-saas-chan-pin-jia-gou-she-ji-yu-nan-dian/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"元数据驱动的多租户 ERP：SaaS 产品架构设计与难点","url":"https://windrunner0707.tech/post/yuan-shu-ju-qu-dong-de-duo-zu-hu-erp-saas-chan-pin-jia-gou-she-ji-yu-nan-dian/","description":"大型企业级 SaaS ERP 的难点，不只是处理订单、库存和结算，还要让一套标准产品服务多个客户，同时允许客户安全地扩展字段、页面和业务规则。公共能力要能持续升级，租户定制也不能牵动核心交易的稳定性。 一种做法是把系统分成两层：Java 标品负责稳定的领域逻辑，租户差异由元数据和受控 DSL 承载。标品在关键方法上声明扩展点，通过 Spring AOP 调用独立部署的 Lambda DSL 服务，把租户规则接入业务生命周期。本文以销售订单为例，分析头行聚合、状态机、并发控制、租户隔离、跨子领域通信和最终一致性。","image":"/post-images/yuan-shu-ju-qu-dong-de-duo-zu-hu-erp-saas-jia-gou-unsplash.webp","datePublished":"2026-07-12T00:00:00+08:00","dateModified":"2026-07-12T00:00:00+08:00","author":{"@type":"Person","name":"0707's Blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"0707's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"元数据驱动的多租户 ERP：SaaS 产品架构设计与难点","url":"https://windrunner0707.tech/post/yuan-shu-ju-qu-dong-de-duo-zu-hu-erp-saas-chan-pin-jia-gou-she-ji-yu-nan-dian/","description":"大型企业级 SaaS ERP 的难点，不只是处理订单、库存和结算，还要让一套标准产品服务多个客户，同时允许客户安全地扩展字段、页面和业务规则。公共能力要能持续升级，租户定制也不能牵动核心交易的稳定性。 一种做法是把系统分成两层：Java 标品负责稳定的领域逻辑，租户差异由元数据和受控 DSL 承载。标品在关键方法上声明扩展点，通过 Spring AOP 调用独立部署的 Lambda DSL 服务，把租户规则接入业务生命周期。本文以销售订单为例，分析头行聚合、状态机、并发控制、租户隔离、跨子领域通信和最终一致性。","image":"https://windrunner0707.tech/post-images/yuan-shu-ju-qu-dong-de-duo-zu-hu-erp-saas-jia-gou-unsplash.webp","datePublished":"2026-07-12T00:00:00+08:00","dateModified":"2026-07-12T00:00:00+08:00","author":{"@type":"Person","name":"Qiqi Bai","url":"https://windrunner0707.tech/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://windrunner0707.tech/images/avatar.png"},"name":"0707's Blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://windrunner0707.tech","name":"0707's Blog","position":1},{"@type":"ListItem","item":"https://windrunner0707.tech/post/yuan-shu-ju-qu-dong-de-duo-zu-hu-erp-saas-chan-pin-jia-gou-she-ji-yu-nan-dian/","name":"元数据驱动的多租户 ERP：SaaS 产品架构设计与难点","position":2}]}</script>
 <meta property="og:title" content="元数据驱动的多租户 ERP：SaaS 产品架构设计与难点">
 <meta property="og:description" content="大型企业级 SaaS ERP 的难点，不只是处理订单、库存和结算，还要让一套标准产品服务多个客户，同时允许客户安全地扩展字段、页面和业务规则。公共能力要能持续升级，租户定制也不能牵动核心交易的稳定性。 一种做法是把系统分成两层：Java 标品负责稳定的领域逻辑，租户差异由元数据和受控 DSL 承载。标品在关键方法上声明扩展点，通过 Spring AOP 调用独立部署的 Lambda DSL 服务，把租户规则接入业务生命周期。本文以销售订单为例，分析头行聚合、状态机、并发控制、租户隔离、跨子领域通信和最终一致性。">
 <meta property="og:url" content="https://windrunner0707.tech/post/yuan-shu-ju-qu-dong-de-duo-zu-hu-erp-saas-chan-pin-jia-gou-she-ji-yu-nan-dian/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="0707's Blog">
-<meta property="og:image" content="/post-images/yuan-shu-ju-qu-dong-de-duo-zu-hu-erp-saas-jia-gou-unsplash.webp">
+<meta property="og:image" content="https://windrunner0707.tech/post-images/yuan-shu-ju-qu-dong-de-duo-zu-hu-erp-saas-jia-gou-unsplash.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://windrunner0707.tech/post/yuan-shu-ju-qu-dong-de-duo-zu-hu-erp-saas-chan-pin-jia-gou-she-ji-yu-nan-dian/">
 <meta name="twitter:title" content="元数据驱动的多租户 ERP：SaaS 产品架构设计与难点">
 <meta name="twitter:description" content="大型企业级 SaaS ERP 的难点，不只是处理订单、库存和结算，还要让一套标准产品服务多个客户，同时允许客户安全地扩展字段、页面和业务规则。公共能力要能持续升级，租户定制也不能牵动核心交易的稳定性。 一种做法是把系统分成两层：Java 标品负责稳定的领域逻辑，租户差异由元数据和受控 DSL 承载。标品在关键方法上声明扩展点，通过 Spring AOP 调用独立部署的 Lambda DSL 服务，把租户规则接入业务生命周期。本文以销售订单为例，分析头行聚合、状态机、并发控制、租户隔离、跨子领域通信和最终一致性。">
-<meta name="twitter:image" content="/post-images/yuan-shu-ju-qu-dong-de-duo-zu-hu-erp-saas-jia-gou-unsplash.webp">
+<meta name="twitter:image" content="https://windrunner0707.tech/post-images/yuan-shu-ju-qu-dong-de-duo-zu-hu-erp-saas-jia-gou-unsplash.webp">
 </head>
 <body class="flavor-theme">
 
@@ -644,6 +644,6 @@ public void submit(SubmitOrderCommand command) {
 
   
 
-<script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.3.1 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>
