@@ -75,12 +75,12 @@
   <meta name="generator" content="Gridea Pro 1.3.1">
   <title>面试八股文-数据库事务，隔离级别 | 0707&#39;s Blog</title>
   
-<meta name="description" content="事务题容易停留在定义背诵。面试时更重要的是讲清楚：不同隔离级别允许看到什么数据，以及业务如何处理并发冲突。 ACID 属性 ACID 是事务四个属性的缩写。它们分别描述一组操作如何提交、彼此如何可见，以及提交后的结果如何保存： 原子性（Atomicity） 原子性意味着事务中的操作要么全部提交，要么全部回滚，不留下半完成状态。 例如，转账要同时扣减一个账户并增加另一个&amp;hellip;">
+<meta name="description" content="事务题容易停留在背定义。面试和日常排查里，更重要的是讲清楚两件事：不同隔离级别下各自能看到什么数据，以及业务代码怎么处理并发冲突。 ACID 属性 ACID 是事务四个属性的缩写，分别约束一组操作怎么提交、彼此怎么隔离，以及结果如何落盘： 原子性（Atomicity）：事务里的操作要么全部提交，要么全部回滚，不留下做到一半的状态。比如转账时扣减转出账户和增加转入账户，不能只&amp;hellip;">
 <link rel="canonical" href="https://windrunner0707.tech/post/database-transactions-isolation-levels/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"面试八股文-数据库事务，隔离级别","url":"https://windrunner0707.tech/post/database-transactions-isolation-levels/","description":"事务题容易停留在定义背诵。面试时更重要的是讲清楚：不同隔离级别允许看到什么数据，以及业务如何处理并发冲突。 ACID 属性 ACID 是事务四个属性的缩写。它们分别描述一组操作如何提交、彼此如何可见，以及提交后的结果如何保存： 原子性（Atomicity） 原子性意味着事务中的操作要么全部提交，要么全部回滚，不留下半完成状态。 例如，转账要同时扣减一个账户并增加另一个\u0026hellip;","image":"https://windrunner0707.tech/post-images/mian-shi-ba-gu-wen-shu-ju-ku-shi-wu-ge-chi-ji-bie.webp","datePublished":"2023-10-24T00:00:00+08:00","dateModified":"2026-09-25T22:26:29+08:00","author":{"@type":"Person","name":"Qiqi Bai","url":"https://windrunner0707.tech/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://windrunner0707.tech/images/avatar.png"},"name":"0707's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"面试八股文-数据库事务，隔离级别","url":"https://windrunner0707.tech/post/database-transactions-isolation-levels/","description":"事务题容易停留在背定义。面试和日常排查里，更重要的是讲清楚两件事：不同隔离级别下各自能看到什么数据，以及业务代码怎么处理并发冲突。 ACID 属性 ACID 是事务四个属性的缩写，分别约束一组操作怎么提交、彼此怎么隔离，以及结果如何落盘： 原子性（Atomicity）：事务里的操作要么全部提交，要么全部回滚，不留下做到一半的状态。比如转账时扣减转出账户和增加转入账户，不能只\u0026hellip;","image":"https://windrunner0707.tech/post-images/mian-shi-ba-gu-wen-shu-ju-ku-shi-wu-ge-chi-ji-bie.webp","datePublished":"2023-10-24T00:00:00+08:00","dateModified":"2026-09-25T22:26:29+08:00","author":{"@type":"Person","name":"Qiqi Bai","url":"https://windrunner0707.tech/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://windrunner0707.tech/images/avatar.png"},"name":"0707's Blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://windrunner0707.tech","name":"0707's Blog","position":1},{"@type":"ListItem","item":"https://windrunner0707.tech/post/database-transactions-isolation-levels/","name":"面试八股文-数据库事务，隔离级别","position":2}]}</script>
 <meta property="og:title" content="面试八股文-数据库事务，隔离级别">
-<meta property="og:description" content="事务题容易停留在定义背诵。面试时更重要的是讲清楚：不同隔离级别允许看到什么数据，以及业务如何处理并发冲突。 ACID 属性 ACID 是事务四个属性的缩写。它们分别描述一组操作如何提交、彼此如何可见，以及提交后的结果如何保存： 原子性（Atomicity） 原子性意味着事务中的操作要么全部提交，要么全部回滚，不留下半完成状态。 例如，转账要同时扣减一个账户并增加另一个&amp;hellip;">
+<meta property="og:description" content="事务题容易停留在背定义。面试和日常排查里，更重要的是讲清楚两件事：不同隔离级别下各自能看到什么数据，以及业务代码怎么处理并发冲突。 ACID 属性 ACID 是事务四个属性的缩写，分别约束一组操作怎么提交、彼此怎么隔离，以及结果如何落盘： 原子性（Atomicity）：事务里的操作要么全部提交，要么全部回滚，不留下做到一半的状态。比如转账时扣减转出账户和增加转入账户，不能只&amp;hellip;">
 <meta property="og:url" content="https://windrunner0707.tech/post/database-transactions-isolation-levels/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="0707's Blog">
@@ -88,7 +88,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://windrunner0707.tech/post/database-transactions-isolation-levels/">
 <meta name="twitter:title" content="面试八股文-数据库事务，隔离级别">
-<meta name="twitter:description" content="事务题容易停留在定义背诵。面试时更重要的是讲清楚：不同隔离级别允许看到什么数据，以及业务如何处理并发冲突。 ACID 属性 ACID 是事务四个属性的缩写。它们分别描述一组操作如何提交、彼此如何可见，以及提交后的结果如何保存： 原子性（Atomicity） 原子性意味着事务中的操作要么全部提交，要么全部回滚，不留下半完成状态。 例如，转账要同时扣减一个账户并增加另一个&amp;hellip;">
+<meta name="twitter:description" content="事务题容易停留在背定义。面试和日常排查里，更重要的是讲清楚两件事：不同隔离级别下各自能看到什么数据，以及业务代码怎么处理并发冲突。 ACID 属性 ACID 是事务四个属性的缩写，分别约束一组操作怎么提交、彼此怎么隔离，以及结果如何落盘： 原子性（Atomicity）：事务里的操作要么全部提交，要么全部回滚，不留下做到一半的状态。比如转账时扣减转出账户和增加转入账户，不能只&amp;hellip;">
 <meta name="twitter:image" content="https://windrunner0707.tech/post-images/mian-shi-ba-gu-wen-shu-ju-ku-shi-wu-ge-chi-ji-bie.webp">
 </head>
 <body class="flavor-theme">
@@ -248,7 +248,7 @@
       <span class="article-meta__item">2023-10-24</span>
       
       <span class="article-meta__sep">·</span>
-      <span class="article-meta__item">7 分钟阅读</span>
+      <span class="article-meta__item">5 分钟阅读</span>
       
     </div>
     
@@ -277,118 +277,56 @@
     </nav>
 
     <div class="article-content">
-      <p>事务题容易停留在定义背诵。面试时更重要的是讲清楚：不同隔离级别允许看到什么数据，以及业务如何处理并发冲突。</p>
-<h3 id="acid-">ACID 属性</h3>
-<p>ACID 是事务四个属性的缩写。它们分别描述一组操作如何提交、彼此如何可见，以及提交后的结果如何保存：</p>
-<ol>
-<li>原子性（Atomicity）</li>
-</ol>
+      <p>事务题容易停留在背定义。面试和日常排查里，更重要的是讲清楚两件事：不同隔离级别下各自能看到什么数据，以及业务代码怎么处理并发冲突。</p>
+<h2 id="acid-">ACID 属性</h2>
+<p>ACID 是事务四个属性的缩写，分别约束一组操作怎么提交、彼此怎么隔离，以及结果如何落盘：</p>
 <ul>
-<li>原子性意味着事务中的操作要么全部提交，要么全部回滚，不留下半完成状态。</li>
-<li>例如，转账要同时扣减一个账户并增加另一个账户，不能只完成其中一步。</li>
-</ul>
-<ol start="2">
-<li>一致性（Consistency）</li>
-</ol>
-<ul>
-<li>一致性要求事务前后都满足数据库约束和业务不变量。</li>
-<li>例如，转账前后的账户余额总和应保持不变，不能凭空增加或减少。</li>
-</ul>
-<ol start="3">
-<li>隔离性（Isolation）</li>
-</ol>
-<ul>
-<li>隔离性规定并发事务能看到哪些中间结果。隔离级别越高，彼此干扰通常越少，但并发代价也越高。</li>
-</ul>
-<ol start="4">
-<li>持久性（Durability）</li>
-</ol>
-<ul>
-<li>持久性保证事务提交后，结果在系统崩溃或重启后仍能恢复。</li>
+<li><strong>原子性（Atomicity）</strong>：事务里的操作要么全部提交，要么全部回滚，不留下做到一半的状态。比如转账时扣减转出账户和增加转入账户，不能只成功其中一步。</li>
+<li><strong>一致性（Consistency）</strong>：事务执行前后都要满足数据库约束和业务不变量。比如转账前后，两个账户的余额总和应该保持不变，不能凭空多出或少掉一笔钱。</li>
+<li><strong>隔离性（Isolation）</strong>：规定并发事务之间能看到哪些中间结果。隔离级别越高，彼此干扰通常越少，但并发代价也越高。</li>
+<li><strong>持久性（Durability）</strong>：事务一旦提交，修改结果在系统崩溃或重启后仍能恢复。</li>
 </ul>
 <p>一致性是业务约束和数据库约束共同达到的结果，不能简单理解为由另外三个属性自动保证。</p>
-<h3 id="heading">事务的隔离级别</h3>
-<p>隔离性控制事务之间的可见性。数据库通过不同隔离级别，在并发性能和读一致性之间做取舍。SQL 标准定义了四种级别，但具体行为仍要以数据库实现为准。</p>
-<p>隔离级别及其可能的问题：</p>
+<h2 id="heading">事务的隔离级别</h2>
+<p>隔离性控制并发事务之间的可见性。数据库通过不同隔离级别在并发性能和读一致性之间做取舍。SQL 标准定义了四种级别，具体行为仍要以所用数据库的实现为准：</p>
 <ol>
-<li>读未提交（Read Uncommitted）</li>
+<li>
+<p><strong>读未提交（Read Uncommitted）</strong><br />
+最低的隔离级别，事务可以读到其他事务尚未提交的修改。典型问题是<strong>脏读（Dirty Read）</strong>：一旦对方回滚，这边读到的就是无效数据。因为数据一致性基本无法保证，实际业务里很少使用。</p>
+</li>
+<li>
+<p><strong>读已提交（Read Committed，RC）</strong><br />
+事务只能看到其他事务已经提交的数据，避免了脏读。但同一事务内两次按相同条件查询，可能因为中途有其他事务提交了修改而得到不同结果，也就是<strong>不可重复读（Non-repeatable Read）</strong>。Oracle、PostgreSQL 等数据库默认使用该级别，具体默认值以各数据库产品为准。</p>
+</li>
+<li>
+<p><strong>可重复读（Repeatable Read，RR）</strong><br />
+同一事务内多次读取同一行数据时结果保持一致，即使其他事务中途修改并提交了该记录，当前事务看到的仍是最初的值。按 SQL 标准，这个级别下范围查询仍可能出现记录增减，即<strong>幻读（Phantom Read）</strong>。InnoDB 默认使用可重复读，并通过 MVCC 和锁机制处理了许多常见的幻读场景。</p>
+</li>
+<li>
+<p><strong>可串行化（Serializable）</strong><br />
+最高的隔离级别，通过强制事务串行执行来避免上述并发冲突。代价是并发能力大幅下降，事务之间需要明显等待，通常只用在数据一致性要求极高、且能接受吞吐损耗的系统里。</p>
+</li>
 </ol>
-<ul>
-<li>描述：最低的隔离级别，事务可以读取其他事务未提交的数据。</li>
-<li>可能问题：脏读（Dirty Read）。事务可能读到另一个事务尚未提交的修改；如果后者回滚，前者读到的就是无效数据。</li>
-<li>应用场景：很少使用，因为数据一致性无法保证。</li>
-</ul>
-<ol start="2">
-<li>读已提交（Read Committed）</li>
-</ol>
-<ul>
-<li>描述：一个事务只能读取到其他事务已提交的数据，防止脏读的发生。</li>
-<li>可能问题：不可重复读（Non-repeatable Read）。同一事务两次查询相同条件，可能因为其他事务已经提交修改而得到不同结果。</li>
-<li>应用场景：Oracle、PostgreSQL 等数据库默认使用该级别；具体默认值应以数据库产品为准。</li>
-</ul>
-<ol start="3">
-<li>可重复读（Repeatable Read）</li>
-</ol>
-<ul>
-<li>描述：一个事务在开始时对某个数据的读操作，在整个事务过程中保持一致。即使有其他事务修改并提交了该数据，本事务仍会看到它最初的值。</li>
-<li>可能问题：幻读（Phantom Read）。同一事务前后查询一个范围时，结果集中的记录可能增加或减少。</li>
-<li>应用场景：InnoDB 默认使用该级别。SQL 标准下仍可能出现幻读，但 InnoDB 会通过 MVCC 和锁机制处理许多常见的幻读场景。</li>
-</ul>
-<ol start="4">
-<li>可串行化（Serializable）</li>
-</ol>
-<ul>
-<li>描述：最高的隔离级别，它通过强制事务串行化执行来防止所有并发问题。所有事务依次执行，确保没有并发访问冲突。</li>
-<li>可能问题：性能下降，因为并发能力几乎为零，事务必须等待其他事务执行完毕。</li>
-<li>应用场景：保证数据完全一致的场景，通常用于对数据一致性要求极高的系统。</li>
-</ul>
 <p><img src="/post-images/transaction-isolation-levels.svg" alt="四种数据库事务隔离级别及其并发问题对比" /></p>
 <p><em>图：隔离越强，事务之间的可见性干扰越少，但等待、冲突与吞吐成本通常越高。具体行为仍应以数据库实现为准。</em></p>
-<h3 id="heading-1">事务隔离级别的影响</h3>
-<ol>
-<li>性能与一致性的平衡：</li>
-</ol>
-<ul>
-<li>隔离级别越高，事务之间的干扰越小，数据一致性越好，但性能开销越大。高隔离级别（如可串行化）会显著降低数据库的并发性能，因为事务之间需要等待。</li>
-</ul>
-<ol start="2">
-<li>隔离级别的选择：</li>
-</ol>
-<ul>
-<li>在实际应用中，常常根据具体需求来选择隔离级别。例如，在金融系统中，数据一致性要求较高，通常选择可重复读或可串行化；而在电商系统中，出于性能考虑，可能选择读已提交。</li>
-</ul>
-<ol start="3">
-<li>选择时看什么</li>
-</ol>
-<ul>
-<li>先明确业务不能接受哪种并发现象，再结合数据库实现、事务长度和冲突概率选择隔离级别。仅凭“金融用高隔离、电商用低隔离”无法做出可靠判断。</li>
-</ul>
-<h3 id="rc">电商系统中使用RC隔离级别</h3>
-<p>在电商系统中，使用<strong>读已提交（Read Committed）隔离级别时，可能会遇到不可重复读（Non-repeatable Read）</strong>的问题。不可重复读是指在同一个事务中，多次读取相同的数据时，数据内容可能发生变化，因为另一个事务可能已经修改并提交了该数据。</p>
-<p>为了解决这个问题，在读已提交的隔离级别下，可以采用以下几种方法：</p>
-<h4 id="pessimistic-locking">悲观锁（Pessimistic Locking）</h4>
-<p>悲观锁是一种假设冲突一定会发生的策略，所以会通过数据库的锁机制来防止其他事务对数据的修改。使用悲观锁可以确保数据在事务结束之前不会被其他事务修改，从而避免不可重复读问题。</p>
-<p>在Java中，悲观锁通常通过数据库的 SELECT &hellip; FOR UPDATE 语句实现。当一个事务读取数据时，会锁定该行记录，直到事务提交或回滚，其他事务无法修改被锁定的数据。</p>
-<ul>
-<li>
-<p>优点：避免了数据修改带来的问题，保证了数据一致性。</p>
-</li>
-<li>
-<p>缺点：性能较差，特别是在高并发系统中，由于会对数据加锁，容易导致事务等待或死锁</p>
-<p>&ndash; 事务A</p>
-<p>BEGIN;</p>
-<p>SELECT * FROM products WHERE product_id = 1 FOR UPDATE;</p>
-<p>&ndash; 此时，事务B无法更新或读取 product_id = 1 的记录，直到事务A提交或回滚</p>
-</li>
-</ul>
-<h4 id="optimistic-locking">乐观锁（Optimistic Locking）</h4>
-<p>乐观锁是一种假设数据冲突不会经常发生的策略，只有在事务提交时才检查数据是否被其他事务修改。乐观锁通常通过版本号或时间戳机制来实现。</p>
-<p>在电商系统中，可以为每个记录增加一个版本号（version 字段），每次事务提交时，检查数据的版本号是否与读取时一致。如果版本号发生变化，说明有其他事务修改了数据，当前事务应回滚或重新尝试。</p>
-<ul>
-<li>优点：不会加锁，适合高并发场景；只有在冲突发生时才会处理，性能较好。</li>
-<li>缺点：需要手动管理版本号，冲突发生时需要重试操作。</li>
-</ul>
-<pre><code>// 读取数据时获取版本号
+<h2 id="heading-1">隔离级别怎么选</h2>
+<p>隔离级别越高，事务间干扰越小，锁等待和并发开销也越大（例如可串行化会让并发事务大量排队）。</p>
+<p>面试里常能听到一种粗略分法：金融系统看重一致性，选可重复读或可串行化；电商系统看重并发性能，选读已提交。拿这个说法理解性能与一致性的权衡可以，但真到选型时，仅凭“金融用高隔离、电商用低隔离”无法做出可靠判断。实际要先明确业务不能接受哪种并发现象，再结合数据库实现、事务长度和冲突概率来决定。</p>
+<h2 id="-rc-">电商系统用 RC 怎么应对不可重复读</h2>
+<p>电商场景下如果采用<strong>读已提交（Read Committed）</strong>，同一事务内多次读取同一条记录时，可能因为其他事务中途提交修改而遇到<strong>不可重复读（Non-repeatable Read）</strong>。常见的应对方式有五种：</p>
+<h3 id="pessimistic-locking">悲观锁（Pessimistic Locking）</h3>
+<p>悲观锁假设并发冲突大概率会发生，在读取数据时直接通过数据库加锁，防止其他事务在当前事务结束前修改记录。在 Java 应用里，通常借助 <code>SELECT ... FOR UPDATE</code> 锁定目标行，直到事务提交或回滚后才释放：</p>
+<pre><code class="language-sql">-- 事务 A
+BEGIN;
+
+SELECT * FROM products WHERE product_id = 1 FOR UPDATE;
+
+-- 此时，事务 B 无法更新或读取 product_id = 1 的记录，直到事务 A 提交或回滚
+</code></pre>
+<p>这种做法能直接挡住并发修改，但在高并发场景下锁争用明显，容易引起事务等待甚至死锁。</p>
+<h3 id="optimistic-locking">乐观锁（Optimistic Locking）</h3>
+<p>乐观锁假设冲突不常发生，读取时不加锁，只在更新提交时检查数据有没有被其他事务改过。常见做法是给记录加一个 <code>version</code> 版本号字段（或时间戳），更新时把读到的版本号作为条件写回；如果更新行数为 0，说明数据已被并发修改，当前事务就回滚或重试：</p>
+<pre><code class="language-java">// 读取数据时获取版本号
 Product product = productRepository.findById(1);
 int currentVersion = product.getVersion();
 
@@ -400,14 +338,10 @@ if (rowsUpdated == 0) {
     throw new OptimisticLockingFailureException(&quot;Product has been updated by another transaction.&quot;);
 }
 </code></pre>
-<ol>
-<li>复用事务内已经读取的数据</li>
-</ol>
-<p>如果业务只需要第一次读取的值，可以在当前调用内复用该对象，避免重复查询。但这不是数据库层的一致性保证，也无法发现其他事务已经提交的修改。</p>
-<ul>
-<li>示例：将查询到的产品信息缓存到事务的上下文中，后续操作从缓存中获取数据，而不是直接查询数据库。</li>
-</ul>
-<pre><code>// 缓存第一次读取的数据
+<p>乐观锁不占数据库行锁，适合高并发、冲突率不算太高的场景；代价是需要业务侧维护版本号，并在冲突时处理好重试或报错。</p>
+<h3 id="heading-2">复用事务内已读数据</h3>
+<p>如果业务在同一次调用里只需要第一次读到的值，可以直接把查询结果缓存在当前事务或方法上下文里，后续逻辑直接读内存对象，不再重复查库：</p>
+<pre><code class="language-java">// 缓存第一次读取的数据
 Map&lt;Integer, Product&gt; productCache = new HashMap&lt;&gt;();
 Product product = productRepository.findById(1);
 productCache.put(1, product);
@@ -415,38 +349,14 @@ productCache.put(1, product);
 // 后续读取操作使用缓存中的数据
 Product cachedProduct = productCache.get(1);
 </code></pre>
-<ul>
-<li>优点：实现简单，能够在应用层解决不可重复读问题。</li>
-<li>缺点：适合只读场景或数据变化不频繁的情况，不能解决数据频繁变动时的一致性问题。</li>
-</ul>
-<ol start="2">
-<li>使用可重复读隔离级别</li>
-</ol>
-<p>如果业务逻辑要求在同一事务中多次读取数据时保持一致，考虑升级到<strong>可重复读（Repeatable Read）</strong>隔离级别。可重复读隔离级别可以解决不可重复读问题，保证在同一事务中，每次读取的数据一致。</p>
-<p>在MySQL等数据库中，可重复读隔离级别通过使用多版本并发控制（MVCC，Multi-Version Concurrency Control）来实现。MVCC允许事务读取数据的快照，即使其他事务修改并提交了数据，当前事务读取到的仍是开始时的数据版本。</p>
-<ul>
-<li>优点：天然解决不可重复读问题，能够保证数据一致性。</li>
-<li>缺点：可能会有<strong>幻读（Phantom Read）</strong>问题，且隔离级别提高会影响性能。</li>
-</ul>
-<ol start="3">
-<li>使用快照隔离（Snapshot Isolation）</li>
-</ol>
-<p>部分数据库（如 PostgreSQL）提供了快照隔离，它类似于可重复读，通过每个事务访问数据的快照来避免并发读写问题。在快照隔离中，事务读取数据时会看到事务开始时的数据版本，其他事务的修改在当前事务中是不可见的。</p>
-<p>快照隔离能够有效解决不可重复读问题，并且在处理幻读方面也有一定优势。</p>
-<ul>
-<li>优点：提供一致性视图，避免不可重复读问题，性能较好。</li>
-<li>缺点：并非所有数据库都支持，且需要额外的存储来保存多个版本的数据。</li>
-</ul>
-<h4 id="heading-2">怎么选择</h4>
-<p>在电商系统中使用读已提交隔离级别时，可以通过以下几种方式解决不可重复读问题：</p>
-<ol>
-<li>悲观锁：通过数据库锁定，防止其他事务修改数据。</li>
-<li>乐观锁：通过版本号或时间戳机制，在提交时检查是否有并发修改。</li>
-<li>应用层缓存：在事务内缓存读取的数据，避免重复查询数据库。</li>
-<li>可重复读隔离级别：通过提高隔离级别，保证数据一致性。</li>
-<li>快照隔离：通过多版本并发控制（MVCC），为事务提供一致的快照数据。</li>
-</ol>
-<p>选择方案前先问清楚业务需要“重复读取结果不变”，还是需要“更新时不覆盖他人修改”。前者可考虑可重复读或显式锁，后者通常更适合版本号条件更新。把事务做短、为查询建立合适索引，同样能减少锁等待和冲突。</p>
+<p>这种方式实现最简单，适合只读或数据变动不频繁的场景。但要注意，它只是应用层复用对象，算不上数据库层的一致性保证，也发现不了其他事务已经提交的修改，不适合频繁变动的数据。</p>
+<h3 id="repeatable-read">升级到可重复读（Repeatable Read）</h3>
+<p>如果业务逻辑本身要求同一事务内多次读取结果一致，可以考虑把隔离级别提高到可重复读。以 MySQL 为例，可重复读通过多版本并发控制（MVCC，Multi-Version Concurrency Control）实现：事务读取的是开始时的数据快照，即使其他事务修改并提交了数据，当前事务看到的依然是最初版本。</p>
+<p>这样能直接避免不可重复读，不过提高隔离级别会增加并发开销，按 SQL 标准也仍需留意<strong>幻读（Phantom Read）</strong>问题。</p>
+<h3 id="snapshot-isolation">快照隔离（Snapshot Isolation）</h3>
+<p>部分数据库（如 PostgreSQL）提供快照隔离，原理与可重复读接近：每个事务访问事务开始时的数据快照，其他事务的提交对当前事务不可见。它既能避免不可重复读，在处理幻读方面也有一定优势，整体读性能较好；但并非所有数据库都支持，保存多个版本的数据也需要额外的存储空间。</p>
+<h3 id="heading-3">怎么选择</h3>
+<p>选方案前先问清楚业务到底需要什么：是需要“同一事务里重复读取结果不变”，还是需要“更新时不覆盖别人的修改”？前者可以考虑可重复读或显式加锁，后者通常更适合带版本号的条件更新。无论选哪种方案，把事务尽量做短、给查询建好合适索引，都能直接减少锁等待和并发冲突。</p>
 
     </div>
   </div>

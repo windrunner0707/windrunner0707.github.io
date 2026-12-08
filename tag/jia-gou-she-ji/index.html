@@ -250,8 +250,8 @@
       <h3 class="post-card__title clamp-3">函数式编程：一种优雅但不必迷信的编程方式</h3>
     </a>
     <a href="/post/functional-programming-pragmatic-view/" class="post-card__excerpt clamp-2">
-      第一次接触函数式编程时，我最直接的感受是：代码还能这样写。
-它不急着描述“先修改这个变量，再更新那个状态”。数据从一个函数流向另一个函数，每一步接收输入、完成计算、产生输出。写得好的函数式代码像一条清晰的流水线，也有一点数学推导的工整...
+      写得好的函数式代码读起来很利落：少了到处“先改这个变量、再更新那个状态”的步骤，数据顺着几个函数往下走，每一步吃进输入、算出结果，再交给下一步，像一条清楚的流水线，也带点数学推导的工整。
+不过写过一阵子就会发现，函数式编程远不止 La...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -281,8 +281,8 @@
       <h3 class="post-card__title clamp-3">银行在线开户流程架构设计：API-Led、状态机与异步风控</h3>
     </a>
     <a href="/post/bank-online-onboarding-architecture/" class="post-card__excerpt clamp-2">
-      在线开户不是一条同步接口：用户可以在 Web 或 Mobile 上分多次填资料，身份核验和风控又依赖外部系统，最终的账户开立还必须防止重复。若把这些动作塞进一次 HTTP 请求，超时、重复提交和外部依赖抖动很快会让流程失控。
-本文设计...
+      在线开户很难靠一条同步接口走完：用户会在 Web 或 Mobile 上分多次填资料，身份核验和风控又依赖外部系统，最终开户还得防止重复。如果把这些动作全塞进一次 HTTP 请求，超时、重复提交和外部依赖抖动很快就会把流程拖垮。
+本文给...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -312,8 +312,8 @@
       <h3 class="post-card__title clamp-3">元数据驱动的多租户 ERP：SaaS 产品架构设计与难点</h3>
     </a>
     <a href="/post/metadata-driven-multi-tenant-erp/" class="post-card__excerpt clamp-2">
-      大型企业级 SaaS ERP 的难点，不只是处理订单、库存和结算，还要让一套标准产品服务多个客户，同时允许客户安全地扩展字段、页面和业务规则。公共能力要能持续升级，租户定制也不能牵动核心交易的稳定性。
-一种做法是把系统分成两层：Jav...
+      做企业级 SaaS ERP 时，把订单、库存和结算本身跑通只是前半程，真正麻烦的是用同一套代码同时服务很多家客户：公共能力得持续升级，各家客户又要在字段、页面和业务规则上做定制，而且定制不能拖垮核心交易的稳定性。
+一种常见做法是把系统...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -343,7 +343,7 @@
       <h3 class="post-card__title clamp-3">从 LLM、LiteLLM 到 RAG：一个本地 PDF 问答项目的 AI 实践</h3>
     </a>
     <a href="/post/local-pdf-qa-llm-to-rag/" class="post-card__excerpt clamp-2">
-      最近我做了一个本地 PDF 问答 Demo：上传一本电子书，系统提取内容并建立知识库；在页面中选中这本书后，就可以针对书里的内容提问。模型、数据库和应用都运行在本机，不依赖云端 AI 服务。完整项目代码已经上传到 GitHub：win...
+      最近写了一个本地 PDF 问答 Demo：上传一本电子书，提取内容并建库，在页面里选中这本书就能针对书里的内容提问。模型、数据库和应用全跑在本机，不依赖云端 AI 服务，代码已经放到 GitHub：windrunner0707/ai-...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -404,8 +404,8 @@
       <h3 class="post-card__title clamp-3">金融项目中的 GitOps 实践复盘：从自动部署到可审计的持续交付</h3>
     </a>
     <a href="/post/gitops-in-finance-retrospective/" class="post-card__excerpt clamp-2">
-      在金融项目里，把应用自动部署到 Kubernetes 只是起点。更难的是每次变更都经过授权、能够追踪和复现，出现问题时还要安全恢复。
-我曾参与过一个收单银行相关项目，其中交付团队、平台团队和云基础设施团队共同维护运行环境。随着应用和集...
+      之前参与过一个收单银行相关项目，运行环境由交付团队、平台团队和云基础设施团队共同维护。应用和集群数量上来之后，脚本、人工操作和分散配置带来的问题越来越明显：同一份配置在不同环境中不一致，线上变更很难还原，部署权限边界也模糊。
+对金融系...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -435,8 +435,8 @@
       <h3 class="post-card__title clamp-3">面试八股文的实际应用：用绞杀者模式完成商品与库存微服务解耦</h3>
     </a>
     <a href="/post/strangler-fig-microservice-decoupling/" class="post-card__excerpt clamp-2">
-      很多面试题看起来像是在背概念：微服务为什么要独立数据库？ThreadLocal 有什么风险？AOP 适合解决什么问题？配置中心如何实现动态开关？同步调用和异步调用有什么区别？
-做系统改造时，这些“八股文”常常会在同一天出现。一个动态开...
+      微服务独立数据库、ThreadLocal、AOP、动态开关、同步与异步调用，平时拆开看都像面试八股。可真动手拆系统时，它们经常会在同一天撞到一起：一个动态开关背后，可能同时牵出上下文传递、切面拦截、线程池和跨服务调用。
+这篇以一次商品...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -466,9 +466,9 @@
       <h3 class="post-card__title clamp-3">API-Led 架构解析：从理念到实践</h3>
     </a>
     <a href="/post/api-led-architecture/" class="post-card__excerpt clamp-2">
-      概述
-当一个新渠道需要同时读取核心系统、CRM 和风控平台的数据时，点对点接口很快会变得难以维护。API-Led（API-Led Connectivity）把底层访问、业务编排和渠道适配拆开，让接口有复用空间，也方便统一管理。
-什么是...
+      当一个新渠道需要同时读取核心系统、CRM 和风控平台的数据时，点对点接口很快会变得难以维护。API-Led（API-Led Connectivity）把底层访问、业务编排和渠道适配拆开，让接口有复用空间，也方便统一管理。
+
+什么是 A...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -498,8 +498,8 @@
       <h3 class="post-card__title clamp-3">从一笔刷卡交易出发：收单银行业务系统项目复盘</h3>
     </a>
     <a href="/post/acquiring-bank-system-retrospective/" class="post-card__excerpt clamp-2">
-      几年前，我参与过一套收单银行业务系统的建设。项目刚开始时，我以为主要工作是接收交易报文、调用支付网络，再把成功或失败返回给商户。做进去以后，终端上短短几秒钟的“支付成功”，反而成了整条链路中最简单的部分。
-授权之后还有请款、清算、结算...
+      几年前参与过一套收单银行业务系统的建设。终端上刷卡只需几秒就能弹出“支付成功”，落到系统里，这几秒钟反而只是整条链路的开头。
+授权之后，后面还跟着请款、清算、结算和对账。中间任何一步都可能超时、重复，或者两边记录对不上，系统得随时能查...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -524,6 +524,9 @@
 
     
   </div>
+  
+
+  
   
 </div>
 

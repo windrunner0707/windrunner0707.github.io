@@ -75,12 +75,12 @@
   <meta name="generator" content="Gridea Pro 1.3.1">
   <title>面试八股文-线上问题排查 | 0707&#39;s Blog</title>
   
-<meta name="description" content="线上排障不能只背工具名。回答时先说明如何确认影响范围和时间点，再用指标、日志和线程或堆转储验证假设，最后才谈修复。下面以 Java 服务的 CPU、内存和死锁问题为例，并补充 Arthas 与可观测性体系的实战用法。 先确认现象和影响 先确认问题从什么时候开始、影响哪些实例和请求，再根据现象判断方向。 在线上系统中，当 CPU 或内存负载过高时，通常会导致以下现象： C&amp;hellip;">
+<meta name="description" content="线上排障不能只背命令。不管是面试回答还是实际值班，核心都是顺序：先确认影响范围和时间点，再用指标、日志、线程或堆转储验证假设，止损和修复放在有证据之后。下面以 Java 服务的 CPU 飙高、内存异常和死锁为例，把基础排障步骤、Arthas 在线诊断和可观测性体系串起来梳理一遍。 一、先确认现象和影响范围 收到告警后，先搞清楚问题从什么时候开始、影响了哪些实例和请求，再根据表现判断方向：&amp;hellip;">
 <link rel="canonical" href="https://windrunner0707.tech/post/production-troubleshooting-notes/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"面试八股文-线上问题排查","url":"https://windrunner0707.tech/post/production-troubleshooting-notes/","description":"线上排障不能只背工具名。回答时先说明如何确认影响范围和时间点，再用指标、日志和线程或堆转储验证假设，最后才谈修复。下面以 Java 服务的 CPU、内存和死锁问题为例，并补充 Arthas 与可观测性体系的实战用法。 先确认现象和影响 先确认问题从什么时候开始、影响哪些实例和请求，再根据现象判断方向。 在线上系统中，当 CPU 或内存负载过高时，通常会导致以下现象： C\u0026hellip;","image":"https://windrunner0707.tech/post-images/mian-shi-ba-gu-wen-xian-shang-wen-ti-pai-cha.webp","datePublished":"2023-10-25T00:00:00+08:00","dateModified":"2026-09-25T22:26:44+08:00","author":{"@type":"Person","name":"Qiqi Bai","url":"https://windrunner0707.tech/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://windrunner0707.tech/images/avatar.png"},"name":"0707's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"面试八股文-线上问题排查","url":"https://windrunner0707.tech/post/production-troubleshooting-notes/","description":"线上排障不能只背命令。不管是面试回答还是实际值班，核心都是顺序：先确认影响范围和时间点，再用指标、日志、线程或堆转储验证假设，止损和修复放在有证据之后。下面以 Java 服务的 CPU 飙高、内存异常和死锁为例，把基础排障步骤、Arthas 在线诊断和可观测性体系串起来梳理一遍。 一、先确认现象和影响范围 收到告警后，先搞清楚问题从什么时候开始、影响了哪些实例和请求，再根据表现判断方向：\u0026hellip;","image":"https://windrunner0707.tech/post-images/mian-shi-ba-gu-wen-xian-shang-wen-ti-pai-cha.webp","datePublished":"2023-10-25T00:00:00+08:00","dateModified":"2026-09-25T22:26:44+08:00","author":{"@type":"Person","name":"Qiqi Bai","url":"https://windrunner0707.tech/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://windrunner0707.tech/images/avatar.png"},"name":"0707's Blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://windrunner0707.tech","name":"0707's Blog","position":1},{"@type":"ListItem","item":"https://windrunner0707.tech/post/production-troubleshooting-notes/","name":"面试八股文-线上问题排查","position":2}]}</script>
 <meta property="og:title" content="面试八股文-线上问题排查">
-<meta property="og:description" content="线上排障不能只背工具名。回答时先说明如何确认影响范围和时间点，再用指标、日志和线程或堆转储验证假设，最后才谈修复。下面以 Java 服务的 CPU、内存和死锁问题为例，并补充 Arthas 与可观测性体系的实战用法。 先确认现象和影响 先确认问题从什么时候开始、影响哪些实例和请求，再根据现象判断方向。 在线上系统中，当 CPU 或内存负载过高时，通常会导致以下现象： C&amp;hellip;">
+<meta property="og:description" content="线上排障不能只背命令。不管是面试回答还是实际值班，核心都是顺序：先确认影响范围和时间点，再用指标、日志、线程或堆转储验证假设，止损和修复放在有证据之后。下面以 Java 服务的 CPU 飙高、内存异常和死锁为例，把基础排障步骤、Arthas 在线诊断和可观测性体系串起来梳理一遍。 一、先确认现象和影响范围 收到告警后，先搞清楚问题从什么时候开始、影响了哪些实例和请求，再根据表现判断方向：&amp;hellip;">
 <meta property="og:url" content="https://windrunner0707.tech/post/production-troubleshooting-notes/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="0707's Blog">
@@ -88,7 +88,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://windrunner0707.tech/post/production-troubleshooting-notes/">
 <meta name="twitter:title" content="面试八股文-线上问题排查">
-<meta name="twitter:description" content="线上排障不能只背工具名。回答时先说明如何确认影响范围和时间点，再用指标、日志和线程或堆转储验证假设，最后才谈修复。下面以 Java 服务的 CPU、内存和死锁问题为例，并补充 Arthas 与可观测性体系的实战用法。 先确认现象和影响 先确认问题从什么时候开始、影响哪些实例和请求，再根据现象判断方向。 在线上系统中，当 CPU 或内存负载过高时，通常会导致以下现象： C&amp;hellip;">
+<meta name="twitter:description" content="线上排障不能只背命令。不管是面试回答还是实际值班，核心都是顺序：先确认影响范围和时间点，再用指标、日志、线程或堆转储验证假设，止损和修复放在有证据之后。下面以 Java 服务的 CPU 飙高、内存异常和死锁为例，把基础排障步骤、Arthas 在线诊断和可观测性体系串起来梳理一遍。 一、先确认现象和影响范围 收到告警后，先搞清楚问题从什么时候开始、影响了哪些实例和请求，再根据表现判断方向：&amp;hellip;">
 <meta name="twitter:image" content="https://windrunner0707.tech/post-images/mian-shi-ba-gu-wen-xian-shang-wen-ti-pai-cha.webp">
 </head>
 <body class="flavor-theme">
@@ -248,7 +248,7 @@
       <span class="article-meta__item">2023-10-25</span>
       
       <span class="article-meta__sep">·</span>
-      <span class="article-meta__item">9 分钟阅读</span>
+      <span class="article-meta__item">8 分钟阅读</span>
       
     </div>
     
@@ -279,48 +279,28 @@
     </nav>
 
     <div class="article-content">
-      <p>线上排障不能只背工具名。回答时先说明如何确认影响范围和时间点，再用指标、日志和线程或堆转储验证假设，最后才谈修复。下面以 Java 服务的 CPU、内存和死锁问题为例，并补充 Arthas 与可观测性体系的实战用法。</p>
-<ol>
-<li>先确认现象和影响</li>
-</ol>
-<p>先确认问题从什么时候开始、影响哪些实例和请求，再根据现象判断方向。</p>
-<blockquote>
-<p>在线上系统中，当 CPU 或内存负载过高时，通常会导致以下现象：</p>
-<p>CPU负载高：请求响应时间增加，服务性能下降，甚至出现服务宕机。</p>
-<p>内存负载高：可能会出现频繁的垃圾回收（GC）操作，尤其是 Full GC，或者出现内存溢出（OutOfMemoryError）。</p>
-<p>死锁问题：程序无响应，线程一直等待，CPU使用率突然降低，系统几乎卡死。</p>
-<p>通过监控工具（如 Prometheus、Grafana、Kibana 等），我们可以实时监控系统的 CPU 和内存使用情况，还可以结合 APM 工具（如 New Relic、Pinpoint）监控请求性能。</p>
-</blockquote>
-<ol start="2">
-<li>初步诊断</li>
-</ol>
-<p>接下来，我们可以根据不同的现象进行初步诊断，说明会优先查看哪些指标，并使用什么工具。</p>
-<p>可以这样回答：</p>
-<blockquote>
-<p>CPU 过高时，先用 <code>top</code> 或 <code>pidstat</code> 找到进程，再用 <code>top -H -p &lt;pid&gt;</code> 找到高 CPU 线程。将十进制线程 ID 转成十六进制后，在 <code>jstack</code> 输出中定位对应的 <code>nid</code>，连续采集几次堆栈，判断线程是否反复停在同一段代码。</p>
-</blockquote>
-<blockquote>
-<p>对于内存负载过高，我会检查 GC 日志，以判断是否是由于频繁的垃圾回收导致内存回收不及时。JDK 9 及以上使用统一日志参数（如 <code>-Xlog:gc*</code>），JDK 8 才使用 <code>-XX:+PrintGCDetails</code> 等参数。同时可以使用 jmap 命令生成堆内存快照（Heap Dump），并结合 MAT（Memory Analyzer Tool） 来分析哪些对象占用了大量内存。</p>
-</blockquote>
-<blockquote>
-<p>对于死锁问题，最常见的是通过 jstack 查看线程堆栈，检查是否有线程处于等待锁的状态。如果是多线程引发的死锁问题，线程堆栈中会显示哪些线程正在等待获得其他线程持有的锁资源。</p>
-</blockquote>
-<ol start="3">
-<li>深入定位</li>
-</ol>
-<p>初步判断后，继续用连续采样、日志、GC、下游延迟和近期发布记录交叉验证，不要只依赖一份快照。</p>
-<blockquote>
-<p>CPU 负载高：<code>jstack</code> 不提供线程 CPU 使用率，需要先从系统工具取得线程 ID，再到线程转储中匹配。单次堆栈只是快照，应连续采样，并结合请求量、GC、下游延迟和最近发布记录判断原因。</p>
-</blockquote>
-<blockquote>
-<p>内存问题：生成堆内存快照后，我会使用 MAT 等工具分析哪些类或对象占用了大量内存。例如，大量不应长期存活的对象可能意味着内存泄漏；也可以用 <code>jmap -histo</code> 查看 JVM 中各类对象的数量分布，再结合业务场景定位内存热点。</p>
-</blockquote>
-<blockquote>
-<p>死锁问题：通过 jstack 可以分析哪些线程进入了死锁状态。如果确认有死锁，通常会在堆栈中看到 Thread-1 等待 Thread-2 的锁，而 Thread-2 又在等待 Thread-1 的锁。此时可以使用线程转储信息（如 jstack 或 jconsole）找到具体的锁争用代码，并通过代码审查或调整锁的顺序来解决死锁问题。</p>
-</blockquote>
-<h3 id="arthas">Arthas：在线验证假设</h3>
-<p>Arthas 适合在不重启 Java 进程的前提下查看 JVM、线程、方法调用和对象情况。它的价值不在于把所有命令都跑一遍，而在于用低风险的观察手段验证一个明确假设：例如“慢请求是否集中在某个方法”“某个接口的参数是否异常”“CPU 高是否由 GC 或指定线程引起”。</p>
-<p>常用的起手式如下：</p>
+      <p>线上排障不能只背命令。不管是面试回答还是实际值班，核心都是顺序：先确认影响范围和时间点，再用指标、日志、线程或堆转储验证假设，止损和修复放在有证据之后。下面以 Java 服务的 CPU 飙高、内存异常和死锁为例，把基础排障步骤、Arthas 在线诊断和可观测性体系串起来梳理一遍。</p>
+<h2 id="heading">一、先确认现象和影响范围</h2>
+<p>收到告警后，先搞清楚问题从什么时候开始、影响了哪些实例和请求，再根据表现判断方向：</p>
+<ul>
+<li><strong>CPU 负载高</strong>：请求响应时间拉长、吞吐下降，严重时服务无响应甚至宕机。</li>
+<li><strong>内存负载高</strong>：GC 变频繁（尤其是 Full GC），或者直接出现 <code>OutOfMemoryError</code>。</li>
+<li><strong>死锁</strong>：服务卡死、接口长时间无响应，线程都在等锁，CPU 使用率反而可能突然掉下去。</li>
+</ul>
+<p>这一步先看监控和日志平台（如 Prometheus、Grafana、Kibana）以及 APM 工具（如 New Relic、Pinpoint、SkyWalking），把异常时间窗口和受影响的实例框出来，再决定要不要登机器进一步查。</p>
+<h2 id="heading-1">二、按问题类型定位根因</h2>
+<p>初步判断方向后，不要只凭一份快照下结论，需要结合连续采样、日志、GC、下游延迟和近期发布记录交叉验证。</p>
+<h3 id="cpu-">CPU 负载高</h3>
+<p>先用 <code>top</code> 或 <code>pidstat</code> 找到高占用的 Java 进程，再用 <code>top -H -p &lt;pid&gt;</code> 找出消耗 CPU 的线程。<code>jstack</code> 本身不提供线程 CPU 使用率，需要把系统工具查到的十进制线程 ID 转成十六进制，再到 <code>jstack</code> 输出里匹配对应的 <code>nid</code>。</p>
+<p>单次堆栈只是某一刻的快照，应该间隔几秒连续采几次，观察线程是否反复停在同一段代码上；同时对照请求量、GC 频率、下游延迟和最近发布记录，区分是业务代码热点计算还是频繁 GC 拖高了 CPU。</p>
+<h3 id="heading-2">内存负载高</h3>
+<p>先查 GC 日志，判断是不是频繁垃圾回收导致内存一直回收不过来。注意版本参数差异：JDK 9 及以上使用统一日志参数（如 <code>-Xlog:gc*</code>），JDK 8 才使用 <code>-XX:+PrintGCDetails</code> 等参数。</p>
+<p>想看各类对象的数量分布，可以先用 <code>jmap -histo</code> 快速扫一遍；需要查具体引用链时，再用 <code>jmap</code> 导出堆内存快照（Heap Dump），放到 MAT（Memory Analyzer Tool）里分析哪些类或对象占用了大量内存。大量不该长期存活的对象一直挂在堆里，通常指向内存泄漏。</p>
+<h3 id="heading-3">死锁</h3>
+<p>最直接的办法是用 <code>jstack</code>（或 <code>jconsole</code>）查看线程堆栈，找长时间停在等待锁状态的线程。确认死锁时，堆栈里通常会明确出现互相等待的关系（例如 Thread-1 等待 Thread-2 持有的锁，而 Thread-2 又在等 Thread-1 的锁）。顺着堆栈回到代码，就能定位具体的锁争用位置。</p>
+<h2 id="-arthas-">三、用 Arthas 在线验证假设</h2>
+<p>Arthas 适合在不重启 Java 进程的前提下查看 JVM、线程、方法调用和对象状态。上手前最好先有一个明确假设（比如“慢请求是否集中在某个方法”“某个接口的入参是否异常”“CPU 高是不是 GC 或某个特定线程引起的”），再用低风险命令验证，不必把所有命令跑一遍。</p>
+<p>常用的起手命令如下：</p>
 <pre><code class="language-bash"># 连接目标 Java 进程；生产环境应通过受控主机或容器入口执行
 java -jar arthas-boot.jar
 
@@ -333,10 +313,8 @@ thread -n 5
 # 查看某个类加载自哪个 jar，避免同名类或多 ClassLoader 判断错误
 sc -d com.example.order.OrderService
 </code></pre>
-<blockquote>
-<p><code>dashboard</code> 用于快速建立“CPU、堆、GC、线程”全局视图；<code>thread -n 5</code> 可列出 CPU 占用最高的线程，并给出当前堆栈。若看到 GC 线程占比异常，要回到 GC 次数、暂停时间与分配速率判断，不能把业务线程当成唯一方向。</p>
-</blockquote>
-<p>当链路已经缩小到一个类或方法时，再使用方法级命令：</p>
+<p><code>dashboard</code> 用来快速建立 CPU、堆、GC 和线程的全局视图；<code>thread -n 5</code> 会列出 CPU 占用最高的线程及当前堆栈。如果看到 GC 线程占比异常，要回到 GC 次数、暂停时间与对象分配速率去查，别只盯着业务线程。</p>
+<p>等范围缩小到具体的类和方法后，再使用方法级命令：</p>
 <pre><code class="language-bash"># 查看方法调用耗时、异常和返回值；先从有限次数开始
 watch com.example.order.OrderService createOrder '{params, returnObj, throwExp}' -x 2 -n 3
 
@@ -351,17 +329,17 @@ profiler start
 # 等待一段有代表性的业务流量后
 profiler stop --format html --file /tmp/order-cpu.html
 </code></pre>
-<p><code>watch</code> 会暴露参数、返回值或异常，<code>trace</code> 会打印调用树，二者都可能带来性能开销或泄露敏感业务数据。因此线上应遵守几个边界：先限定类、方法、条件与 <code>-n</code> 次数；不要把密码、令牌、身份证号等写进观察表达式；高流量路径优先用采样和短时间窗口；将导出的火焰图或堆转储按敏感数据处理。问题复现或证据收集完成后及时退出 Arthas 并清理临时文件。</p>
-<p>如果怀疑类加载、连接池或缓存对象异常，也可以先看对象数量再决定是否导出堆：</p>
+<p><code>watch</code> 会暴露参数、返回值或异常，<code>trace</code> 会打印调用树，两者都可能带来性能开销或泄露敏感数据。线上操作要守住几条边界：先限定类、方法、触发条件和 <code>-n</code> 次数；不要把密码、令牌、身份证号等写进观察表达式；高流量路径优先用采样和短时间窗口；导出的火焰图或堆转储按敏感数据处理。证据收集完及时退出 Arthas，清掉临时文件。</p>
+<p>怀疑类加载、连接池或缓存对象异常时，也可以先抽样看对象，再决定要不要导出堆：</p>
 <pre><code class="language-bash"># 抽样查看某类实例及字段；结果只是当下快照
 vmtool --action getInstances --className com.example.cache.LocalCache --limit 10
 
 # 导出堆前确认磁盘空间、脱敏与上传路径；优先在从实例或隔离环境执行
 heapdump /tmp/service-heap.hprof
 </code></pre>
-<p>注意：<code>vmtool</code> 获取实例和 <code>heapdump</code> 都可能影响线上服务，并且 heap dump 常包含用户数据。它们应是有审批、可回滚、已确认磁盘容量后的动作；<code>vmtool</code> 的少量样本也不能代表全部对象分布。多数场景先用 GC 指标、类直方图和 Arthas 的轻量观察缩小范围。</p>
-<h3 id="heading">可观测性：让排障从“登录机器”变成“沿请求找证据”</h3>
-<p>可观测性不是把指标、日志和链路追踪分别装上就结束，而是让三类数据能用同一个请求、实例、版本和时间窗口关联。实践中可以以四个黄金信号组织看板和告警：</p>
+<p><code>vmtool</code> 获取实例和 <code>heapdump</code> 都可能影响线上服务，而且 heap dump 往往包含用户数据。执行前应确认审批、回滚预案和磁盘剩余空间，优先在从实例或隔离环境操作；<code>vmtool</code> 的少量样本也不能代表全量对象分布。多数场景先靠 GC 指标、类直方图和 Arthas 轻量观察缩小范围就够了。</p>
+<h2 id="heading-4">四、用可观测性沿请求找证据</h2>
+<p>把指标、日志和链路追踪各自装上还不够，真正好用的可观测性，要能让三类数据通过同一个请求、实例、版本和时间窗口关联起来。看板和告警可以按四个黄金信号来组织：</p>
 <table>
 <thead>
 <tr>
@@ -393,59 +371,31 @@ heapdump /tmp/service-heap.hprof
 </tr>
 </tbody>
 </table>
-<p>指标系统（如 Prometheus + Grafana）适合发现趋势、分实例比较和告警；日志系统（如 ELK/OpenSearch）适合检索错误上下文；链路追踪系统（如 SkyWalking、Jaeger、Tempo 或 OpenTelemetry 生态）适合把一次慢请求拆到服务、SQL、缓存和 RPC 调用。选型可以不同，但应统一服务名、环境、区域、实例、版本等标签，避免同一个服务在三套系统中名称不一致。</p>
-<p>日志至少应包含 <code>timestamp</code>、<code>level</code>、<code>service</code>、<code>env</code>、<code>instance</code>、<code>traceId</code>、<code>spanId</code>、<code>requestPath</code>、<code>costMs</code>、<code>errorCode</code> 等可检索字段。入口层生成或透传 <code>traceId</code>，并写入日志 MDC；异步线程、消息队列消费和 RPC 调用也要显式传递上下文。这样看到 P99 升高时，可以从异常或慢请求的 traceId 进入链路，再回到对应实例和时间范围检索日志，而不是在海量日志中猜关键词。</p>
-<h3 id="heading-1">一次慢请求的实战排查路径</h3>
-<p>假设告警显示“下单接口 P99 从 300ms 升到 4s，5xx 未明显上升”，可以按下面顺序处理：</p>
+<p>三类工具分工明确：指标系统（如 Prometheus + Grafana）看趋势、做实例对比和告警；日志系统（如 ELK/OpenSearch）查错误上下文；链路追踪系统（如 SkyWalking、Jaeger、Tempo 或 OpenTelemetry 生态）把一次慢请求拆到服务、SQL、缓存和 RPC 调用。具体组件可以按团队习惯选，但服务名、环境、区域、实例、版本这些标签必须统一，避免同一个服务在三套系统里叫法不一致。</p>
+<p>结构化日志至少要带上 <code>timestamp</code>、<code>level</code>、<code>service</code>、<code>env</code>、<code>instance</code>、<code>traceId</code>、<code>spanId</code>、<code>requestPath</code>、<code>costMs</code>、<code>errorCode</code> 等可检索字段。入口层生成或透传 <code>traceId</code> 并写入日志 MDC，异步线程、消息队列消费和 RPC 调用也要显式传递上下文。这样看到 P99 升高时，就能从慢请求的 <code>traceId</code> 进链路，再回到对应实例和时间范围检索日志，不用在海量日志里盲猜关键词。</p>
+<h2 id="heading-5">五、一次慢请求的实战排查路径</h2>
+<p>假设告警提示“下单接口 P99 从 300ms 升到 4s，5xx 未明显上升”，可以按下面顺序推进：</p>
 <ol>
-<li><strong>定边界</strong>：确认开始时间、影响比例、接口、地域、版本与实例。对比正常实例和异常实例，避免把全站平均值当作结论。</li>
-<li><strong>看信号关联</strong>：在同一时间窗口查看 QPS、错误率、CPU、GC、线程池活跃数/队列长度、数据库连接池和下游延迟。若 QPS 平稳但某个下游 span 变慢，优先查依赖；若线程池队列增长，查阻塞位置和池配置。</li>
-<li><strong>沿 trace 下钻</strong>：挑选慢请求的 trace，定位耗时最长的 span；查看它关联的结构化日志和错误码。对数据库调用同时确认慢 SQL、锁等待与连接池等待，不能只看应用总耗时。</li>
-<li><strong>用 Arthas 验证</strong>：在一台异常实例短时间执行 <code>thread -n 5</code>、<code>trace</code> 或 <code>monitor</code>，验证热点是否与链路判断一致。观察次数要小，避免在所有实例上同时执行重命令。</li>
-<li><strong>止损与修复</strong>：根据证据选择扩容、摘除异常实例、限流/降级、回滚或切流。止损动作之后继续观察同一组 SLI，确认 P99、错误率和饱和度同时恢复；随后修复根因并补回归测试、告警和运行手册。</li>
+<li>先定边界：确认开始时间、影响比例、接口、地域、版本和实例。把异常实例和正常实例放在一起对比，别把全站平均值当成结论。</li>
+<li>对照信号关联：在同一时间窗口看 QPS、错误率、CPU、GC、线程池活跃数与队列长度、数据库连接池和下游延迟。如果 QPS 平稳但某个下游 span 变慢，优先查依赖；如果线程池队列在涨，先看阻塞位置和池配置。</li>
+<li>沿 trace 下钻：挑几条慢请求的 trace，找到耗时最长的 span，再查关联的结构化日志和错误码。涉及数据库调用时，要同时看慢 SQL、锁等待和连接池等待，不能只看应用层总耗时。</li>
+<li>用 Arthas 验证：挑一台异常实例，短时间执行 <code>thread -n 5</code>、<code>trace</code> 或 <code>monitor</code>，核对热点是否和链路判断一致。限制好观察次数，不要在所有实例上同时跑重命令。</li>
+<li>止损与修复：根据证据决定扩容、摘除异常实例、限流降级、回滚还是切流。止损后继续盯着同一组 SLI，确认 P99、错误率和饱和度一起回落，再去修根因，并补上回归测试、告警和运行手册。</li>
 </ol>
-<p>这一流程的关键是“假设—证据—结论”：例如“数据库慢”不能只凭接口慢就下结论，至少应有 trace 中的 SQL span、数据库慢查询/锁等待或连接池等待等证据相互印证。</p>
+<p>整条路径的核心是按“假设—证据—结论”推进。比如怀疑“数据库慢”，不能只凭接口响应慢就定性，至少要有 trace 里的 SQL span，以及数据库慢查询、锁等待或连接池等待等证据互相印证。</p>
 <p><img src="/post-images/production-troubleshooting-path.svg" alt="线上故障从告警、界定范围到验证恢复的排查路径" /></p>
-<p><em>图：线上排障不是工具命令的堆叠，而是一条从告警到证据、止损和复盘的闭环。</em></p>
-<ol start="4">
-<li>修复与验证</li>
-</ol>
-<p>先止损并保留现场，再按问题类型修复。调整参数只能缓解症状，不能替代对代码、对象生命周期和锁顺序的分析。</p>
-<blockquote>
-<p>CPU负载高的解决措施：</p>
-</blockquote>
-<blockquote>
-<p>对于热点代码问题，我会优化代码逻辑，避免不必要的复杂计算或耗时操作。对于 IO 密集型操作，可以考虑使用异步处理或批量处理的方式，降低 CPU 占用。</p>
-<p>如果 CPU 消耗来自频繁 GC，应先判断是堆容量不足、对象分配过快还是内存泄漏。调整 <code>-Xmx</code> 或收集器可能缓解症状，但不能替代对分配热点和对象生命周期的分析；CMS 已在较新的 JDK 中移除，不宜再作为通用方案。</p>
-</blockquote>
-<blockquote>
-<p>内存负载高的解决措施：</p>
-</blockquote>
-<blockquote>
-<p>如果是内存泄漏问题，通常会通过分析堆内存快照找到未及时释放的对象，修复对象生命周期管理中的问题。</p>
-<p>调整堆内存大小，例如通过调整 -Xmx 参数增加堆内存上限，或者通过优化代码减少大对象的创建频率，避免内存占用过高。</p>
-</blockquote>
-<blockquote>
-<p>死锁问题的解决措施：</p>
-</blockquote>
-<blockquote>
-<p>对于代码中的锁争用问题，我会检查代码中的锁的使用顺序，确保锁的获取顺序一致，避免产生环形等待。如果需要在高并发环境中使用锁，可以使用诸如 ReentrantLock 或使用无锁并发算法来降低锁的使用频率。</p>
-<p>可以通过 tryLock() 方法替代传统的 synchronized 来实现非阻塞锁，并设置合理的超时机制，避免长时间等待锁。</p>
-</blockquote>
-<ol start="5">
-<li>预防</li>
-</ol>
-<p>日常开发中，把性能检查、内存监控和并发审查放进交付流程，避免每次都等到线上出问题才处理。</p>
-<blockquote>
-<p>为了避免 CPU、内存负载过高和死锁问题，我们可以采取以下预防措施：</p>
-</blockquote>
-<blockquote>
-<p>代码层面优化：定期进行代码审查，关注性能瓶颈，避免无效循环和阻塞操作。在并发编程时，使用更高级别的并发控制工具如 ConcurrentHashMap 或者 ForkJoinPool 来提高并发处理的效率。</p>
-<p>内存管理：通过设置合理的 JVM 参数和使用工具如 JVisualVM、Prometheus 等对应用的内存使用情况进行监控，提前发现潜在问题。还可以引入内存池等机制来管理大对象。</p>
-<p>监控与报警：借助 APM 工具（如 Skywalking、Prometheus 等），实时监控 CPU 和内存的使用情况，设置预警阈值，确保在问题恶化之前就能处理。</p>
-</blockquote>
-<p>可观测性还应成为日常交付的一部分：为关键接口定义 SLI/SLO（例如可用性、P99 延迟与错误率），告警优先围绕用户影响和错误预算，而非只对 CPU 设单一阈值；每次发布给指标和日志带上版本标签，保留发布事件；为数据库、缓存、消息队列、线程池和连接池配置容量看板；演练一次从告警到 trace、日志、实例诊断再到回滚的流程。这样告警响起时，值班人员拿到的是可执行的排障入口，而不只是“机器负载高”。</p>
-<p>实际处理顺序可以固定为：先止损并保留现场，再确认现象，随后用多份证据定位。CPU 看进程、线程和连续堆栈；内存看 GC 趋势、对象分布和堆转储；死锁看线程等待关系。修复后用相同指标验证效果，并补上能更早发现同类问题的告警。</p>
+<p><em>图：线上排障从告警和界定范围开始，沿着证据完成定位、止损与复盘。</em></p>
+<h2 id="heading-6">六、止损后的针对性修复</h2>
+<p>线上先止损并保留现场，再按问题类型修根因。调 JVM 参数往往只能缓解症状，代替不了对代码逻辑、对象生命周期和锁顺序的排查。</p>
+<ul>
+<li><strong>CPU 负载高</strong>：如果是热点计算，优化代码逻辑、去掉不必要的重复或复杂运算；IO 密集型操作可以考虑改成异步或批量处理。如果高 CPU 来自频繁 GC，先查清是堆容量不够、对象分配过快还是内存泄漏，再决定调 <code>-Xmx</code>、换收集器还是改分配逻辑。CMS 在较新的 JDK 中已经移除，不要再作为通用方案。</li>
+<li><strong>内存负载高</strong>：确认内存泄漏后，顺着堆转储找到未及时释放的对象，修复生命周期管理；如果是容量或分配问题，再通过调整 <code>-Xmx</code> 上限、减少大对象频繁创建来缓解。</li>
+<li><strong>死锁</strong>：检查加锁顺序，保证各路径按一致顺序获取锁，消除环形等待。高并发场景下也可以视情况改用 <code>ReentrantLock</code> 或无锁并发结构，或者用带超时的 <code>tryLock()</code> 替代无限期阻塞的 <code>synchronized</code>。</li>
+</ul>
+<h2 id="heading-7">七、把排查和预防放进日常交付</h2>
+<p>日常开发里把检查和可观测性前置，比每次出了线上故障再救火划算得多。</p>
+<p>代码和内存管理上，定期做代码审查，留意无效循环、长阻塞和锁使用，并发场景优先用 <code>ConcurrentHashMap</code>、<code>ForkJoinPool</code> 等成熟并发工具；结合业务配置合理的 JVM 参数，大对象按需引入对象池或复用机制，日常借助 JVisualVM 和监控指标提前观察内存趋势。</p>
+<p>监控和发布这块，给关键接口定义 SLI/SLO（如可用性、P99 延迟与错误率），告警尽量围绕用户影响和错误预算，别只给 CPU 设单一阈值；每次发布给指标和日志打上版本标签并保留发布事件；为数据库、缓存、消息队列、线程池和连接池建好容量看板。平时顺手演练一次从告警到 trace、日志、实例诊断再到回滚的流程，值班时拿到告警就有明确的排查入口；每次修复完，也用同一组指标验收效果，并把能更早暴露同类问题的告警补上。</p>
 
     </div>
   </div>

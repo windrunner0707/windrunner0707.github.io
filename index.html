@@ -403,8 +403,8 @@
       <h3 class="post-card__title clamp-3">银行在线开户流程架构设计：API-Led、状态机与异步风控</h3>
     </a>
     <a href="/post/bank-online-onboarding-architecture/" class="post-card__excerpt clamp-2">
-      在线开户不是一条同步接口：用户可以在 Web 或 Mobile 上分多次填资料，身份核验和风控又依赖外部系统，最终的账户开立还必须防止重复。若把这些动作塞进一次 HTTP 请求，超时、重复提交和外部依赖抖动很快会让流程失控。
-本文设计...
+      在线开户很难靠一条同步接口走完：用户会在 Web 或 Mobile 上分多次填资料，身份核验和风控又依赖外部系统，最终开户还得防止重复。如果把这些动作全塞进一次 HTTP 请求，超时、重复提交和外部依赖抖动很快就会把流程拖垮。
+本文给...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -469,8 +469,8 @@
       <h3 class="post-card__title clamp-3">元数据驱动的多租户 ERP：SaaS 产品架构设计与难点</h3>
     </a>
     <a href="/post/metadata-driven-multi-tenant-erp/" class="post-card__excerpt clamp-2">
-      大型企业级 SaaS ERP 的难点，不只是处理订单、库存和结算，还要让一套标准产品服务多个客户，同时允许客户安全地扩展字段、页面和业务规则。公共能力要能持续升级，租户定制也不能牵动核心交易的稳定性。
-一种做法是把系统分成两层：Jav...
+      做企业级 SaaS ERP 时，把订单、库存和结算本身跑通只是前半程，真正麻烦的是用同一套代码同时服务很多家客户：公共能力得持续升级，各家客户又要在字段、页面和业务规则上做定制，而且定制不能拖垮核心交易的稳定性。
+一种常见做法是把系统...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -502,7 +502,7 @@
       <h3 class="post-card__title clamp-3">从 LLM、LiteLLM 到 RAG：一个本地 PDF 问答项目的 AI 实践</h3>
     </a>
     <a href="/post/local-pdf-qa-llm-to-rag/" class="post-card__excerpt clamp-2">
-      最近我做了一个本地 PDF 问答 Demo：上传一本电子书，系统提取内容并建立知识库；在页面中选中这本书后，就可以针对书里的内容提问。模型、数据库和应用都运行在本机，不依赖云端 AI 服务。完整项目代码已经上传到 GitHub：win...
+      最近写了一个本地 PDF 问答 Demo：上传一本电子书，提取内容并建库，在页面里选中这本书就能针对书里的内容提问。模型、数据库和应用全跑在本机，不依赖云端 AI 服务，代码已经放到 GitHub：windrunner0707/ai-...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -567,8 +567,8 @@
       <h3 class="post-card__title clamp-3">金融项目中的 GitOps 实践复盘：从自动部署到可审计的持续交付</h3>
     </a>
     <a href="/post/gitops-in-finance-retrospective/" class="post-card__excerpt clamp-2">
-      在金融项目里，把应用自动部署到 Kubernetes 只是起点。更难的是每次变更都经过授权、能够追踪和复现，出现问题时还要安全恢复。
-我曾参与过一个收单银行相关项目，其中交付团队、平台团队和云基础设施团队共同维护运行环境。随着应用和集...
+      之前参与过一个收单银行相关项目，运行环境由交付团队、平台团队和云基础设施团队共同维护。应用和集群数量上来之后，脚本、人工操作和分散配置带来的问题越来越明显：同一份配置在不同环境中不一致，线上变更很难还原，部署权限边界也模糊。
+对金融系...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -670,6 +670,12 @@
           
           
           <a href="/tag/api/" class="tag-pill">API</a>
+          
+          
+          
+          
+          
+          
           
           
           

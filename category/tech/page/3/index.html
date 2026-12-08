@@ -253,11 +253,9 @@
       <h3 class="post-card__title clamp-3">面试八股文-数据库事务，隔离级别</h3>
     </a>
     <a href="/post/database-transactions-isolation-levels/" class="post-card__excerpt clamp-2">
-      事务题容易停留在定义背诵。面试时更重要的是讲清楚：不同隔离级别允许看到什么数据，以及业务如何处理并发冲突。
+      事务题容易停留在背定义。面试和日常排查里，更重要的是讲清楚两件事：不同隔离级别下各自能看到什么数据，以及业务代码怎么处理并发冲突。
 ACID 属性
-ACID 是事务四个属性的缩写。它们分别描述一组操作如何提交、彼此如何可见，以及提交后的结果如何保存：
-
-原子...
+ACID 是事务四个属性的缩写，分别约束一组操作怎么提交、彼此怎么隔离，以及结果如何落...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -287,14 +285,12 @@ ACID 是事务四个属性的缩写。它们分别描述一组操作如何提交
       <h3 class="post-card__title clamp-3">面试八股文-死锁</h3>
     </a>
     <a href="/post/deadlock-fundamentals/" class="post-card__excerpt clamp-2">
-      死锁的四个必要条件（Coffman 条件）
-死锁指多个执行单元各自持有资源，同时等待对方释放资源，结果谁也无法继续。以下四个条件同时成立时才可能发生死锁。
+      死锁指多个执行单元各自持有资源，同时等待对方释放资源，结果谁也无法继续。排查和预防死锁，核心都绕不开它的四个必要条件。
 
+一、死锁的四个必要条件（Coffman 条件）
+以下四个条件同时成立时，才可能发生死锁：
 
-互斥条件：至少有一个资源不能共享，必须由一个线程独占。
-
-
-占有并等待：线...
+互斥：至少有一个资源...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -328,7 +324,7 @@ ACID 是事务四个属性的缩写。它们分别描述一组操作如何提交
   
   TypeScript 学习路线总览（支持放大、缩小和拖动）
 
-TypeScript 是 JavaScript 的超集。它在 JavaScript 之上增加静态类型检查、编辑器提示和更可靠的重构能力，最后仍会...
+TypeScript 的类型系统不小，刚学时很容易把语法都看了一遍，真写项目还是用不顺手。上面这张导图是我整理的整体路线，下面按环境、基础类型、...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -353,6 +349,17 @@ TypeScript 是 JavaScript 的超集。它在 JavaScript 之上增加静态类型
 
     
   </div>
+  
+
+  
+  
+  <nav class="pagination" aria-label="分页导航">
+    
+    <a href="/category/tech/page/2/" class="btn btn--secondary">&larr; 上一页</a>
+    
+    <span class="pagination__info">3 / 3</span>
+    
+  </nav>
   
 </div>
 

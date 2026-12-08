@@ -75,12 +75,12 @@
   <meta name="generator" content="Gridea Pro 1.3.1">
   <title>面试八股文的实际应用：用绞杀者模式完成商品与库存微服务解耦 | 0707&#39;s Blog</title>
   
-<meta name="description" content="很多面试题看起来像是在背概念：微服务为什么要独立数据库？ThreadLocal 有什么风险？AOP 适合解决什么问题？配置中心如何实现动态开关？同步调用和异步调用有什么区别？ 做系统改造时，这些“八股文”常常会在同一天出现。一个动态开关，背后可能同时牵出 ThreadLocal、AOP、配置中心、线程池和跨服务调用。 本文以一次商品与库存微服务解耦为背景，复盘如何使用绞杀者模式、动态 Toggle、AOP、Apollo、ThreadLocal 和 HTTP 接口，在不中断线上业务的前提下，将共享数据库逐步改造成边界清晰的微服务架构。">
+<meta name="description" content="微服务独立数据库、ThreadLocal、AOP、动态开关、同步与异步调用，平时拆开看都像面试八股。可真动手拆系统时，它们经常会在同一天撞到一起：一个动态开关背后，可能同时牵出上下文传递、切面拦截、线程池和跨服务调用。 这篇以一次商品与库存微服务的解耦为背景，复盘如何用绞杀者模式，配合 Apollo 动态 Toggle、AOP、ThreadLocal 和 HTTP 接口，在不中断线上业务的前提下，把共享数据库逐步拆成边界清晰的服务。">
 <link rel="canonical" href="https://windrunner0707.tech/post/strangler-fig-microservice-decoupling/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"面试八股文的实际应用：用绞杀者模式完成商品与库存微服务解耦","url":"https://windrunner0707.tech/post/strangler-fig-microservice-decoupling/","description":"很多面试题看起来像是在背概念：微服务为什么要独立数据库？ThreadLocal 有什么风险？AOP 适合解决什么问题？配置中心如何实现动态开关？同步调用和异步调用有什么区别？ 做系统改造时，这些“八股文”常常会在同一天出现。一个动态开关，背后可能同时牵出 ThreadLocal、AOP、配置中心、线程池和跨服务调用。 本文以一次商品与库存微服务解耦为背景，复盘如何使用绞杀者模式、动态 Toggle、AOP、Apollo、ThreadLocal 和 HTTP 接口，在不中断线上业务的前提下，将共享数据库逐步改造成边界清晰的微服务架构。","image":"https://windrunner0707.tech/post-images/mian-shi-ba-gu-wen-de-shi-ji-ying-yong-wei-fu-wu-jiao-sha-shi-jie-ou.jpg","datePublished":"2025-12-25T00:00:00+08:00","dateModified":"2026-07-11T16:50:35+08:00","author":{"@type":"Person","name":"Qiqi Bai","url":"https://windrunner0707.tech/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://windrunner0707.tech/images/avatar.png"},"name":"0707's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"面试八股文的实际应用：用绞杀者模式完成商品与库存微服务解耦","url":"https://windrunner0707.tech/post/strangler-fig-microservice-decoupling/","description":"微服务独立数据库、ThreadLocal、AOP、动态开关、同步与异步调用，平时拆开看都像面试八股。可真动手拆系统时，它们经常会在同一天撞到一起：一个动态开关背后，可能同时牵出上下文传递、切面拦截、线程池和跨服务调用。 这篇以一次商品与库存微服务的解耦为背景，复盘如何用绞杀者模式，配合 Apollo 动态 Toggle、AOP、ThreadLocal 和 HTTP 接口，在不中断线上业务的前提下，把共享数据库逐步拆成边界清晰的服务。","image":"https://windrunner0707.tech/post-images/mian-shi-ba-gu-wen-de-shi-ji-ying-yong-wei-fu-wu-jiao-sha-shi-jie-ou.jpg","datePublished":"2025-12-25T00:00:00+08:00","dateModified":"2026-07-11T16:50:35+08:00","author":{"@type":"Person","name":"Qiqi Bai","url":"https://windrunner0707.tech/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://windrunner0707.tech/images/avatar.png"},"name":"0707's Blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://windrunner0707.tech","name":"0707's Blog","position":1},{"@type":"ListItem","item":"https://windrunner0707.tech/post/strangler-fig-microservice-decoupling/","name":"面试八股文的实际应用：用绞杀者模式完成商品与库存微服务解耦","position":2}]}</script>
 <meta property="og:title" content="面试八股文的实际应用：用绞杀者模式完成商品与库存微服务解耦">
-<meta property="og:description" content="很多面试题看起来像是在背概念：微服务为什么要独立数据库？ThreadLocal 有什么风险？AOP 适合解决什么问题？配置中心如何实现动态开关？同步调用和异步调用有什么区别？ 做系统改造时，这些“八股文”常常会在同一天出现。一个动态开关，背后可能同时牵出 ThreadLocal、AOP、配置中心、线程池和跨服务调用。 本文以一次商品与库存微服务解耦为背景，复盘如何使用绞杀者模式、动态 Toggle、AOP、Apollo、ThreadLocal 和 HTTP 接口，在不中断线上业务的前提下，将共享数据库逐步改造成边界清晰的微服务架构。">
+<meta property="og:description" content="微服务独立数据库、ThreadLocal、AOP、动态开关、同步与异步调用，平时拆开看都像面试八股。可真动手拆系统时，它们经常会在同一天撞到一起：一个动态开关背后，可能同时牵出上下文传递、切面拦截、线程池和跨服务调用。 这篇以一次商品与库存微服务的解耦为背景，复盘如何用绞杀者模式，配合 Apollo 动态 Toggle、AOP、ThreadLocal 和 HTTP 接口，在不中断线上业务的前提下，把共享数据库逐步拆成边界清晰的服务。">
 <meta property="og:url" content="https://windrunner0707.tech/post/strangler-fig-microservice-decoupling/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="0707's Blog">
@@ -88,7 +88,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://windrunner0707.tech/post/strangler-fig-microservice-decoupling/">
 <meta name="twitter:title" content="面试八股文的实际应用：用绞杀者模式完成商品与库存微服务解耦">
-<meta name="twitter:description" content="很多面试题看起来像是在背概念：微服务为什么要独立数据库？ThreadLocal 有什么风险？AOP 适合解决什么问题？配置中心如何实现动态开关？同步调用和异步调用有什么区别？ 做系统改造时，这些“八股文”常常会在同一天出现。一个动态开关，背后可能同时牵出 ThreadLocal、AOP、配置中心、线程池和跨服务调用。 本文以一次商品与库存微服务解耦为背景，复盘如何使用绞杀者模式、动态 Toggle、AOP、Apollo、ThreadLocal 和 HTTP 接口，在不中断线上业务的前提下，将共享数据库逐步改造成边界清晰的微服务架构。">
+<meta name="twitter:description" content="微服务独立数据库、ThreadLocal、AOP、动态开关、同步与异步调用，平时拆开看都像面试八股。可真动手拆系统时，它们经常会在同一天撞到一起：一个动态开关背后，可能同时牵出上下文传递、切面拦截、线程池和跨服务调用。 这篇以一次商品与库存微服务的解耦为背景，复盘如何用绞杀者模式，配合 Apollo 动态 Toggle、AOP、ThreadLocal 和 HTTP 接口，在不中断线上业务的前提下，把共享数据库逐步拆成边界清晰的服务。">
 <meta name="twitter:image" content="https://windrunner0707.tech/post-images/mian-shi-ba-gu-wen-de-shi-ji-ying-yong-wei-fu-wu-jiao-sha-shi-jie-ou.jpg">
 </head>
 <body class="flavor-theme">
@@ -248,7 +248,7 @@
       <span class="article-meta__item">2025-12-25</span>
       
       <span class="article-meta__sep">·</span>
-      <span class="article-meta__item">11 分钟阅读</span>
+      <span class="article-meta__item">10 分钟阅读</span>
       
     </div>
     
@@ -261,6 +261,10 @@
       <a href="/tag/wei-fu-wu/" class="tag-pill tag-pill--sm">微服务</a>
       
       <a href="/tag/jia-gou-she-ji/" class="tag-pill tag-pill--sm">架构设计</a>
+      
+      <a href="/tag/spring/" class="tag-pill tag-pill--sm">Spring</a>
+      
+      <a href="/tag/shu-ju-ku/" class="tag-pill tag-pill--sm">数据库</a>
       
     </div>
     
@@ -281,34 +285,32 @@
     </nav>
 
     <div class="article-content">
-      <p>很多面试题看起来像是在背概念：微服务为什么要独立数据库？<code>ThreadLocal</code> 有什么风险？AOP 适合解决什么问题？配置中心如何实现动态开关？同步调用和异步调用有什么区别？</p>
-<p>做系统改造时，这些“八股文”常常会在同一天出现。一个动态开关，背后可能同时牵出 <code>ThreadLocal</code>、AOP、配置中心、线程池和跨服务调用。</p>
-<p>本文以一次商品与库存微服务解耦为背景，复盘如何使用绞杀者模式、动态 Toggle、AOP、Apollo、<code>ThreadLocal</code> 和 HTTP 接口，在不中断线上业务的前提下，将共享数据库逐步改造成边界清晰的微服务架构。</p>
+      <p>微服务独立数据库、<code>ThreadLocal</code>、AOP、动态开关、同步与异步调用，平时拆开看都像面试八股。可真动手拆系统时，它们经常会在同一天撞到一起：一个动态开关背后，可能同时牵出上下文传递、切面拦截、线程池和跨服务调用。</p>
+<p>这篇以一次商品与库存微服务的解耦为背景，复盘如何用绞杀者模式，配合 Apollo 动态 Toggle、AOP、<code>ThreadLocal</code> 和 HTTP 接口，在不中断线上业务的前提下，把共享数据库逐步拆成边界清晰的服务。</p>
 <!-- more -->
 <h2 id="heading">一、项目背景：服务拆开了，数据库却没有拆开</h2>
-<p>系统中已经存在商品服务和库存服务。从部署形态上看，它们是两个微服务；但从数据层看，两个服务仍然访问同一个数据库，而且数据库中混杂了商品、库存等多个业务领域的数据表。</p>
-<p>这种架构属于“应用层拆分、数据层未拆分”。它在微服务改造初期很常见，但会留下几个问题：</p>
+<p>系统里原本已经有商品服务和库存服务。从部署上看，它们是两个独立微服务；但从数据层看，两边仍然连着同一个数据库，库里混放着商品、库存等多个业务领域的表。</p>
+<p>这种“应用拆了、库没拆”的状态在改造初期很常见，留下的问题也很现实：</p>
 <ul>
 <li>商品服务可以绕过库存服务，直接查询甚至修改库存表；</li>
-<li>库存服务也可能依赖商品领域的表结构；</li>
-<li>一方修改表结构，另一方可能被动受到影响；</li>
-<li>两个服务无法真正独立发布、扩容和演进；</li>
-<li>数据库成为隐藏的集成层，服务边界只停留在代码和部署层面。</li>
+<li>库存服务也可能反过来依赖商品领域的表结构；</li>
+<li>一方改表结构，另一方容易被误伤；</li>
+<li>两个服务没法真正独立发布、扩容和演进；</li>
+<li>数据库成了隐式集成层，服务边界只停留在代码和部署层面。</li>
 </ul>
-<p>“微服务独享数据库”在这里有了很具体的目标：收回数据所有权。一个领域的数据由拥有该领域的服务管理，其他服务通过稳定契约访问。</p>
-<p>把表复制到另一个库还不够。改造后，库存数据由库存服务负责，商品服务只能通过 HTTP 接口获取，不再直接读取库存领域的数据。</p>
+<p>“微服务独享数据库”在这里目标很具体：收回数据所有权。一个领域的数据只由对应的服务管理，其他服务通过稳定的接口访问。</p>
+<p>单把表复制到另一个库还不够。改造后，库存数据归库存服务负责，商品服务只能通过 HTTP 接口读取，不再直接查库存表。</p>
 <h2 id="heading-1">二、为什么不能一次性切换</h2>
-<p>最直接的方案是修改商品服务的代码，把原有数据库查询全部替换成库存服务 HTTP 调用，然后一次发布上线。</p>
-<p>但真实生产环境很少允许这样做。新接口可能存在字段映射错误、超时、容量不足或边界场景遗漏。一旦全量切换出现问题，影响的是所有流量；如果回滚还需要重新发版，故障恢复时间会被拉长。</p>
-<p>这正是绞杀者模式（Strangler Fig Pattern）的典型使用场景：保留旧能力，在外围逐步建立新能力，让流量分批迁移，确认稳定后再删除旧实现。</p>
-<p>在本项目中，两条链路并存：</p>
+<p>最省事的做法是直接改商品服务代码，把旧的数据库查询一口气全换成库存服务 HTTP 调用，一次发版上线。</p>
+<p>但线上环境很少允许这么干。新接口可能藏着字段映射错误、超时、容量不够或边界场景遗漏。全量直切一旦出问题，打到的是全部流量；要是回滚还得重新发版，恢复时间会被拉得很长。</p>
+<p>这正是绞杀者模式（Strangler Fig Pattern）派上用场的地方：保留旧路径，在外围先把新路径搭起来，让流量分批迁过去，确认稳了再拆掉旧实现。</p>
+<p>在这个项目里，两条链路会同时并存一段时间：</p>
 <pre><code class="language-text">Toggle 关闭：业务接口 -&gt; 原有 DAO -&gt; 共享数据库
 Toggle 开启：业务接口 -&gt; HTTP Client -&gt; 库存服务 -&gt; 库存数据库
 </code></pre>
-<p>旧链路提供稳定基线和快速回退能力，新链路承载未来架构。Toggle 决定当前请求走哪条链路。</p>
-<p>这也是灰度发布相关八股文的实际含义：灰度不只是“先发一台机器”，还可以是在同一版本中保留两套实现，通过配置动态选择执行路径。</p>
+<p>旧链路用来兜底和快速回退，新链路承接改造后的调用，每次请求走哪边由 Toggle 决定。灰度发布也不只是“先发一台机器”，在同一版本里留着两套实现、靠配置动态切流，同样是工程里常用的手段。</p>
 <h2 id="toggle-">三、Toggle 设计：把切换能力放在请求上下文中</h2>
-<p>项目使用 Apollo 管理动态配置。运维或研发人员可以在不重新发版的情况下修改开关，使指定接口在新旧链路之间切换。</p>
+<p>项目用 Apollo 管动态配置，研发或运维不用重新发版，改一下开关就能让指定接口在新旧链路之间切换。</p>
 <p>核心实现是一个枚举单例：</p>
 <pre><code class="language-java">public enum ToggleUtils {
     INSTANCE;
@@ -328,20 +330,19 @@ Toggle 开启：业务接口 -&gt; HTTP Client -&gt; 库存服务 -&gt; 库存�
     }
 }
 </code></pre>
-<p>这里同时对应三个常见知识点。</p>
-<h3 id="1-">1. 为什么使用枚举单例</h3>
-<p>Toggle 工具类本身不需要保存多份实例。枚举单例写法简洁，并且由 JVM 保证实例唯一，天然避免反射和反序列化创建额外实例的问题。</p>
-<p>不过需要注意：单例只保证 <code>ToggleUtils</code> 实例唯一，并不代表所有请求共享同一个 Toggle 值。真正实现请求隔离的是内部的 <code>ThreadLocal</code>。</p>
-<h3 id="2--threadlocal">2. 为什么使用 ThreadLocal</h3>
-<p>一次请求会经过 Controller、Service、DAO 或 HTTP Client 等多层调用。如果在每一层方法参数中都增加 <code>boolean toggle</code>，会污染大量接口，而且很多中间方法只负责透传这个参数。</p>
-<p><code>ThreadLocal</code> 把 Toggle 值绑定到当前线程。入口处设置一次，同一线程中的下游代码便可随时读取，不需要逐层修改方法签名。</p>
-<p>它适合保存这类与单次请求相关、需要跨层传递的上下文信息，例如 traceId、租户 ID、用户信息和灰度标记。</p>
+<p>短短十几行代码，正好涉及三个常被问到的细节。</p>
+<h3 id="1-">1. 为什么用枚举单例</h3>
+<p>Toggle 工具类不需要多份实例。枚举单例写起来简洁，由 JVM 保证唯一性，天然避开了反射和反序列化破坏单例的问题。</p>
+<p>但有一点别搞混：单例只保证 <code>ToggleUtils</code> 对象唯一，不是所有请求共用同一个开关值。真正做请求隔离的是里面的 <code>ThreadLocal</code>。</p>
+<h3 id="2--threadlocal">2. 为什么用 ThreadLocal</h3>
+<p>一次请求要经过 Controller、Service、DAO 或 HTTP Client 等好几层调用。如果在每一层方法签名里都塞一个 <code>boolean toggle</code>，会污染大片代码，中间很多方法其实只是顺手透传。</p>
+<p><code>ThreadLocal</code> 把 Toggle 值绑在当前线程上：入口设一次，同一线程里的下游代码就能直接取，不用层层改签名。像 <code>traceId</code>、租户 ID、用户信息和灰度标记这类跟单次请求绑定的上下文，都很适合这样传。</p>
 <h3 id="3--remove">3. 为什么必须 remove</h3>
-<p>Web 容器通常使用线程池处理请求。请求结束后，工作线程不会销毁，而是回到线程池等待下一次复用。如果只调用 <code>set()</code> 而不调用 <code>remove()</code>，下一个请求可能读到上一个请求遗留的开关值，产生流量串线。</p>
-<p>对于 <code>ThreadLocal</code>，内存泄漏只是风险之一；在这个场景中，更危险的是业务上下文污染。因此必须在 <code>finally</code> 语义下清理。</p>
+<p>Web 容器一般用线程池处理请求。请求结束时，工作线程不会销毁，而是回到池里复用。如果只 <code>set()</code> 不 <code>remove()</code>，下一个请求就可能读到上一个请求留下的开关值，造成流量串线。</p>
+<p>对 <code>ThreadLocal</code> 来说，内存泄漏只是风险之一；在这种切流场景下，更要命的是业务上下文污染。所以必须保证在 <code>finally</code> 里清理。</p>
 <h2 id="aop">四、AOP：统一完成开关的读取与清理</h2>
-<p>如果每个接口都手工读取 Apollo 配置、写入 <code>ThreadLocal</code>，再在结束时清理，代码会重复且容易漏掉。项目使用注解和 AOP 统一处理这类横切逻辑。</p>
-<p>整体过程如下：</p>
+<p>如果每个接口都手写一遍读 Apollo、写 <code>ThreadLocal</code>、结束时清理，代码既啰嗦又容易漏。项目通过注解加 AOP，把这套横切逻辑收口到一处。</p>
+<p>整体执行路径如下：</p>
 <pre><code class="language-text">请求进入
   -&gt; AOP 根据注解取得当前接口的 URI
   -&gt; 读取 Apollo 中该 URI 对应的 Toggle
@@ -350,7 +351,7 @@ Toggle 开启：业务接口 -&gt; HTTP Client -&gt; 库存服务 -&gt; 库存�
   -&gt; 根据 Toggle 选择 HTTP 或原数据库查询
   -&gt; 请求结束后清理 ThreadLocal
 </code></pre>
-<p>示意代码如下：</p>
+<p>示意代码：</p>
 <pre><code class="language-java">@Around(&quot;@annotation(toggleRoute)&quot;)
 public Object route(ProceedingJoinPoint point, ToggleRoute toggleRoute) throws Throwable {
     boolean enabled = toggleService.isEnabled(toggleRoute.uri());
@@ -362,10 +363,10 @@ public Object route(ProceedingJoinPoint point, ToggleRoute toggleRoute) throws T
     }
 }
 </code></pre>
-<p>原设计使用 <code>@Before</code> 获取注解中的 URI，并在 <code>@After</code> 清理。实际编码时更推荐 <code>@Around + try/finally</code>，因为它能更直观地保证：无论业务正常返回还是抛出异常，清理逻辑都会执行。</p>
-<p>AOP 在这里不承载业务规则，只负责读取配置、建立上下文和释放上下文。这类逻辑横跨多个业务模块，却不属于某个具体领域，适合交给 AOP 处理。</p>
+<p>最初的设计是用 <code>@Before</code> 拿注解里的 URI，再在 <code>@After</code> 里清理。实际写代码更推荐 <code>@Around</code> 配 <code>try/finally</code>，这样不管业务正常返回还是抛异常，清理都不会漏。</p>
+<p>AOP 在这里不碰业务规则，只管读配置、建上下文、清上下文。这类横跨多个模块、又不属于具体业务的逻辑，放进切面最顺手。</p>
 <h2 id="threadlocal-">五、同步与异步：ThreadLocal 为什么会失效</h2>
-<p>同步调用中，请求的入口和下游逻辑通常在同一个线程执行，因此可以直接从 <code>ThreadLocal</code> 读取 Toggle：</p>
+<p>同步调用里，入口和下游逻辑在同一个线程跑，直接从 <code>ThreadLocal</code> 拿 Toggle 没问题：</p>
 <pre><code class="language-java">public StockInfo queryStock(String skuId) {
     if (ToggleUtils.INSTANCE.isOn()) {
         return inventoryClient.queryStock(skuId);
@@ -373,8 +374,8 @@ public Object route(ProceedingJoinPoint point, ToggleRoute toggleRoute) throws T
     return legacyStockRepository.queryStock(skuId);
 }
 </code></pre>
-<p>但异步任务提交到线程池后，会切换到另一个线程。普通 <code>ThreadLocal</code> 的数据不会自动传播到新线程，所以异步线程中读取到的可能是 <code>null</code>，也可能在错误实现下读到线程池残留的旧值。</p>
-<p>更稳妥的处理方式是：在进入异步线程之前，从当前线程取出 Toggle，然后显式作为参数向下传递。</p>
+<p>可异步任务一旦丢进线程池，执行线程就换了。普通 <code>ThreadLocal</code> 不会跟着跨线程，异步逻辑读到的可能是 <code>null</code>，实现不当甚至会读到线程池里残留的旧值。</p>
+<p>稳妥的做法是在提交任务前，先把 Toggle 从当前线程取出来，显式当参数传下去：</p>
 <pre><code class="language-java">boolean toggle = ToggleUtils.INSTANCE.isOn();
 
 executor.execute(() -&gt; {
@@ -385,46 +386,33 @@ executor.execute(() -&gt; {
     }
 });
 </code></pre>
-<p>显式传参虽然朴素，却最容易理解和验证。若系统中有大量上下文需要在线程池间传播，也可以使用任务装饰器统一复制和清理上下文，但仍要避免直接依赖 <code>InheritableThreadLocal</code>：线程池中的线程通常早已创建，它并不能可靠解决线程复用下的上下文传递问题。</p>
+<p>显式传参看着朴素，但最容易看懂、也最好排查。如果跨线程要传的上下文很多，可以用任务装饰器统一复制和清理。别直接指望 <code>InheritableThreadLocal</code>：线程池里的线程大多是提前创建复用的，靠它传上下文并不可靠。</p>
 <h2 id="-http-">六、从本地查询变成 HTTP 调用，代价不只是多了一次网络请求</h2>
-<p>Toggle 开启后，原来的进程内数据库查询变成跨服务 HTTP 调用。数据库解耦带来了更清晰的领域边界，也引入了分布式系统的新问题。</p>
-<h3 id="1--1">1. 超时</h3>
-<p>HTTP Client 必须设置连接超时和读取超时。没有超时的远程调用可能长期占用业务线程，最终拖垮商品服务的线程池。</p>
-<p>超时时间不能简单设置得越长越好。它需要小于上游请求的剩余时间预算，并为重试、降级和响应返回预留空间。</p>
-<h3 id="2-">2. 重试与幂等</h3>
-<p>查询接口通常可以在有限次数内重试，但应只对超时、连接失败等瞬时故障重试，不能对所有异常无差别重试。否则库存服务故障时，重试会放大流量，形成重试风暴。</p>
-<p>如果未来迁移写接口，还必须考虑幂等键、重复请求和“请求已成功但响应丢失”等问题。读接口的切换只是解耦的第一步。</p>
-<h3 id="3-">3. 熔断、隔离与降级</h3>
-<p>库存服务异常时，商品服务不能无限等待。应通过线程池或信号量隔离、熔断和限流控制故障范围。</p>
-<p>是否允许 Toggle 自动回退到旧数据库，需要谨慎决定。自动回退可以提高可用性，但也可能掩盖新旧数据不一致，并让已经计划下线的数据库依赖长期存在。更稳妥的做法是明确降级策略，并记录每一次回退。</p>
-<h3 id="4-">4. 接口契约</h3>
-<p>共享数据库时，调用方依赖的是表结构；改成 HTTP 后，依赖变成 API 契约。库存服务应返回稳定的领域模型，而不是把数据库字段原样暴露出去。</p>
-<p>接口需要明确字段语义、空值规则、错误码、版本兼容策略和分页方式。否则只是把“表耦合”替换成“接口耦合”。</p>
+<p>打开 Toggle 以后，原来的本地数据库查询变成了跨服务 HTTP 调用。领域边界清楚了，分布式调用的麻烦也一起来了。</p>
+<p><strong>超时设置</strong>是第一道关。HTTP Client 必须配好连接超时和读取超时，否则下游一卡，商品服务的业务线程就会被长时间占满，最终拖垮整个线程池。超时也不是越长越稳，它要小于上游请求的剩余时间预算，还得给重试、降级和拼装响应留出余地。</p>
+<p><strong>重试与幂等</strong>要分场景看。查询接口可以在有限次数内重试，但只应对超时、连接失败这类瞬时故障出手，不能见异常就重发；库存服务本身已经挂了的话，无差别重试只会把流量放大成重试风暴。等后面迁到写接口，还得考虑幂等键、重复请求，以及“服务端已成功但响应丢了”的情况；读接口切流只是第一步。</p>
+<p><strong>熔断、隔离与降级</strong>用来把故障圈住。库存服务出异常时，商品服务不能傻等，要靠线程池或信号量隔离、熔断和限流控制影响面。至于要不要让 Toggle 在异常时自动回退到旧数据库，得慎重：自动回退能保一时可用性，但也容易掩盖新旧数据不一致，还会让本该下线的旧库依赖一直挂着。更稳妥的是定好明确的降级策略，并给每一次回退留痕。</p>
+<p><strong>接口契约</strong>则是边界能不能立住的关键。共享库时调用方耦合的是表结构，改成 HTTP 后耦合的是 API 契约。库存服务应该返回稳定的领域模型，而不是把数据库字段原样吐出去；字段语义、空值规则、错误码、版本兼容和分页方式都要先说清楚，不然只是把“表耦合”换成了“接口耦合”。</p>
 <h2 id="heading-2">七、如何安全地完成灰度切换</h2>
-<p>有了 Toggle，并不等于迁移就安全了。完整的切换过程还需要可观测、可验证和可回滚。</p>
-<h3 id="heading-3">阶段一：建立新链路，但默认关闭</h3>
-<p>先完成库存服务接口和商品服务 HTTP Client，上线时保持 Toggle 关闭。此时线上仍走旧数据库，主要验证代码发布没有副作用。</p>
-<h3 id="heading-4">阶段二：影子读与结果比对</h3>
-<p>在条件允许时，可以仍以旧链路结果为准，同时异步调用新链路，把两边的结果进行比对，但不影响用户响应。</p>
-<p>比对时不能只比较整个 JSON 是否完全相同，还要区分：</p>
+<p>挂上 Toggle 不等于迁移就安全了，整个切换过程还得可观测、可验证、可回滚。</p>
+<ol>
+<li><strong>建立新链路，默认关闭</strong>：先把库存服务接口和商品服务 HTTP Client 上线，保持 Toggle 关闭。线上依然走旧库，主要确认代码发布本身没副作用。</li>
+<li><strong>影子读与结果比对</strong>：条件允许时，仍以旧链路结果返回用户，同时异步调一次新链路做结果比对。比对不能只看整段 JSON 是否一字不差，得区分清楚几种情况：
 <ul>
 <li>真正的数据不一致；</li>
 <li>字段默认值或排序差异；</li>
-<li>新旧链路读取时间不同造成的短暂差异；</li>
-<li>接口转换逻辑造成的精度、单位或空值差异。</li>
+<li>新旧链路读取时刻不同造成的短暂差异；</li>
+<li>转换逻辑引入的精度、单位或空值差异。</li>
 </ul>
-<h3 id="heading-5">阶段三：小流量开启</h3>
-<p>按接口、租户、门店、用户哈希或机器维度逐步放量。Apollo 负责动态配置，Toggle 负责请求级路由。</p>
-<p>重点观察新旧链路的请求量、成功率、P95/P99 延迟、超时率、错误码分布、线程池队列、连接池使用率以及结果差异率。</p>
-<h3 id="heading-6">阶段四：全量切换并保留观察期</h3>
-<p>新链路全量运行后，旧链路暂时保留，但不再承接正常流量。观察期内如果出现严重问题，可以快速关闭 Toggle 回退。</p>
-<h3 id="heading-7">阶段五：删除旧链路</h3>
-<p>绞杀式重构的终点不是 Toggle 永久存在。确认新链路稳定后，应删除旧 DAO、共享库账号、相关配置和双路判断代码。</p>
-<p>只有撤销商品服务对库存表的数据库权限，数据所有权才算真正收回。否则旧路径虽然不再使用，架构耦合依然存在。</p>
+</li>
+<li><strong>小流量开启</strong>：按接口、租户、门店、用户哈希或机器维度逐步放量，Apollo 改配置，Toggle 做请求级路由。重点盯新旧链路的请求量、成功率、P95/P99 延迟、超时率、错误码分布、线程池队列、连接池使用率和结果差异率。</li>
+<li><strong>全量切换并留观察期</strong>：新链路全量跑起来后，先留着旧链路但不接正常流量。观察期里要是出严重问题，关掉 Toggle 就能秒回。</li>
+<li><strong>删除旧链路</strong>：确认稳定后，删掉旧 DAO、共享库账号、相关配置和双路判断代码。只有收回商品服务对库存表的数据库权限，数据所有权才算真正落袋；不然旧路只是没人走了，耦合其实还在。</li>
+</ol>
 <p><img src="/post-images/strangler-migration-phases.svg" alt="通过请求级 Toggle 在共享数据库旧链路与库存 HTTP API 新链路之间灰度迁移" /></p>
 <p><em>图：绞杀者迁移用开关控制风险，但终点必须是删除旧路径，而不是永久维护双路逻辑。</em></p>
-<h2 id="heading-8">八、这个项目把哪些“八股文”串了起来</h2>
-<p>回看整个项目，会发现多个面试知识点都对应着真实的工程决策：</p>
+<h2 id="heading-3">八、这个项目把哪些“八股文”串了起来</h2>
+<p>回头梳理一遍，会发现不少面试题在这个项目里都对应着具体决策：</p>
 <table>
 <thead>
 <tr>
@@ -480,22 +468,17 @@ executor.execute(() -&gt; {
 </tbody>
 </table>
 <p>我后来学这类知识时，会顺手多问三句：它解决什么工程问题？适用边界在哪里？用上以后又会引入什么麻烦？能回答这三句，比背一个标准答案有用。</p>
-<h2 id="heading-9">九、容易踩的坑</h2>
-<p>下面这些坑，有的在项目中真的遇到过，有的是上线前反复检查才避开的：</p>
-<ol>
-<li><strong>把 Toggle 当成永久架构。</strong> Toggle 是迁移脚手架，不是最终业务模型。长期保留会让测试组合成倍增加。</li>
-<li><strong>只切代码，不收数据库权限。</strong> 调用方仍有权限直连领域表，就无法阻止未来再次产生耦合。</li>
-<li><strong>ThreadLocal 未清理。</strong> 在线程池环境中会造成请求上下文串线，必须在 <code>finally</code> 中 <code>remove()</code>。</li>
-<li><strong>异步任务直接读取 ThreadLocal。</strong> 切换线程后上下文不会可靠继承，应在提交任务前捕获并显式传递。</li>
-<li><strong>无条件自动回退。</strong> 回退可能提高可用性，也可能隐藏数据问题；必须监控并限制。</li>
-<li><strong>只看成功率，不看数据正确性。</strong> HTTP 200 不代表库存结果正确，新旧结果比对是迁移期间的重要证据。</li>
-<li><strong>全量后立即删除旧链路。</strong> 应先经过稳定观察期，但也要为最终删除设定明确日期和验收条件。</li>
-</ol>
-<h2 id="heading-10">改造结束以后</h2>
-<p>商品与库存解耦从拆数据库开始，最后却动到了数据所有权、服务边界和调用关系。</p>
-<p>绞杀者模式解决迁移节奏问题，Apollo 和 Toggle 提供动态放量与回滚能力，AOP 负责统一建立请求上下文，<code>ThreadLocal</code> 负责同步链路中的上下文传递，显式参数解决异步线程切换，而超时、重试、熔断和可观测性则为新的 HTTP 链路兜底。</p>
-<p>这些知识点拆开看很像面试题，在项目里却会纠缠在一起。微服务边界决定迁移目标，Toggle 和 Apollo 控制节奏，AOP 与 <code>ThreadLocal</code> 处理请求上下文，新增的 HTTP 链路又带来超时和重试。</p>
-<p>当新链路稳定后，最容易被拖延的反而是最后一步：删除 Toggle、旧 DAO 和共享库权限。不做这一步，前面的改造只是又多了一条路。</p>
+<h2 id="heading-4">九、容易踩的坑</h2>
+<p>上线前后有几件事最容易出岔子，有的在项目里踩过，有的是上线前反复核对才躲过去：</p>
+<ul>
+<li><strong>只看 HTTP 200，不核对数据对不对</strong>：接口返回成功不代表库存结果没问题，切换期间必须拿新旧链路的比对结果当依据。</li>
+<li><strong>漏查线程上下文边界</strong>：<code>ThreadLocal</code> 忘在 <code>finally</code> 里清理会在线程池下串线，异步任务直接读 <code>ThreadLocal</code> 会丢值或读脏，上线前最好把涉及线程池的入口逐条过一遍。</li>
+<li><strong>把自动回退当保险丝却不管控</strong>：无条件回退到旧库可能暂时保住可用性，但也会把数据不一致盖过去，必须加监控并限制触发范围。</li>
+<li><strong>收尾节奏两头踩空</strong>：全量一完就急着删旧链路，出问题没法快速回退；反过来一直拖着不删 Toggle、不收回共享库表权限，临时脚手架就会变成长期负担，测试组合越积越多，日后还可能被别人重新直连旧表。比较稳妥的做法是全量前就定好观察期、下线日期和验收条件。</li>
+</ul>
+<h2 id="heading-5">改造结束以后</h2>
+<p>商品与库存解耦表面上是从拆数据库开始，真正落地时，动到的却是数据所有权、服务边界和整条调用链的治理方式。平时拆开看像面试题的那些知识点，放到真实改造里往往环环相扣。</p>
+<p>新链路稳住之后，最容易被拖延的反而是最后一步：删掉 Toggle、旧 DAO 和共享库权限。不做这一步，前面的改造就只是给系统又多添了一条路。</p>
 
     </div>
   </div>

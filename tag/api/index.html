@@ -75,11 +75,11 @@
   <meta name="generator" content="Gridea Pro 1.3.1">
   <title>#API | 0707&#39;s Blog</title>
   
-<meta name="description" content="0707's Blog中标签「API」下的 3 篇文章：《银行在线开户流程架构设计：API-Led、状态机与异步风控》、《API 学习路线：从入门到进阶》、《API-Led 架构解析：从理念到实践》">
+<meta name="description" content="0707's Blog中标签「API」下的 4 篇文章：《AI 时代，后端工程师为什么应该学习前端》、《银行在线开户流程架构设计：API-Led、状态机与异步风控》、《API 学习路线：从入门到进阶》等">
 <link rel="canonical" href="https://windrunner0707.tech/tag/api/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"0707's Blog","url":"https://windrunner0707.tech","description":"记录后端、架构与云原生实践，也分享咖啡、日麻与数码生活。","potentialAction":{"@type":"SearchAction","query-input":"required name=search_term_string","target":"https://windrunner0707.tech/search?q={search_term_string}"}}</script>
 <meta property="og:title" content="0707's Blog">
-<meta property="og:description" content="0707's Blog中标签「API」下的 3 篇文章：《银行在线开户流程架构设计：API-Led、状态机与异步风控》、《API 学习路线：从入门到进阶》、《API-Led 架构解析：从理念到实践》">
+<meta property="og:description" content="0707's Blog中标签「API」下的 4 篇文章：《AI 时代，后端工程师为什么应该学习前端》、《银行在线开户流程架构设计：API-Led、状态机与异步风控》、《API 学习路线：从入门到进阶》等">
 <meta property="og:url" content="https://windrunner0707.tech/tag/api/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="0707's Blog">
@@ -87,7 +87,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://windrunner0707.tech/tag/api/">
 <meta name="twitter:title" content="0707's Blog">
-<meta name="twitter:description" content="0707's Blog中标签「API」下的 3 篇文章：《银行在线开户流程架构设计：API-Led、状态机与异步风控》、《API 学习路线：从入门到进阶》、《API-Led 架构解析：从理念到实践》">
+<meta name="twitter:description" content="0707's Blog中标签「API」下的 4 篇文章：《AI 时代，后端工程师为什么应该学习前端》、《银行在线开户流程架构设计：API-Led、状态机与异步风控》、《API 学习路线：从入门到进阶》等">
 <meta name="twitter:image" content="https://windrunner0707.tech/images/avatar.png">
 </head>
 <body class="flavor-theme">
@@ -237,7 +237,7 @@
     <a href="/tags" class="page-back meta-text">&larr; 所有标签</a>
     <h1 class="page-title"><span class="page-title__hash">#</span>API</h1>
     
-    <p class="page-subtitle meta-text">共 3 篇文章</p>
+    <p class="page-subtitle meta-text">共 4 篇文章</p>
     
   </div>
 
@@ -246,12 +246,43 @@
     
     <article class="post-card post-card--list">
   <div class="post-card__body">
+    <a href="/post/why-backend-devs-learn-frontend/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">AI 时代，后端工程师为什么应该学习前端</h3>
+    </a>
+    <a href="/post/why-backend-devs-learn-frontend/" class="post-card__excerpt clamp-2">
+      最近我在系统学 React。
+刚开始写页面时，我还带着后端那套习惯：觉得页面只管展示，业务逻辑都在服务端，接口定清楚了，剩下的前端照着接就行。真自己动手写了一阵子，发现根本不是这么回事。一个看着普通的业务页面，里头往往同时揉着搜索、分...
+    </a>
+    <div class="post-card__meta meta-text">
+      
+      
+      
+      <span class="post-card__channel">技术</span>
+      <span class="post-card__meta-sep" aria-hidden="true">/</span>
+      
+      
+      
+      2026-09-24
+      
+    </div>
+  </div>
+  
+  <a href="/post/why-backend-devs-learn-frontend/" class="post-card__thumb-link">
+    <img class="post-card__thumb" src="/post-images/ai-shi-dai-hou-duan-gong-cheng-shi-wei-shi-me-ying-gai-xue-xi-qian-duan.webp" alt="AI 时代，后端工程师为什么应该学习前端" loading="lazy"
+      decoding="async" width="200" height="134" />
+  </a>
+  
+</article>
+
+    
+    <article class="post-card post-card--list">
+  <div class="post-card__body">
     <a href="/post/bank-online-onboarding-architecture/" class="post-card__title-link">
       <h3 class="post-card__title clamp-3">银行在线开户流程架构设计：API-Led、状态机与异步风控</h3>
     </a>
     <a href="/post/bank-online-onboarding-architecture/" class="post-card__excerpt clamp-2">
-      在线开户不是一条同步接口：用户可以在 Web 或 Mobile 上分多次填资料，身份核验和风控又依赖外部系统，最终的账户开立还必须防止重复。若把这些动作塞进一次 HTTP 请求，超时、重复提交和外部依赖抖动很快会让流程失控。
-本文设计...
+      在线开户很难靠一条同步接口走完：用户会在 Web 或 Mobile 上分多次填资料，身份核验和风控又依赖外部系统，最终开户还得防止重复。如果把这些动作全塞进一次 HTTP 请求，超时、重复提交和外部依赖抖动很快就会把流程拖垮。
+本文给...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -281,9 +312,11 @@
       <h3 class="post-card__title clamp-3">API 学习路线：从入门到进阶</h3>
     </a>
     <a href="/post/api-learning-roadmap/" class="post-card__excerpt clamp-2">
-      API 学习内容很多，HTTP、认证、接口风格、网关和性能问题又常常混在一起。初学时不必一次记住所有名词，可以先学会调用，再练习设计，最后处理生产环境中的问题。下面按这个顺序整理。
-一、API 是什么？为什么重要？
-API 是一套约定...
+      API 涉及的内容很杂，HTTP、认证、接口风格、网关和性能问题常混在一起。初学时不用一次把所有名词背下来，更顺手的顺序是先学会调用，再动手设计接口，最后再去处理生产环境里的问题。
+
+
+一、API 是什么
+API 是系统对外公布的一份...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -313,9 +346,9 @@ API 是一套约定...
       <h3 class="post-card__title clamp-3">API-Led 架构解析：从理念到实践</h3>
     </a>
     <a href="/post/api-led-architecture/" class="post-card__excerpt clamp-2">
-      概述
-当一个新渠道需要同时读取核心系统、CRM 和风控平台的数据时，点对点接口很快会变得难以维护。API-Led（API-Led Connectivity）把底层访问、业务编排和渠道适配拆开，让接口有复用空间，也方便统一管理。
-什么是...
+      当一个新渠道需要同时读取核心系统、CRM 和风控平台的数据时，点对点接口很快会变得难以维护。API-Led（API-Led Connectivity）把底层访问、业务编排和渠道适配拆开，让接口有复用空间，也方便统一管理。
+
+什么是 A...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -340,6 +373,9 @@ API 是一套约定...
 
     
   </div>
+  
+
+  
   
 </div>
 

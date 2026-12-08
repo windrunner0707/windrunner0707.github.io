@@ -250,8 +250,8 @@
       <h3 class="post-card__title clamp-3">金融项目中的 GitOps 实践复盘：从自动部署到可审计的持续交付</h3>
     </a>
     <a href="/post/gitops-in-finance-retrospective/" class="post-card__excerpt clamp-2">
-      在金融项目里，把应用自动部署到 Kubernetes 只是起点。更难的是每次变更都经过授权、能够追踪和复现，出现问题时还要安全恢复。
-我曾参与过一个收单银行相关项目，其中交付团队、平台团队和云基础设施团队共同维护运行环境。随着应用和集...
+      之前参与过一个收单银行相关项目，运行环境由交付团队、平台团队和云基础设施团队共同维护。应用和集群数量上来之后，脚本、人工操作和分散配置带来的问题越来越明显：同一份配置在不同环境中不一致，线上变更很难还原，部署权限边界也模糊。
+对金融系...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -282,10 +282,11 @@
     </a>
     <a href="/post/kubernetes-core-components/" class="post-card__excerpt clamp-2">
       概述
-Kubernetes（常简称 K8s）把集群分为控制平面和工作节点。控制平面维护集群的期望状态，工作节点运行 Pod。沿着这条主线理解，各组件的职责就不容易混在一起。
+Kubernetes（常简称 K8s）把集群分成两部分：控制平面负责维护集群的期望状态，工作节点负责实际运行 Pod。记组件时按这两边分开看，会清楚很多。
+
 介绍
 控制平面（Control Plane）
-控制平面接收声...
+控制平面负责接收配置声明...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -340,6 +341,9 @@ Kubernetes（常简称 K8s）把集群分为控制平面和工作节点。控制
 
     
   </div>
+  
+
+  
   
 </div>
 

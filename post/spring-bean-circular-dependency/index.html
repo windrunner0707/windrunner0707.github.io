@@ -75,12 +75,12 @@
   <meta name="generator" content="Gridea Pro 1.3.1">
   <title>Spring Bean注入：循环依赖与构造器注入最佳实践 | 0707&#39;s Blog</title>
   
-<meta name="description" content="概述 字段注入写起来省事，却会把依赖藏在类的内部；循环依赖也可能直到容器启动时才暴露。构造器注入把必需依赖直接列在构造器参数中，因此更适合作为默认选择。下面比较 @Autowired、@Inject、构造器注入和 @Lazy 各自解决的问题。 @Autowired 的原理 @Autowired 是 Spring 提供的自动装配注解，底层依赖 Spring 的&amp;hellip;">
+<meta name="description" content="字段注入写起来省事，却会把依赖藏在类的内部；循环依赖也可能直到容器启动时才暴露。构造器注入把必需依赖直接列在构造器参数里，更适合作为默认选择。下面梳理 @Autowired、@Inject、构造器注入和 @Lazy 各自解决的问题。 @Autowired 的原理 @Autowired 是 Spring 提供的自动装配注解，默认按类型查找匹配的 Bean 并注入目标对象&amp;hellip;">
 <link rel="canonical" href="https://windrunner0707.tech/post/spring-bean-circular-dependency/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Spring Bean注入：循环依赖与构造器注入最佳实践","url":"https://windrunner0707.tech/post/spring-bean-circular-dependency/","description":"概述 字段注入写起来省事，却会把依赖藏在类的内部；循环依赖也可能直到容器启动时才暴露。构造器注入把必需依赖直接列在构造器参数中，因此更适合作为默认选择。下面比较 @Autowired、@Inject、构造器注入和 @Lazy 各自解决的问题。 @Autowired 的原理 @Autowired 是 Spring 提供的自动装配注解，底层依赖 Spring 的\u0026hellip;","image":"https://windrunner0707.tech/post-images/spring-bean-zhu-ru-xun-huan-yi-lai-yu-gou-zao-qi-zhu-ru-zui-jia-shi-jian.jpg","datePublished":"2024-12-14T00:00:00+08:00","dateModified":"2026-07-05T15:29:33+08:00","author":{"@type":"Person","name":"Qiqi Bai","url":"https://windrunner0707.tech/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://windrunner0707.tech/images/avatar.png"},"name":"0707's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Spring Bean注入：循环依赖与构造器注入最佳实践","url":"https://windrunner0707.tech/post/spring-bean-circular-dependency/","description":"字段注入写起来省事，却会把依赖藏在类的内部；循环依赖也可能直到容器启动时才暴露。构造器注入把必需依赖直接列在构造器参数里，更适合作为默认选择。下面梳理 @Autowired、@Inject、构造器注入和 @Lazy 各自解决的问题。 @Autowired 的原理 @Autowired 是 Spring 提供的自动装配注解，默认按类型查找匹配的 Bean 并注入目标对象\u0026hellip;","image":"https://windrunner0707.tech/post-images/spring-bean-zhu-ru-xun-huan-yi-lai-yu-gou-zao-qi-zhu-ru-zui-jia-shi-jian.jpg","datePublished":"2024-12-14T00:00:00+08:00","dateModified":"2026-07-05T15:29:33+08:00","author":{"@type":"Person","name":"Qiqi Bai","url":"https://windrunner0707.tech/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://windrunner0707.tech/images/avatar.png"},"name":"0707's Blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://windrunner0707.tech","name":"0707's Blog","position":1},{"@type":"ListItem","item":"https://windrunner0707.tech/post/spring-bean-circular-dependency/","name":"Spring Bean注入：循环依赖与构造器注入最佳实践","position":2}]}</script>
 <meta property="og:title" content="Spring Bean注入：循环依赖与构造器注入最佳实践">
-<meta property="og:description" content="概述 字段注入写起来省事，却会把依赖藏在类的内部；循环依赖也可能直到容器启动时才暴露。构造器注入把必需依赖直接列在构造器参数中，因此更适合作为默认选择。下面比较 @Autowired、@Inject、构造器注入和 @Lazy 各自解决的问题。 @Autowired 的原理 @Autowired 是 Spring 提供的自动装配注解，底层依赖 Spring 的&amp;hellip;">
+<meta property="og:description" content="字段注入写起来省事，却会把依赖藏在类的内部；循环依赖也可能直到容器启动时才暴露。构造器注入把必需依赖直接列在构造器参数里，更适合作为默认选择。下面梳理 @Autowired、@Inject、构造器注入和 @Lazy 各自解决的问题。 @Autowired 的原理 @Autowired 是 Spring 提供的自动装配注解，默认按类型查找匹配的 Bean 并注入目标对象&amp;hellip;">
 <meta property="og:url" content="https://windrunner0707.tech/post/spring-bean-circular-dependency/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="0707's Blog">
@@ -88,7 +88,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://windrunner0707.tech/post/spring-bean-circular-dependency/">
 <meta name="twitter:title" content="Spring Bean注入：循环依赖与构造器注入最佳实践">
-<meta name="twitter:description" content="概述 字段注入写起来省事，却会把依赖藏在类的内部；循环依赖也可能直到容器启动时才暴露。构造器注入把必需依赖直接列在构造器参数中，因此更适合作为默认选择。下面比较 @Autowired、@Inject、构造器注入和 @Lazy 各自解决的问题。 @Autowired 的原理 @Autowired 是 Spring 提供的自动装配注解，底层依赖 Spring 的&amp;hellip;">
+<meta name="twitter:description" content="字段注入写起来省事，却会把依赖藏在类的内部；循环依赖也可能直到容器启动时才暴露。构造器注入把必需依赖直接列在构造器参数里，更适合作为默认选择。下面梳理 @Autowired、@Inject、构造器注入和 @Lazy 各自解决的问题。 @Autowired 的原理 @Autowired 是 Spring 提供的自动装配注解，默认按类型查找匹配的 Bean 并注入目标对象&amp;hellip;">
 <meta name="twitter:image" content="https://windrunner0707.tech/post-images/spring-bean-zhu-ru-xun-huan-yi-lai-yu-gou-zao-qi-zhu-ru-zui-jia-shi-jian.jpg">
 </head>
 <body class="flavor-theme">
@@ -277,87 +277,39 @@
     </nav>
 
     <div class="article-content">
-      <h2 id="heading">概述</h2>
-<p>字段注入写起来省事，却会把依赖藏在类的内部；循环依赖也可能直到容器启动时才暴露。构造器注入把必需依赖直接列在构造器参数中，因此更适合作为默认选择。下面比较 <code>@Autowired</code>、<code>@Inject</code>、构造器注入和 <code>@Lazy</code> 各自解决的问题。</p>
-<h3 id="autowired-"><code>@Autowired</code> 的原理</h3>
-<p><code>@Autowired</code> 是 Spring 提供的自动装配注解，底层依赖 Spring 的依赖注入机制。</p>
-<p>Spring 默认按类型查找匹配的 Bean，并将其注入目标对象。</p>
-<p>需要缩小候选范围时，可以配合 <code>@Qualifier</code> 指定 Bean。</p>
-<p>工作原理：</p>
-<ul>
-<li>Spring容器在启动时，会扫描@Autowired标注的字段、方法或构造器。</li>
-<li>通过AutowiredAnnotationBeanPostProcessor来解析并处理这些注解。</li>
-<li>如果发现多个候选Bean，且未指定@Qualifier，Spring将抛出NoUniqueBeanDefinitionException。</li>
-</ul>
-<h3 id="inject-"><code>@Inject</code> 的原理</h3>
-<p>@Inject是Java标准（JSR-330）中的依赖注入注解，由Spring兼容支持。与@Autowired类似，它也是基于类型的自动装配。</p>
-<p>主要特点：</p>
-<ul>
-<li>提供了与框架无关的依赖注入方式。</li>
-<li>可以配合 JSR-330 的 <code>@Named</code> 指定候选 Bean；在 Spring 中也可配合 <code>@Qualifier</code>。</li>
-</ul>
-<p>它不支持 <code>required</code> 属性，更适合需要遵循 JSR-330 的场景。</p>
-<h3 id="heading-1">构造器注入</h3>
-<p>构造器注入是一种通过构造器传递依赖的方式，Spring容器在创建Bean实例时，会自动调用标注了@Autowired或@Inject的构造器，将所需的依赖注入。</p>
-<p>实现细节：</p>
-<ul>
-<li>
-<p>Spring会查找所有符合条件的构造器，如果仅存在一个构造器，Spring会默认使用它。</p>
-</li>
-<li>
-<p>如果存在多个构造器，则需要明确标注@Autowired或@Inject。</p>
-</li>
-<li>
-<p>构造器参数会被Spring容器自动解析，容器会找到与参数类型匹配的Bean并完成注入。</p>
-</li>
-<li>
-<p>如果未找到匹配的依赖且未设置可选性，Spring会抛出异常。</p>
-</li>
-</ul>
-<h3 id="-lazy-">用 <code>@Lazy</code> 暂时处理循环依赖</h3>
-<p>在某些场景中，两个或多个Bean可能会相互依赖，导致Spring容器在初始化时发生循环依赖错误。为了缓解这种问题，可以使用@Lazy注解：</p>
-<p>工作机制：</p>
-<ul>
-<li>在注入点使用 <code>@Lazy</code> 时，Spring 注入的是延迟解析目标 Bean 的代理；第一次调用代理时才获取真实对象。</li>
-<li>它可以切断创建阶段的直接依赖链，但没有消除对象之间的逻辑耦合。</li>
-</ul>
-<p>循环依赖无法通过构造器注入解决时，可以用 <code>@Lazy</code> 配合字段或 setter 注入。它只延后对象创建，不能消除两个类之间的耦合；如果条件允许，仍应重构依赖关系。</p>
+      <p>字段注入写起来省事，却会把依赖藏在类的内部；循环依赖也可能直到容器启动时才暴露。构造器注入把必需依赖直接列在构造器参数里，更适合作为默认选择。下面梳理 <code>@Autowired</code>、<code>@Inject</code>、构造器注入和 <code>@Lazy</code> 各自解决的问题。</p>
+<h2 id="autowired-"><code>@Autowired</code> 的原理</h2>
+<p><code>@Autowired</code> 是 Spring 提供的自动装配注解，默认按类型查找匹配的 Bean 并注入目标对象。容器启动时，由 <code>AutowiredAnnotationBeanPostProcessor</code> 负责扫描并解析标注在字段、方法或构造器上的 <code>@Autowired</code>。如果同一类型有多个候选 Bean，且没有配合 <code>@Qualifier</code> 指定目标，Spring 会抛出 <code>NoUniqueBeanDefinitionException</code>。</p>
+<h2 id="inject-"><code>@Inject</code> 的原理</h2>
+<p><code>@Inject</code> 是 Java 标准（JSR-330）里的依赖注入注解，Spring 同样兼容支持。它和 <code>@Autowired</code> 一样按类型装配，但与具体框架解耦。需要缩小候选范围时，可以配合 JSR-330 的 <code>@Named</code>，在 Spring 环境里也能搭配 <code>@Qualifier</code>。区别在于 <code>@Inject</code> 不支持 <code>required</code> 属性，更适合需要遵循 JSR-330 规范的场景。</p>
+<h2 id="heading">构造器注入</h2>
+<p>构造器注入通过构造参数把依赖传给 Bean。Spring 创建实例时会查找可用构造器：如果类里只有一个构造器，容器会默认使用它；如果存在多个构造器，则需要明确标注 <code>@Autowired</code> 或 <code>@Inject</code>。</p>
+<p>解析构造器参数时，容器会自动按类型查找匹配的 Bean 完成注入。只要某个依赖找不到且没有声明为可选，Spring 就会直接抛出异常。</p>
+<h2 id="-lazy-">用 <code>@Lazy</code> 暂时处理循环依赖</h2>
+<p>两个或多个 Bean 互相依赖时，容器在初始化阶段可能报循环依赖错误。如果在注入点加上 <code>@Lazy</code>，Spring 会先注入一个延迟解析目标 Bean 的代理，直到第一次调用代理时才去获取真实对象。</p>
+<p>这种方式能切断创建阶段的直接依赖链，但并没有消除两个类之间的逻辑耦合。构造器注入无法直接解开循环依赖时，可以用 <code>@Lazy</code> 配合字段或 setter 注入做权宜处理；条件允许的话，还是应该重构依赖关系。</p>
 <p><img src="/post-images/spring-constructor-injection.svg" alt="构造器注入与循环依赖关系示意图" /></p>
 <p><em>图：构造器注入让依赖关系显式可见；如果两个对象互相要求对方先完成构造，就应优先重构职责边界。</em></p>
-<h3 id="heading-2">构造器注入的好处</h3>
+<h2 id="heading-1">构造器注入的好处</h2>
 <ul>
-<li>
-<p>不可变性： 构造器注入强制在对象创建时提供所有必需的依赖，从而保证对象的状态在创建后是完整且不可变的。</p>
-</li>
-<li>
-<p>简化测试： 构造器注入使得单元测试更容易编写，因为可以直接通过构造器传递Mock依赖，而无需依赖Spring容器。</p>
-</li>
-<li>
-<p>暴露循环依赖：Spring 在创建 Bean 时解析构造器参数，因此构造器循环依赖会在启动期失败；它不会在 Java 编译期被检测出来。</p>
-</li>
-<li>
-<p>更好的代码可读性： 构造器明确地声明了依赖关系，减少了通过注解或方法查找依赖的复杂性。</p>
-<p>与不可变对象模式的契合： 现代开发更倾向于不可变对象，而构造器注入与这种模式高度一致。</p>
-</li>
-<li>
-<p>解耦合与单一职责： 构造器注入能显式地揭示Bean的依赖关系，使得类更加专注于自己的职责。通过合理的依赖设计，能够避免类之间的耦合，提升系统的可维护性。</p>
-</li>
+<li><strong>依赖不可变</strong>：创建对象时一次性传入所有必需依赖，配合 <code>final</code> 字段，可以保证实例创建后状态完整且不可变。</li>
+<li><strong>测试更直接</strong>：写单元测试时可以直接通过构造器传入 Mock 依赖，不需要启动 Spring 容器。</li>
+<li><strong>启动期暴露循环依赖</strong>：Spring 创建 Bean 时就要解析构造器参数，构造器循环依赖会在启动期失败（注意它不会在 Java 编译期被检查出来）。</li>
+<li><strong>依赖关系清楚</strong>：类的全部依赖直接写在构造器签名里，不用翻注解或 setter 方法去找；构造器参数一旦过多，也能直观提醒这个类职责是否偏重。</li>
 </ul>
-<h3 id="-requiredargsconstructor">使用 <code>@RequiredArgsConstructor</code></h3>
-<p>如果项目使用 Lombok，可以用 <code>@RequiredArgsConstructor</code> 减少构造器样板代码。</p>
-<p>它会为所有 <code>final</code> 字段生成构造器，Spring 可以直接使用这个构造器完成注入。</p>
-<p>示例：</p>
-<pre><code>@Component
+<h2 id="-requiredargsconstructor">配合 <code>@RequiredArgsConstructor</code></h2>
+<p>如果项目使用 Lombok，可以用 <code>@RequiredArgsConstructor</code> 省去手写构造器的样板代码。它会为所有 <code>final</code> 字段生成构造器，Spring 直接使用这个构造器就能完成注入：</p>
+<pre><code class="language-java">@Component
 @RequiredArgsConstructor
 public class MyService {
     private final MyRepository myRepository;
     private final AnotherDependency anotherDependency;
 }
 </code></pre>
-<p><code>MyService</code> 的依赖会通过生成的构造器注入，不需要再手写构造器。</p>
-<h3 id="heading-3">选择建议</h3>
-<p>业务类默认使用构造器注入，并把依赖字段声明为 <code>final</code>。只有依赖确实可选时才考虑 setter 注入。遇到循环依赖，先检查两个类是否承担了互相纠缠的职责，或者能否通过提取第三个服务、发布事件来解开关系；<code>@Lazy</code> 更适合作为暂时无法重构时的权宜处理。</p>
-<p><code>@RequiredArgsConstructor</code> 能减少样板代码，但也会让构造器不直接出现在源码中。团队若不使用 Lombok，手写构造器同样清楚，Spring 4.3 之后单构造器通常无需再标注 <code>@Autowired</code>。</p>
+<p>这样 <code>MyService</code> 不必手写构造器，依赖依然通过构造器注入。</p>
+<h2 id="heading-2">选择建议</h2>
+<p>业务类默认使用构造器注入，并把依赖字段声明为 <code>final</code>。只有依赖确实可选时，才考虑 setter 注入。遇到循环依赖，先检查两个类是否承担了互相纠缠的职责，或者能否通过提取第三个服务、发布事件来解开关系；<code>@Lazy</code> 更适合作为暂时无法重构时的权宜处理。</p>
+<p><code>@RequiredArgsConstructor</code> 能减少样板代码，但也会让构造器不直接出现在源码里。团队如果不使用 Lombok，手写构造器同样清楚，Spring 4.3 之后单构造器通常无需再标注 <code>@Autowired</code>。</p>
 
     </div>
   </div>

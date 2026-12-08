@@ -250,8 +250,8 @@
       <h3 class="post-card__title clamp-3">银行在线开户流程架构设计：API-Led、状态机与异步风控</h3>
     </a>
     <a href="/post/bank-online-onboarding-architecture/" class="post-card__excerpt clamp-2">
-      在线开户不是一条同步接口：用户可以在 Web 或 Mobile 上分多次填资料，身份核验和风控又依赖外部系统，最终的账户开立还必须防止重复。若把这些动作塞进一次 HTTP 请求，超时、重复提交和外部依赖抖动很快会让流程失控。
-本文设计...
+      在线开户很难靠一条同步接口走完：用户会在 Web 或 Mobile 上分多次填资料，身份核验和风控又依赖外部系统，最终开户还得防止重复。如果把这些动作全塞进一次 HTTP 请求，超时、重复提交和外部依赖抖动很快就会把流程拖垮。
+本文给...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -281,8 +281,8 @@
       <h3 class="post-card__title clamp-3">元数据驱动的多租户 ERP：SaaS 产品架构设计与难点</h3>
     </a>
     <a href="/post/metadata-driven-multi-tenant-erp/" class="post-card__excerpt clamp-2">
-      大型企业级 SaaS ERP 的难点，不只是处理订单、库存和结算，还要让一套标准产品服务多个客户，同时允许客户安全地扩展字段、页面和业务规则。公共能力要能持续升级，租户定制也不能牵动核心交易的稳定性。
-一种做法是把系统分成两层：Jav...
+      做企业级 SaaS ERP 时，把订单、库存和结算本身跑通只是前半程，真正麻烦的是用同一套代码同时服务很多家客户：公共能力得持续升级，各家客户又要在字段、页面和业务规则上做定制，而且定制不能拖垮核心交易的稳定性。
+一种常见做法是把系统...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -343,8 +343,8 @@
       <h3 class="post-card__title clamp-3">从一笔刷卡交易出发：收单银行业务系统项目复盘</h3>
     </a>
     <a href="/post/acquiring-bank-system-retrospective/" class="post-card__excerpt clamp-2">
-      几年前，我参与过一套收单银行业务系统的建设。项目刚开始时，我以为主要工作是接收交易报文、调用支付网络，再把成功或失败返回给商户。做进去以后，终端上短短几秒钟的“支付成功”，反而成了整条链路中最简单的部分。
-授权之后还有请款、清算、结算...
+      几年前参与过一套收单银行业务系统的建设。终端上刷卡只需几秒就能弹出“支付成功”，落到系统里，这几秒钟反而只是整条链路的开头。
+授权之后，后面还跟着请款、清算、结算和对账。中间任何一步都可能超时、重复，或者两边记录对不上，系统得随时能查...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -369,6 +369,9 @@
 
     
   </div>
+  
+
+  
   
 </div>
 

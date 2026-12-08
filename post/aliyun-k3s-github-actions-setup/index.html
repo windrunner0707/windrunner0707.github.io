@@ -372,7 +372,7 @@ COPY target/transaction-system-0.0.1-SNAPSHOT.jar app.jar
 EXPOSE 8080
 ENTRYPOINT [&quot;java&quot;, &quot;-jar&quot;, &quot;/app/app.jar&quot;]
 </code></pre>
-<p>实际项目可以进一步使用固定版本的基础镜像，并配置非 root 用户、JVM 内存上限和健康检查。</p>
+<p>这份 Dockerfile 只是最小可用版本。真要长期跑，建议把基础镜像锁到具体版本，并补上非 root 用户、JVM 内存上限和健康检查。</p>
 <h2 id="-github-actions">三、配置 GitHub Actions</h2>
 <p>在仓库中创建 <code>.github/workflows/deploy.yml</code>：</p>
 <p><img src="/post-images/1750338735496.png" alt="GitHub Actions 工作流目录" /></p>
@@ -454,8 +454,8 @@ jobs:
 <li><code>SERVER_HOST</code>、<code>SERVER_USER</code>：ECS 地址和 SSH 用户。</li>
 <li><code>SERVER_SSH_KEY</code>：用于部署的 SSH 私钥。</li>
 </ul>
-<p>不要把密码、私钥或证书直接写入仓库。为部署账户授予完成任务所需的最小权限，并为 ACR 凭据和 SSH 密钥设置轮换策略。</p>
-<p>这条流水线依次完成代码检出、Maven 构建与测试、ACR 登录、镜像构建与推送、配置文件上传，以及 K3s 滚动更新。提交代码后，可以在仓库的 Actions 页面查看每一步日志：</p>
+<p>密码、私钥和证书都放在 Secrets 或服务器本地，不要写进仓库；部署账号按最小权限配置，ACR 凭据和 SSH 密钥也按需轮换。</p>
+<p>推代码到 <code>main</code> 分支后，流水线会自动跑完构建和滚动更新，每一步日志都能在仓库的 Actions 页面查看：</p>
 <p><img src="/post-images/1750339084011.png" alt="GitHub Actions 执行结果" /></p>
 <h2 id="heading-3">四、验证部署</h2>
 <p>登录 ECS 后检查资源和滚动发布状态：</p>
@@ -477,7 +477,7 @@ kubectl logs &lt;pod-name&gt; --tail=200
 <h3 id="2--tls-">2. 导入 TLS 证书</h3>
 <p>可以在阿里云数字证书管理服务中申请证书：</p>
 <p><img src="/post-images/1750339585045.png" alt="申请 HTTPS 证书" /></p>
-<p>下载证书后，将公钥和私钥安全地传到服务器。不要将私钥提交到 Git 仓库，也不要通过聊天工具明文传递。</p>
+<p>下载证书后，把公钥和私钥直接传到服务器即可，私钥文件注意别经聊天工具明文转发。</p>
 <p><img src="/post-images/1750339731140.png" alt="下载证书文件" /></p>
 <p>在 K3s 中创建 TLS Secret：</p>
 <pre><code class="language-bash">kubectl create secret tls windrunner-tls \
@@ -516,16 +516,10 @@ spec:
 kubectl get ingress frontend-ingress
 curl -I https://www.windrunner0707.tech/
 </code></pre>
-<h2 id="heading-4">六、后续优化方向</h2>
-<p>现在已经跑通了从代码提交到 HTTPS 访问的最小链路。后续可以补齐：</p>
-<ul>
-<li>使用 <code>readinessProbe</code> 和 <code>livenessProbe</code> 改善发布可靠性。</li>
-<li>为前后端配置 CPU、内存请求和上限，避免单个 Pod 占满服务器。</li>
-<li>使用 cert-manager 自动签发和续期证书。</li>
-<li>增加日志、指标监控、数据库备份和告警。</li>
-<li>为 GitHub Actions 固定第三方 Action 的提交摘要，并增加环境审批与回滚流程。</li>
-<li>完成前后端联调，将敏感配置统一放入 Kubernetes Secret。</li>
-</ul>
+<h2 id="heading-4">六、后面还可以补齐的地方</h2>
+<p>目前只是把从代码提交到 HTTPS 访问的最小链路跑通了，真要长期维护，还有几块空缺可以慢慢补：</p>
+<p>在 K3s 这边，可以先把 <code>readinessProbe</code> 和 <code>livenessProbe</code> 加上，顺便给前后端设好 CPU、内存的请求和上限，避免单个 Pod 把 2 vCPU / 2 GB 的机器占满；前后端联调完成后，敏感配置也适合统一放进 Kubernetes Secret。证书现在是手动申请和导入的，后面可以换成 cert-manager 自动签发和续期。</p>
+<p>运维和发布链路方面，还可以补上日志、指标监控、数据库备份和告警；GitHub Actions 里引用的第三方 Action 也能进一步固定到具体提交摘要，再增加环境审批和回滚流程。</p>
 
     </div>
   </div>

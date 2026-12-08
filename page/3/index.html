@@ -259,8 +259,8 @@
       <h3 class="post-card__title clamp-3">全屋定制怎么选：板材、封边、五金与报价的实用功课</h3>
     </a>
     <a href="/post/custom-cabinetry-buying-guide/" class="post-card__excerpt clamp-2">
-      最近看全屋定制，最初以为只要选好颜色和板材就行。走进门店才发现，真正让报价拉开差距的，还有柜门、背板、封边、抽屉和安装。一个“每平方米多少钱”很难回答柜子最后要花多少。
-我把目前查到的资料和自己的选购思路整理在这里。先看使用需求，再看...
+      最近逛了几家全屋定制门店，单靠颜色和板材根本没法比价。真正把总价拉开的，往往是柜门、背板、封边、抽屉和安装这些项。只问一个“每平方米多少钱”，很难知道整套柜子最后要花多少。
+我把目前查到的资料和自己的选购思路整理在这里。先看使用需求，...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -292,10 +292,10 @@
       <h3 class="post-card__title clamp-3">路由器里面的一些入门概念</h3>
     </a>
     <a href="/post/home-router-basics/" class="post-card__excerpt clamp-2">
-      最近在折腾路由器和软路由，接触到了不少看起来熟悉、实际又容易混淆的概念。这篇文章不讨论复杂的网络协议，先从双频、无线速率、Wi-Fi 6，以及家里信号弱时常见的解决方案说起。
+      最近在折腾路由器和软路由，接触到了不少看起来熟悉、实际又容易混淆的概念。这篇不聊复杂的网络协议，先从双频、无线速率、Wi-Fi 6，以及家里信号弱时常见的几种处理方式说起。
 
 双频路由器
-现在常见的无线路由器基本都支持 2.4GHz...
+现在常见的无线路由器基本都支持 2.4GHz ...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -360,9 +360,7 @@
       <h3 class="post-card__title clamp-3">面试八股文-线上问题排查</h3>
     </a>
     <a href="/post/production-troubleshooting-notes/" class="post-card__excerpt clamp-2">
-      线上排障不能只背工具名。回答时先说明如何确认影响范围和时间点，再用指标、日志和线程或堆转储验证假设，最后才谈修复。下面以 Java 服务的 CPU、内存和死锁问题为例，并补充 Arthas 与可观测性体系的实战用法。
-
-先确认现象和影...
+      线上排障不能只背命令。不管是面试回答还是实际值班，核心都是顺序：先确认影响范围和时间点，再用指标、日志、线程或堆转储验证假设，止损和修复放在有证据之后。下面以 Java 服务的 CPU 飙高、内存异常和死锁为例，把基础排障步骤、Art...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -394,11 +392,9 @@
       <h3 class="post-card__title clamp-3">面试八股文-数据库事务，隔离级别</h3>
     </a>
     <a href="/post/database-transactions-isolation-levels/" class="post-card__excerpt clamp-2">
-      事务题容易停留在定义背诵。面试时更重要的是讲清楚：不同隔离级别允许看到什么数据，以及业务如何处理并发冲突。
+      事务题容易停留在背定义。面试和日常排查里，更重要的是讲清楚两件事：不同隔离级别下各自能看到什么数据，以及业务代码怎么处理并发冲突。
 ACID 属性
-ACID 是事务四个属性的缩写。它们分别描述一组操作如何提交、彼此如何可见，以及提交后的结果如何保存：
-
-原子...
+ACID 是事务四个属性的缩写，分别约束一组操作怎么提交、彼此怎么隔离，以及结果如何落...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -430,14 +426,12 @@ ACID 是事务四个属性的缩写。它们分别描述一组操作如何提交
       <h3 class="post-card__title clamp-3">面试八股文-死锁</h3>
     </a>
     <a href="/post/deadlock-fundamentals/" class="post-card__excerpt clamp-2">
-      死锁的四个必要条件（Coffman 条件）
-死锁指多个执行单元各自持有资源，同时等待对方释放资源，结果谁也无法继续。以下四个条件同时成立时才可能发生死锁。
+      死锁指多个执行单元各自持有资源，同时等待对方释放资源，结果谁也无法继续。排查和预防死锁，核心都绕不开它的四个必要条件。
 
+一、死锁的四个必要条件（Coffman 条件）
+以下四个条件同时成立时，才可能发生死锁：
 
-互斥条件：至少有一个资源不能共享，必须由一个线程独占。
-
-
-占有并等待：线...
+互斥：至少有一个资源...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -473,7 +467,7 @@ ACID 是事务四个属性的缩写。它们分别描述一组操作如何提交
   
   TypeScript 学习路线总览（支持放大、缩小和拖动）
 
-TypeScript 是 JavaScript 的超集。它在 JavaScript 之上增加静态类型检查、编辑器提示和更可靠的重构能力，最后仍会...
+TypeScript 的类型系统不小，刚学时很容易把语法都看了一遍，真写项目还是用不顺手。上面这张导图是我整理的整体路线，下面按环境、基础类型、...
     </a>
     <div class="post-card__meta meta-text">
       
@@ -571,6 +565,12 @@ TypeScript 是 JavaScript 的超集。它在 JavaScript 之上增加静态类型
           
           
           <a href="/tag/api/" class="tag-pill">API</a>
+          
+          
+          
+          
+          
+          
           
           
           

@@ -75,12 +75,12 @@
   <meta name="generator" content="Gridea Pro 1.3.1">
   <title>Clean Git：让代码版本控制更清晰、更高效的实践指南 | 0707&#39;s Blog</title>
   
-<meta name="description" content="概述 Git 历史一旦混入大量 fix、临时提交和无意义的合并记录，代码审查与问题回溯都会变慢。本文整理提交、分支、冲突、补丁和 Git Hooks 的常用做法，并补充对应的 IDEA 操作。涉及重写历史的命令，使用前要先确认提交是否已经共享。 提交历史优化 好的提交历史应让人看出每次改动解决了什么问题。rebase、commit --amend 和 squash 可&amp;hellip;">
+<meta name="description" content="Git 历史一旦混入大量 fix、临时提交和无意义的合并记录，代码审查与问题回溯都会变慢。本文整理提交、分支、冲突、补丁和 Git Hooks 的常用做法，并补充对应的 IDEA 操作。涉及重写历史的命令，使用前要先确认提交是否已经共享。">
 <link rel="canonical" href="https://windrunner0707.tech/post/clean-git-guide/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Clean Git：让代码版本控制更清晰、更高效的实践指南","url":"https://windrunner0707.tech/post/clean-git-guide/","description":"概述 Git 历史一旦混入大量 fix、临时提交和无意义的合并记录，代码审查与问题回溯都会变慢。本文整理提交、分支、冲突、补丁和 Git Hooks 的常用做法，并补充对应的 IDEA 操作。涉及重写历史的命令，使用前要先确认提交是否已经共享。 提交历史优化 好的提交历史应让人看出每次改动解决了什么问题。rebase、commit --amend 和 squash 可\u0026hellip;","image":"https://windrunner0707.tech/post-images/clean-gitrang-dai-ma-ban-ben-kong-zhi-geng-qing-xi-geng-gao-xiao-de-shi-jian-zhi-nan.webp","datePublished":"2024-12-04T00:00:00+08:00","dateModified":"2026-09-06T22:36:44+08:00","author":{"@type":"Person","name":"Qiqi Bai","url":"https://windrunner0707.tech/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://windrunner0707.tech/images/avatar.png"},"name":"0707's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Clean Git：让代码版本控制更清晰、更高效的实践指南","url":"https://windrunner0707.tech/post/clean-git-guide/","description":"Git 历史一旦混入大量 fix、临时提交和无意义的合并记录，代码审查与问题回溯都会变慢。本文整理提交、分支、冲突、补丁和 Git Hooks 的常用做法，并补充对应的 IDEA 操作。涉及重写历史的命令，使用前要先确认提交是否已经共享。","image":"https://windrunner0707.tech/post-images/clean-gitrang-dai-ma-ban-ben-kong-zhi-geng-qing-xi-geng-gao-xiao-de-shi-jian-zhi-nan.webp","datePublished":"2024-12-04T00:00:00+08:00","dateModified":"2026-09-06T22:36:44+08:00","author":{"@type":"Person","name":"Qiqi Bai","url":"https://windrunner0707.tech/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://windrunner0707.tech/images/avatar.png"},"name":"0707's Blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://windrunner0707.tech","name":"0707's Blog","position":1},{"@type":"ListItem","item":"https://windrunner0707.tech/post/clean-git-guide/","name":"Clean Git：让代码版本控制更清晰、更高效的实践指南","position":2}]}</script>
 <meta property="og:title" content="Clean Git：让代码版本控制更清晰、更高效的实践指南">
-<meta property="og:description" content="概述 Git 历史一旦混入大量 fix、临时提交和无意义的合并记录，代码审查与问题回溯都会变慢。本文整理提交、分支、冲突、补丁和 Git Hooks 的常用做法，并补充对应的 IDEA 操作。涉及重写历史的命令，使用前要先确认提交是否已经共享。 提交历史优化 好的提交历史应让人看出每次改动解决了什么问题。rebase、commit --amend 和 squash 可&amp;hellip;">
+<meta property="og:description" content="Git 历史一旦混入大量 fix、临时提交和无意义的合并记录，代码审查与问题回溯都会变慢。本文整理提交、分支、冲突、补丁和 Git Hooks 的常用做法，并补充对应的 IDEA 操作。涉及重写历史的命令，使用前要先确认提交是否已经共享。">
 <meta property="og:url" content="https://windrunner0707.tech/post/clean-git-guide/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="0707's Blog">
@@ -88,7 +88,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://windrunner0707.tech/post/clean-git-guide/">
 <meta name="twitter:title" content="Clean Git：让代码版本控制更清晰、更高效的实践指南">
-<meta name="twitter:description" content="概述 Git 历史一旦混入大量 fix、临时提交和无意义的合并记录，代码审查与问题回溯都会变慢。本文整理提交、分支、冲突、补丁和 Git Hooks 的常用做法，并补充对应的 IDEA 操作。涉及重写历史的命令，使用前要先确认提交是否已经共享。 提交历史优化 好的提交历史应让人看出每次改动解决了什么问题。rebase、commit --amend 和 squash 可&amp;hellip;">
+<meta name="twitter:description" content="Git 历史一旦混入大量 fix、临时提交和无意义的合并记录，代码审查与问题回溯都会变慢。本文整理提交、分支、冲突、补丁和 Git Hooks 的常用做法，并补充对应的 IDEA 操作。涉及重写历史的命令，使用前要先确认提交是否已经共享。">
 <meta name="twitter:image" content="https://windrunner0707.tech/post-images/clean-gitrang-dai-ma-ban-ben-kong-zhi-geng-qing-xi-geng-gao-xiao-de-shi-jian-zhi-nan.webp">
 </head>
 <body class="flavor-theme">
@@ -248,7 +248,7 @@
       <span class="article-meta__item">2024-12-04</span>
       
       <span class="article-meta__sep">·</span>
-      <span class="article-meta__item">12 分钟阅读</span>
+      <span class="article-meta__item">10 分钟阅读</span>
       
     </div>
     
@@ -275,69 +275,59 @@
     </nav>
 
     <div class="article-content">
-      <h2 id="heading">概述</h2>
-<p>Git 历史一旦混入大量 <code>fix</code>、临时提交和无意义的合并记录，代码审查与问题回溯都会变慢。本文整理提交、分支、冲突、补丁和 Git Hooks 的常用做法，并补充对应的 IDEA 操作。涉及重写历史的命令，使用前要先确认提交是否已经共享。</p>
-<h2 id="heading-1">提交历史优化</h2>
-<p>好的提交历史应让人看出每次改动解决了什么问题。<code>rebase</code>、<code>commit --amend</code> 和 squash 可以整理本地提交，但都会改写提交哈希；已经推送且被他人使用的分支不要随意重写。</p>
-<h3 id="heading-2">撰写清晰的提交信息</h3>
-<p>模糊的提交信息无法清楚描述改动内容，日后追溯时很难理解具体变更。</p>
-<p>例如，下面这种提交信息能让人看懂改了什么：</p>
+      <p>Git 历史一旦混入大量 <code>fix</code>、临时提交和无意义的合并记录，代码审查与问题回溯都会变慢。本文整理提交、分支、冲突、补丁和 Git Hooks 的常用做法，并补充对应的 IDEA 操作。涉及重写历史的命令，使用前要先确认提交是否已经共享。</p>
+<!-- more -->
+<h2 id="heading">提交历史优化</h2>
+<p>好的提交历史应让人看出每次改动解决了什么问题。<code>rebase</code>、<code>commit --amend</code> 和 <code>squash</code> 可以整理本地提交，但都会改写提交哈希；已经推送且被他人使用的分支不要随意重写。</p>
+<h3 id="heading-1">撰写清晰的提交信息</h3>
+<p>提交信息写得太含糊，日后回看日志就很难判断当时改了什么。写清楚改动范围和目的，审查和回溯都会省事很多：</p>
 <pre><code>feat: 新增用户注册功能
 - 增加了用户注册表单验证逻辑
 - 使用邮件发送了注册确认链接
 - 优化了表单输入的错误提示
 </code></pre>
-<p>下面这些写法就太模糊：</p>
+<p>尽量避免下面这种看不出具体变更的写法：</p>
 <pre><code>fix: 改了一些东西
 update: 更新了代码
 </code></pre>
-<h3 id="heading-3">分割和合并提交</h3>
-<p>将多个功能混在一起的提交，难以进行代码回溯和版本管理，后期维护成本高。</p>
-<p>每个提交只完成一个独立功能或修复，后续回溯会更容易，也能避免把几个问题揉在一起。</p>
+<h3 id="heading-2">分割和合并提交</h3>
+<p>把几个不相关的改动揉进同一次提交，后续回溯和回滚都很麻烦。每个提交只完成一个独立功能或修复，排查问题会清晰得多：</p>
 <pre><code>feat: 实现用户登录功能
 fix: 修复登录页面的样式问题
 test: 添加登录功能的单元测试
 </code></pre>
-<p>下面这种提交同时混入了多个目标，后续很难拆分：</p>
+<p>像下面这样把多个目标混在一次提交里，后面就很难单独拆分：</p>
 <pre><code>feat: 完成了用户注册和部分登录功能，还有一些小问题
 </code></pre>
-<h3 id="git-">Git 提交历史重写技巧</h3>
-<p>开发过程中，提交历史难免混入修正、临时提交和重复改动。<code>git commit --amend</code> 与交互式 <code>rebase</code> 可以整理本地历史，但它们都会改写提交哈希。</p>
+<h3 id="heading-3">整理本地提交历史</h3>
+<p>开发过程中难免产生零散修正和临时提交，在推送前可以用 <code>git commit --amend</code> 和交互式 <code>rebase</code> 整理一遍。</p>
 <h4 id="git-commit---amend"><code>git commit --amend</code>：修改最近一次提交</h4>
-<p><code>git commit --amend</code> 用于修改最近一次提交，无需新增一条提交记录。它可以用来修正提交信息、补充漏掉的文件，或者调整提交内容。</p>
-<p><strong>常见场景及用法</strong>：</p>
-<p><strong>修正提交信息</strong></p>
-<p>如果最近一次提交的描述有误，可以使用以下命令重新编辑提交信息：</p>
+<p><code>git commit --amend</code> 可以直接改写最近一次提交，不用再补一条多余的记录。</p>
+<p>只需要修正提交说明时，直接运行：</p>
 <pre><code>git commit --amend
 </code></pre>
-<p>Git 会打开默认的编辑器，允许修改提交说明。保存后，原提交记录将被替换为新的提交。</p>
-<p><strong>补充漏提交的文件</strong></p>
-<p>假如在提交后发现漏掉了某些文件：</p>
+<p>在打开的编辑器里改完保存，原提交就会被替换掉。</p>
+<p>如果刚提交完发现漏了文件，先把文件暂存，再执行 <code>--amend</code> 把它并进上一次提交：</p>
 <pre><code>git add &lt;missed-file&gt;
 git commit --amend
 </code></pre>
-<p>这样，新增的文件会被追加到最近一次提交中，提交历史保持整洁。</p>
-<p><strong>注意事项</strong>：<code>--amend</code> 会重写提交历史。已经推送且被他人使用的提交不要直接修改；确实需要更新自己的远程分支时，也应优先使用 <code>git push --force-with-lease</code>，并先确认没有覆盖他人的提交。</p>
+<p>注意 <code>--amend</code> 会改写提交哈希。已经推送且被他人使用的提交不要直接修改；如果只是更新自己的远程分支，优先用 <code>git push --force-with-lease</code>，先确认没有覆盖他人的提交。</p>
 <h4 id="git-rebase--i-squash-"><code>git rebase -i</code>：使用 <code>squash</code> 合并提交</h4>
-<p><code>squash</code>（或简写 <code>s</code>）是交互式变基（<code>git rebase -i</code>）待办列表中的动作，不是独立的 Git 命令。它可将多个相关提交合并，让提交历史更具逻辑性和条理性。</p>
-<p><strong>常见场景及用法</strong>：</p>
-<p><strong>开始交互式 Rebase</strong></p>
-<p>假设你想合并最近的 3 次提交：</p>
+<p><code>squash</code>（简写 <code>s</code>）是交互式变基（<code>git rebase -i</code>）待办列表里的动作，不是独立的 Git 命令，用来把多条零碎提交合成一条。</p>
+<p>比如要把最近的 3 次提交合并：</p>
 <pre><code>git rebase -i HEAD~3
 </code></pre>
-<p>此时会打开一个交互式编辑器，显示如下内容：</p>
+<p>编辑器里会列出这 3 条记录：</p>
 <pre><code>pick abc123 First commit
 pick def456 Second commit
 pick ghi789 Third commit
 </code></pre>
-<p><strong>指定合并方式</strong></p>
-<p>将后续需要合并的提交改为 <code>squash</code> 或 <code>s</code>：</p>
+<p>把后面需要合并的提交改成 <code>squash</code> 或 <code>s</code>：</p>
 <pre><code>pick abc123 First commit
 squash def456 Second commit
 squash ghi789 Third commit
 </code></pre>
-<p><strong>编辑合并后的提交信息</strong></p>
-<p>保存后，Git 会提示编辑合并后的提交信息：</p>
+<p>保存后，Git 会打开提交信息编辑界面：</p>
 <pre><code># This is a combination of 3 commits.
 # The first commit message:
 First commit
@@ -345,18 +335,18 @@ First commit
 Second commit
 Third commit
 </code></pre>
-<p>你可以选择保留、合并或重写提交信息。编辑完成后保存退出，Git 将自动合并提交，最终的提交历史将更加简洁。</p>
+<p>按需保留、合并或重写说明，保存退出后这几条提交就合在一起了。</p>
 <h3 id="idea-">IDEA 中的提交历史修改</h3>
-<p>在 IntelliJ IDEA 的默认 Windows/Linux 键位中，提交当前代码的快捷键是 <code>Ctrl + K</code>（macOS 通常为 <code>⌘ K</code>）。在提交窗口勾选 <strong>Amend</strong>，相当于执行 <code>git commit --amend</code>，会把暂存的改动合入上一次提交。</p>
-<p>另外，可在集成的 Git 工具中右键目标提交，选择编辑提交信息或 <strong>Squash Commits</strong> 等操作。不同 IDEA 版本和键位方案的菜单名称可能略有不同。</p>
+<p>在 IntelliJ IDEA 的默认 Windows/Linux 键位中，提交快捷键是 <code>Ctrl + K</code>（macOS 通常为 <code>⌘ K</code>）。在提交窗口勾选 <strong>Amend</strong>，相当于执行 <code>git commit --amend</code>，会把暂存的改动并入上一次提交。</p>
+<p>在集成的 Git 工具中右键目标提交，也可以直接编辑提交信息或选择 <strong>Squash Commits</strong>。不同 IDEA 版本和键位方案的菜单名称可能略有不同。</p>
 <h2 id="heading-4">分支管理</h2>
 <h3 id="heading-5">分支命名与使用规范</h3>
-<p>正面示例：使用统一的命名规范，根据功能或类型划分，使用 develop、feature、release、hotfix 等规范分支</p>
+<p>团队内最好统一分支前缀，按功能或类型区分（例如 <code>develop</code>、<code>feature</code>、<code>release</code>、<code>hotfix</code>），光看分支名就知道用途：</p>
 <pre><code>feature/add-user-login
 bugfix/fix-login-error
 hotfix/security-patch
 </code></pre>
-<p>反面示例：随意创建分支，缺乏明确的管理策略</p>
+<p>尽量避免随意命名、看不出意图的分支：</p>
 <pre><code>branch123
 myfix
 temp
@@ -364,38 +354,35 @@ temp
 <p><img src="/post-images/clean-git-workflow.svg" alt="从工作区、暂存区、原子提交到 Pull Request 和主分支的 Git 工作流" /></p>
 <p><em>图：清晰的 Git 历史来自小而完整的提交、可审查的 Pull Request，以及提交前后的自动验证。</em></p>
 <h3 id="heading-6">合并分支</h3>
-<p>在团队协作中，本地分支需要定期与远程分支同步。<code>git merge</code> 保留分支的汇合关系；<code>git rebase</code> 则把当前分支尚未合入的提交重新应用到新的基点上。两者没有绝对优劣，应按团队约定选择。以下示例假设当前位于 <code>feature</code> 分支，且要同步 <code>origin/main</code>：</p>
+<p>协作时本地分支需要定期同步远程分支。<code>git merge</code> 保留分支的汇合关系，<code>git rebase</code> 则把当前分支尚未合入的提交重新应用到新基点上。两者没有绝对优劣，按团队约定选就行。下面假设当前在 <code>feature</code> 分支，同步 <code>origin/main</code> 的做法如下：</p>
 <pre><code>git fetch origin
 git rebase origin/main
 </code></pre>
 <h4 id="git-merge"><code>git merge</code>（合并分支）</h4>
-<p>将两个分支的最新提交整合，不修改已有提交历史。若可以快进（fast-forward），默认不会生成合并提交；若分支已经分叉，则会生成合并提交。需要始终保留合并节点时，可使用 <code>git merge --no-ff feature</code>。</p>
-<p>示例：</p>
+<p><code>git merge</code> 不会改写已有提交历史。如果满足快进（fast-forward）条件，默认不会生成合并提交；分支已经分叉时，才会创建一个新的合并提交。希望无论如何都保留合并节点时，可以加上 <code>--no-ff</code>，即 <code>git merge --no-ff feature</code>。</p>
+<p>例如两个分支原本的状态如下：</p>
 <pre><code>A---B---C (main)
      \
       D---E (feature)
 </code></pre>
-<p>在 <code>main</code> 上执行 <code>git merge feature</code> 后：</p>
+<p>在 <code>main</code> 上执行 <code>git merge feature</code> 后，会生成合并提交 <code>M</code>：</p>
 <pre><code>A---B---C-----M (main)
      \       /
       D---E--   (feature)
 </code></pre>
-<p>其中 M 是新的合并提交。</p>
 <h4 id="git-rebase"><code>git rebase</code>（变基）</h4>
-<p>将 feature 分支的更改移至 main 的最新提交之上，相当于重新应用一遍。</p>
-<p>变基会改写当前分支中被重新应用的提交；不要对已经被他人基于其继续开发的共享分支执行变基。</p>
-<p>示例：</p>
+<p><code>git rebase</code> 会把 <code>feature</code> 分支上的改动移到 <code>main</code> 最新提交之后重新应用一遍。因为它会改写当前分支被重新应用的提交，不要对已经被他人基于其继续开发的共享分支执行变基。</p>
+<p>同样基于上面的分支状态：</p>
 <pre><code>A---B---C (main)
      \
       D---E (feature)
 </code></pre>
-<p>使用 git rebase 后：</p>
+<p>执行 <code>git rebase</code> 后，提交会变成一条直线：</p>
 <pre><code>A---B---C---D'---E' (feature rebased onto main)
 </code></pre>
-<h4 id="git-rebase-"><code>git rebase</code> 的适用场景</h4>
-<p>变基可保持提交历史线性，适合将个人功能分支更新到主分支最新状态后再提交评审。发生冲突时，解决后执行 <code>git add &lt;file&gt;</code> 和 <code>git rebase --continue</code>；需要放弃本次变基时执行 <code>git rebase --abort</code>。</p>
-<p>示例对比：</p>
-<p>使用 <code>git merge</code>（存在合并提交时）：</p>
+<h4 id="heading-7">冲突处理与选型</h4>
+<p>变基过程中遇到冲突时，解决后执行 <code>git add &lt;file&gt;</code> 和 <code>git rebase --continue</code> 继续；想中途放弃则执行 <code>git rebase --abort</code>。</p>
+<p>两种方式在提交日志里的区别很直观。存在合并提交的 <code>git merge</code> 日志如下：</p>
 <pre><code>*   Merge branch 'feature'
 |\
 | * Feature Commit E
@@ -404,118 +391,66 @@ git rebase origin/main
 |/
 * Main Commit B
 </code></pre>
-<p>使用 <code>git rebase</code>：</p>
+<p>使用 <code>git rebase</code> 后则是线性记录：</p>
 <pre><code>* Feature Commit E
 * Feature Commit D
 * Main Commit C
 * Main Commit B
 </code></pre>
-<ul>
-<li><strong>线性历史</strong>：变基避免了非快进合并产生的合并节点，但 <code>merge</code> 在快进时同样不会创建合并提交。</li>
-<li><strong>逐提交处理冲突</strong>：变基可能需要逐个提交解决冲突。应在变基完成后运行测试；冲突解决本身并不能保证每个提交都正确。</li>
-</ul>
-<h4 id="-git-rebase">什么时候选择 <code>git rebase</code>？</h4>
-<p>个人开发分支的整合：当你在一个独立分支上完成开发，并希望提交历史线性、清晰时，可以使用 <code>git rebase</code>。</p>
-<p>小团队协作或线性开发：适用于保持代码库整洁、简洁的场景。</p>
-<h4 id="-git-merge">什么时候选择 <code>git merge</code>？</h4>
-<p>大型团队协作：当多人在同一分支上工作时，git merge 保留了完整的开发历史，可以追溯并发工作。</p>
-<p>保留真实历史：当你希望完整记录合并的每个分支历史时，git merge 更合适。</p>
+<p>不过有两点容易被忽略：<code>rebase</code> 确实省去了非快进合并产生的合并节点，但 <code>merge</code> 在快进情况下同样不会多出合并提交；同时 <code>rebase</code> 可能需要逐个提交解冲突，变基结束后记得跑测试，冲突解完不代表每个提交都是对的。</p>
+<p>实际选型看分支是否共享以及团队习惯：个人功能分支在提评审前同步主分支、团队偏爱线性历史时，常用 <code>git rebase</code>；多人在同一分支协作，或者团队需要完整保留每次分支汇合记录时，用 <code>git merge</code> 更稳妥。</p>
 <h3 id="-git-rerere-">用 <code>git rerere</code> 复用冲突解决方案</h3>
-<h4 id="git-rerere-"><code>git rerere</code> 的使用场景</h4>
-<ol>
-<li><strong>反复 Rebase 或 Merge</strong></li>
-</ol>
-<p>当在长时间存在的功能分支上开发时，频繁从主分支合并更新可能会遇到相同的冲突。启用 <code>git rerere</code> 后，Git 会自动应用之前的冲突解决，避免重复劳动。<br />
-2. <strong>本地反复处理同类冲突</strong></p>
-<p><code>rerere</code> 的记录默认保存在本地仓库的 <code>.git/rr-cache</code>，不会随普通提交自动共享。它特别适合个人在反复变基、挑拣提交或合并时复用已验证的解决方式。</p>
-<h4 id="git-rerere--1"><code>git rerere</code> 的工作原理</h4>
-<ol>
-<li>记录冲突解决方式：启用后，Git 在检测到冲突时记录冲突前镜像；当你解决冲突并将文件暂存时，会记录解决结果。</li>
-<li>复用解决方案：下一次遇到足够相似的冲突时，Git 会尝试应用已记录的解决结果。应用后仍应审查差异并运行测试。</li>
-</ol>
-<h4 id="-git-rerere">如何启用 <code>git rerere</code></h4>
+<p>长期开发的功能分支反复从主分支同步、挑拣提交或多次变基时，经常会一遍遍碰到同样的冲突。启用 <code>git rerere</code> 后，Git 会在出现冲突时记下冲突前的状态，等你解决并暂存文件后，再把解决结果存到本地仓库的 <code>.git/rr-cache</code>；下次再遇到足够相似的冲突，Git 会尝试套用上次的解法。</p>
 <p>全局启用：</p>
 <pre><code>git config --global rerere.enabled true
 </code></pre>
-<p>针对单个仓库启用：</p>
+<p>只对单个仓库启用：</p>
 <pre><code>git config rerere.enabled true
 </code></pre>
-<p>如需让 Git 在复用结果后自动暂存文件，可额外设置：</p>
+<p>如果希望复用结果后自动暂存文件，再加一条：</p>
 <pre><code>git config rerere.autoupdate true
 </code></pre>
-<h4 id="heading-7">实际操作流程</h4>
-<p><strong>处理初次冲突</strong></p>
-<p>遇到冲突时，解决冲突并标记为已解决：</p>
+<p>初次遇到冲突时，照常解决并提交：</p>
 <pre><code>git add &lt;resolved-file&gt;
 git commit
 </code></pre>
-<p><strong>复用解决方案</strong></p>
-<p>当再次遇到相同冲突时，Git 会尝试应用之前的解决方案。默认情况下结果未必会自动暂存，因此先检查状态和差异：</p>
+<p>再次碰到相同冲突时，Git 会尝试套用之前的解决方式。默认情况下复用结果未必会自动暂存，先看状态和差异：</p>
 <pre><code>git status
 git diff
 </code></pre>
-<p>确认无误后，执行 <code>git add &lt;resolved-file&gt;</code>，再按当前操作继续，例如 <code>git rebase --continue</code> 或 <code>git commit</code>。若启用了 <code>rerere.autoupdate</code>，Git 会自动暂存复用结果，但同样需要人工确认。</p>
-<h4 id="git-rerere--2"><code>git rerere</code> 的优缺点</h4>
-<p><strong>优点</strong>：</p>
-<ul>
-<li>减少重复冲突解决的时间，特别适合长时间开发的功能分支。</li>
-<li>提高复杂项目的冲突解决效率。</li>
-</ul>
-<p><strong>缺点</strong>：</p>
-<ul>
-<li>记录默认只在本地生效；若要在团队中共享，需要额外设计并维护共享机制。</li>
-<li>在解决方式不完全匹配时，仍需手动调整。</li>
-</ul>
+<p>确认无误后执行 <code>git add &lt;resolved-file&gt;</code>，再按当前流程继续（例如 <code>git rebase --continue</code> 或 <code>git commit</code>）。即使开启了 <code>rerere.autoupdate</code>，复用后也还是要检查差异并跑测试。</p>
+<p>使用时要留意它的局限：<code>.git/rr-cache</code> 默认只在本地生效，不会随普通提交自动共享，团队内如果要共享得额外维护同步机制；如果新冲突和历史记录不完全匹配，套用后仍需手动调整。</p>
 <h3 id="idea--1">IDEA 中拉取代码</h3>
 <p>在 IntelliJ IDEA 的默认 Windows/Linux 键位中，拉取远程代码的快捷键是 <code>Ctrl + T</code>（macOS 通常为 <code>⌘ T</code>）。拉取时可按团队约定选择 merge 或 rebase。</p>
 <h2 id="heading-8">生成和应用补丁</h2>
-<p>在代码协作与提交历史优化中，补丁可用于跨分支、跨仓库传递变更，或精确保存某一组修改。Git 没有 <code>git patch</code> 子命令：未提交改动通常用 <code>git diff</code> 生成补丁；需要保留提交作者和提交信息时，用 <code>git format-patch</code> 生成邮件格式补丁。</p>
-<h3 id="-git-diff-">用 <code>git diff</code> 生成工作区补丁</h3>
-<p>Git 可以生成包含代码修改内容的补丁文件，供其他人应用到自己的代码库中。</p>
-<p><strong>使用 <code>git diff</code> 生成基础补丁</strong></p>
+<p>跨分支、跨仓库传递改动，或者想单独保存一组修改时，补丁文件很方便。Git 没有 <code>git patch</code> 子命令：未提交的工作区改动用 <code>git diff</code> 导出，需要保留提交作者和提交信息时，则用 <code>git format-patch</code> 生成邮件格式补丁。</p>
+<h3 id="heading-9">生成补丁</h3>
+<p>导出工作区尚未提交的改动：</p>
 <pre><code>git diff &gt; changes.patch
 </code></pre>
-<ul>
-<li>此命令生成工作区未提交的更改的补丁文件。</li>
-<li><code>changes.patch</code> 是一个包含代码差异的文本文件，记录了具体的新增、删除或修改。</li>
-</ul>
-<p>如需导出已提交的一个或多个提交，并保留提交元数据：</p>
+<p>如果需要导出已提交的一个或多个提交，并保留提交元数据：</p>
 <pre><code>git format-patch -1 HEAD
 </code></pre>
-<h3 id="git-apply-"><code>git apply</code> 应用补丁</h3>
-<p><code>git apply</code> 用于将补丁文件中的修改应用到当前代码库，但不会自动生成提交记录。</p>
-<h4 id="heading-9">基本用法</h4>
-<pre><code>git apply changes.patch
-</code></pre>
-<p>此命令将 <code>changes.patch</code> 中的修改应用到当前工作区。</p>
-<h4 id="heading-10">预检查补丁</h4>
-<p>在实际应用补丁前，可以通过 <code>--check</code> 检查补丁是否能成功应用：</p>
+<h3 id="heading-10">应用补丁</h3>
+<p>正式应用前，先用 <code>--check</code> 检查补丁能否干净合入：</p>
 <pre><code>git apply --check changes.patch
 </code></pre>
-<h4 id="heading-11">将补丁文件应用为提交</h4>
-<p>如果希望直接将补丁文件作为一次提交，可以使用 <code>git am</code> 命令（适用于由 <code>git format-patch</code> 生成的补丁文件）：</p>
+<p>确认没问题后再用 <code>git apply</code> 应用到工作区。这一步只改工作区文件，不会自动生成提交：</p>
+<pre><code>git apply changes.patch
+</code></pre>
+<p>如果补丁是由 <code>git format-patch</code> 生成的，且希望直接作为一次提交合入，改用 <code>git am</code>：</p>
 <pre><code>git am changes.patch
 </code></pre>
 <h3 id="idea--patch-">IDEA 中的 Patch 操作</h3>
-<p>IntelliJ IDEA 可通过集成的 Git 工具生成和应用 Patch；具体菜单会随版本略有不同。使用前仍建议先查看补丁内容，或先在临时分支验证。</p>
+<p>IntelliJ IDEA 也可以通过集成的 Git 工具生成和应用 Patch，具体菜单随版本略有不同。应用前同样建议先看一遍补丁内容，或在临时分支上验证。</p>
 <h2 id="git-hooks">Git Hooks</h2>
-<p>Git Hooks 可在本地 <code>commit</code> 或 <code>push</code> 时执行检查，例如 Maven 单元测试。它能尽早发现问题，但用户可使用 <code>--no-verify</code> 跳过部分 Hook，因此 CI 仍应作为合并或发布前的最终质量门槛。</p>
-<h3 id="git-hooks-">Git Hooks 简介</h3>
-<p>Git Hooks 是 Git 提供的脚本功能，可在特定的 Git 操作（如 <code>commit</code>、<code>push</code>）之前或之后触发自定义逻辑。例如：</p>
-<ul>
-<li><code>pre-commit</code>：在 <code>git commit</code> 命令之前执行。</li>
-<li><code>pre-push</code>：在 <code>git push</code> 命令之前执行。</li>
-</ul>
+<p>Git Hooks 是 Git 提供的脚本机制，可在特定操作前后自动执行检查，例如在 <code>git commit</code> 前触发的 <code>pre-commit</code>，以及在 <code>git push</code> 前触发的 <code>pre-push</code>。它能把单元测试一类的问题拦在本地，不过开发者仍可以用 <code>--no-verify</code> 跳过部分 Hook，因此 CI 依然要作为合并或发布前的最终质量门槛。</p>
 <h3 id="-push--maven-">在 push 时运行 Maven 单元测试</h3>
-<p>我们可以使用 <code>pre-push</code> Hook 在推送前执行单元测试。不要直接把团队 Hook 放进 <code>.git/hooks</code>：该目录不受版本控制，克隆仓库的成员也拿不到它。可在仓库中维护 <code>.githooks</code>，并为每个本地仓库配置 Hook 路径：</p>
-<p>创建目录并配置：</p>
+<p>团队共用的 Hook 不要直接放进 <code>.git/hooks</code>，该目录不受版本控制，其他成员克隆仓库时拿不到。更好的做法是在仓库里维护 <code>.githooks</code> 目录，再为本地仓库指定 Hook 路径：</p>
 <pre><code>mkdir -p .githooks
 git config core.hooksPath .githooks
 </code></pre>
-<p>在 <code>.githooks/pre-push</code> 中添加以下脚本，并赋予可执行权限：</p>
-<pre><code>chmod +x .githooks/pre-push
-</code></pre>
-<p>在 <code>pre-push</code> 文件中添加以下脚本：</p>
+<p>在 <code>.githooks/pre-push</code> 中写入以下脚本：</p>
 <pre><code>#!/usr/bin/env sh
 
 echo &quot;Running Maven tests before pushing...&quot;
@@ -523,16 +458,19 @@ echo &quot;Running Maven tests before pushing...&quot;
 # 测试失败时，mvn 的非零退出码会中止推送。
 exec mvn test
 </code></pre>
-<h3 id="-hook-">测试 Hook 是否生效</h3>
+<p>给脚本加上可执行权限：</p>
+<pre><code>chmod +x .githooks/pre-push
+</code></pre>
+<h3 id="-hook-">验证 Hook 是否生效</h3>
 <ol>
-<li>确认 <code>.githooks/pre-push</code> 已加入版本控制，并让每位开发者执行一次 <code>git config core.hooksPath .githooks</code>；也可用项目初始化脚本自动完成该配置。</li>
+<li>确认 <code>.githooks/pre-push</code> 已纳入版本控制，并让每位开发者执行一次 <code>git config core.hooksPath .githooks</code>（也可以写进项目初始化脚本里自动完成）。</li>
 <li>执行 <code>git push</code>。</li>
-<li>如果测试失败，<code>pre-push</code> Hook 会以非零状态退出并中止推送；测试成功则正常推送。</li>
+<li>测试失败时，<code>pre-push</code> Hook 会以非零状态退出并中止推送；测试通过则正常推送。</li>
 </ol>
-<h2 id="heading-12">开始时别设太多规则</h2>
+<h2 id="heading-11">开始时别设太多规则</h2>
 <p>Clean Git 的目标很朴素：后来的人能容易审查、定位和撤销改动。团队可以先统一提交粒度、分支命名和合并策略，碰到重复冲突或漏跑检查时，再引入 <code>rerere</code>、Hooks 或自动化。</p>
 <p>一开始就写下十几条规范，却没有工具帮忙执行，这些规范很快就会变成另一份没人看的文档。</p>
-<!-- more -->
+
     </div>
   </div>
 
