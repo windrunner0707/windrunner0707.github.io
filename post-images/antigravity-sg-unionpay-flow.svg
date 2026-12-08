@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720" role="img" aria-labelledby="t d">
+  <title id="t">Google Antigravity 免费试用到新加坡区银联卡按月订阅路径</title>
+  <desc id="d">展示从免费版体验过渡到新加坡区 Google AI Pro 银联卡月付 28.99 SGD，并在只用一个月时取消自动续费的操作流程与常见排查点。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#13263a"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0 0 L9 3.5 L0 7 Z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="720" rx="28" fill="url(#bg)"/>
+
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif">
+    <text x="64" y="78" fill="#f8fafc" font-size="34" font-weight="700">付费路径：先试免费版，再按需走新加坡区银联卡月付</text>
+    <text x="64" y="118" fill="#94a3b8" font-size="19">Antigravity 个人配额挂在 Google AI / Google One 订阅下，不必一上来就买高档方案</text>
+
+    <!-- Arrows -->
+    <g stroke="#38bdf8" stroke-width="3" fill="none" marker-end="url(#arrow)">
+      <line x1="428" y1="325" x2="482" y2="325"/>
+      <line x1="914" y1="325" x2="968" y2="325"/>
+    </g>
+
+    <!-- Stage 1 -->
+    <g transform="translate(64 170)">
+      <rect width="360" height="315" rx="22" fill="#162436" stroke="#14b8a6" stroke-width="2"/>
+      <rect x="26" y="24" width="128" height="30" rx="15" fill="#115e59"/>
+      <text x="90" y="44" text-anchor="middle" fill="#99f6e4" font-size="14" font-weight="600">01 · 免费试水</text>
+      <text x="26" y="96" fill="#f8fafc" font-size="25" font-weight="700">Free 免费版</text>
+      <text x="26" y="132" fill="#5eead4" font-size="18" font-weight="600">0 元起步 · 基础配额每周刷新</text>
+      <line x1="26" y1="152" x2="334" y2="152" stroke="#1e3a4c" stroke-width="1.5"/>
+      <text x="26" y="188" fill="#cbd5e1" font-size="17">• 完整产品功能都能体验</text>
+      <text x="26" y="220" fill="#cbd5e1" font-size="16">• 含 Agent、内置浏览器与 Tab 补全</text>
+      <text x="26" y="252" fill="#cbd5e1" font-size="17">• 先在小仓库跑一两天验证顺手度</text>
+      <text x="26" y="286" fill="#94a3b8" font-size="15">确认需要更高配额与进阶模型再升级</text>
+    </g>
+
+    <!-- Stage 2 -->
+    <g transform="translate(490 170)">
+      <rect width="420" height="315" rx="22" fill="#172940" stroke="#38bdf8" stroke-width="2.5"/>
+      <rect x="26" y="24" width="152" height="30" rx="15" fill="#0369a1"/>
+      <text x="102" y="44" text-anchor="middle" fill="#e0f2fe" font-size="14" font-weight="600">02 · 新加坡区月付</text>
+      <text x="26" y="96" fill="#f8fafc" font-size="25" font-weight="700">Google AI Pro（新加坡）</text>
+      <text x="26" y="132" fill="#7dd3fc" font-size="20" font-weight="700">28.99 SGD / 月（约 150 人民币）</text>
+      <line x1="26" y1="152" x2="394" y2="152" stroke="#1e496b" stroke-width="1.5"/>
+      <text x="26" y="188" fill="#e2e8f0" font-size="17">• Google 账号与付款地区保持在新加坡</text>
+      <text x="26" y="220" fill="#e2e8f0" font-size="17">• Google 付款方式直接绑定银联卡</text>
+      <text x="26" y="252" fill="#e2e8f0" font-size="17">• 解锁更高阶模型与每 5 小时刷新配额</text>
+      <text x="26" y="286" fill="#94a3b8" font-size="15">实际入账金额按发卡行实时汇率结算</text>
+    </g>
+
+    <!-- Stage 3 -->
+    <g transform="translate(976 170)">
+      <rect width="360" height="315" rx="22" fill="#162436" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="26" y="24" width="144" height="30" rx="15" fill="#78350f"/>
+      <text x="98" y="44" text-anchor="middle" fill="#fde68a" font-size="14" font-weight="600">03 · 仅用一个月</text>
+      <text x="26" y="96" fill="#f8fafc" font-size="25" font-weight="700">取消自动续费</text>
+      <text x="26" y="132" fill="#fbbf24" font-size="18" font-weight="600">付完即关，避免次月误扣</text>
+      <line x1="26" y1="152" x2="334" y2="152" stroke="#3f3320" stroke-width="1.5"/>
+      <text x="26" y="188" fill="#cbd5e1" font-size="17">• 扣款完成后进订阅管理页面</text>
+      <text x="26" y="220" fill="#cbd5e1" font-size="17">• 立即取消下月自动续费</text>
+      <text x="26" y="252" fill="#cbd5e1" font-size="17">• 当期已付权益通常保留到周期结束</text>
+      <text x="26" y="286" fill="#94a3b8" font-size="15">最终权益期限以取消确认页提示为准</text>
+    </g>
+
+    <!-- Bottom troubleshooting tips -->
+    <g transform="translate(64 530)">
+      <rect width="620" height="128" rx="18" fill="#132132" stroke="#334155" stroke-width="1.8"/>
+      <text x="26" y="42" fill="#fbbf24" font-size="19" font-weight="700">排查 A：绑卡或结账被拒怎么办？</text>
+      <text x="26" y="76" fill="#cbd5e1" font-size="16">不要连续反复提交。先在发卡行 App 确认已开启境外线上支付</text>
+      <text x="26" y="104" fill="#94a3b8" font-size="16">与外币/订阅扣款权限，若卡种不支持再更换另一张卡尝试。</text>
+    </g>
+
+    <g transform="translate(716 530)">
+      <rect width="620" height="128" rx="18" fill="#132132" stroke="#334155" stroke-width="1.8"/>
+      <text x="26" y="42" fill="#67e8f9" font-size="19" font-weight="700">排查 B：扣款成功但额度没变化？</text>
+      <text x="26" y="76" fill="#cbd5e1" font-size="16">核对登录 Antigravity 的邮箱和开通 Google One 的是同一账号。</text>
+      <text x="26" y="104" fill="#94a3b8" font-size="16">确认一致后，在客户端彻底退出账号并重新登录刷新会话。</text>
+    </g>
+  </g>
+</svg>

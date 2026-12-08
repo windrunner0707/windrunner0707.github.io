@@ -9,6 +9,94 @@
     <lastBuildDate>Sun, 12 Jul 2026 13:49:20 +0800</lastBuildDate>
     <atom:link href="https://windrunner0707.tech/feed.xml" rel="self" type="application/rss+xml"></atom:link>
     <item>
+      <title>从零开始使用 Google Antigravity：账号地区排查、新加坡银联卡订阅与上手笔记</title>
+      <link>https://windrunner0707.tech/post/google-antigravity-getting-started/</link>
+      <guid isPermaLink="true">https://windrunner0707.tech/post/google-antigravity-getting-started/</guid>
+      <pubDate>Tue, 08 Dec 2026 08:55:00 +0800</pubDate>
+      <description><![CDATA[<p>想试用 Google Antigravity（中文圈常直接叫“反重力”），很多人卡住的第一步不是安装，也不是配置模型，而是刚登录就弹出一句「对不起，这个账号没有资格使用反重力」。过了账号这关，紧接着又会遇到怎么付订阅费的问题。</p>
+<p>这篇按实际从零上手的顺序，把账号地区排查、新加坡区银联卡按月订阅，以及安装后怎么开始用整理成一份操作笔记，最后补一点我自己对这套工具定位的看法。</p>
+<blockquote>
+<p>本文涉及的官方链接、产品形态和订阅价格按 2026 年 12 月公开信息整理。Google 的地区策略、配额规则和汇率随时可能调整，操作前以官方页面和结账页实际显示为准。文末的使用建议属于个人经验判断，不代表统一评测结论。</p>
+</blockquote>
+<!-- more -->
+<h2 id="heading">一、先查账号资格：处理“没有资格使用反重力”</h2>
+<p>打开 Antigravity 登录时，如果报错提示「对不起，这个账号没有资格使用反重力」，最常见的原因是当前 Google 账号的关联地区不在支持列表内。</p>
+<p>这里有个容易踩的坑：Antigravity 校验的不只是你此刻连的是哪个出口 IP，还会看这个 Google 账号本身绑定的国家或地区（以及账号类型，个人 <code>@gmail.com</code> 账号和 Google Workspace 企业账号走的不是同一套路径）。哪怕代理节点已经在支持地区，只要账号关联地区还停在不支持的区域，登录依然会被拦下来。</p>
+<p>排查和调整可以按顺序用下面这 4 个链接：</p>
+<ol>
+<li><strong>查看支持地区列表</strong>：打开 <a href="https://antigravity.google/docs/faq#what-is-google-antigravitys-geographical-availability">Google Antigravity 地区可用性说明</a>，确认你打算切换的目标地区（比如新加坡、美国）确实在支持名单里。</li>
+<li><strong>查看当前账号关联地区</strong>：登录目标 Google 账号后打开 <a href="https://policies.google.com/terms">Google 服务条款</a>，页面顶部会显示当前账号对应的国家或地区版本。如果这里显示的是不支持的地区，基本就能确定报错原因。</li>
+<li><strong>提交修改账号地区的申请</strong>：打开 <a href="https://policies.google.com/country-association-form">Google 国家/地区关联修改表单</a> 提交变更申请。操作这一步前，记得把网络代理切到 <strong>TUN 模式</strong>或<strong>全局模式</strong>，避免浏览器直连或分流导致识别出错。</li>
+<li><strong>核对当前出口节点地区</strong>：提交前后可以用 <a href="https://ping0.cc/ip">ping0.cc</a> 看一下当前出口 IP 的归属地区和网络状态，确认实际出口与你申请的目标地区一致。</li>
+</ol>
+<p><img src="https://windrunner0707.tech/post-images/antigravity-account-region-check.svg" alt="Google Antigravity 账号地区排查 4 步流程" /></p>
+<p>表单提交后一般不会立刻生效，需要等 Google 审核并完成账号信息同步。收到确认邮件或过一段时间后，可以回到第二步的 <a href="https://policies.google.com/terms">服务条款</a> 页面复查国家版本是否已经变过来，确认变了再重新登录 Antigravity。</p>
+<p>如果你在 Google Pay 里还挂着其他地区的旧付款资料，有时会干扰地区判定或后续付款，顺手核对一下付款资料里的国家设置会省不少麻烦。</p>
+<h2 id="heading-1">二、先试免费版，再决定要不要付费</h2>
+<p>账号能正常登录后，其实没必要一上来就掏钱。</p>
+<p>Google Antigravity 本身不单独卖一套独立会员，个人用户的配额直接挂在 Google AI / Google One 订阅下面。免费账号（Free）也能用到完整的基础产品功能，包括日常对话、Agent、内置浏览器、定时任务和 Tab 代码补全，只是模型范围偏基础，配额按周刷新。</p>
+<p>如果只是想看看它的交互习惯合不合胃口，先用免费额度在自己的小仓库里跑一两天就够了。确认用得顺手、觉得免费配额不够或者需要解锁更高阶模型和每 5 小时刷新的高配额时，再考虑升到 Google AI Pro。</p>
+<h3 id="-google---">用新加坡区 Google 账号 + 银联卡按月订阅</h3>
+<p>如果你准备开一个月深度体验，一条实测可行、也比较省心的路径是走新加坡区订阅：先把 Google 账号地区保持在新加坡，再在 Google 付款方式里绑定银联卡。新加坡区的 Google AI Pro 按月支付是 <strong>28.99 SGD</strong>，换算下来大约 <strong>150 人民币</strong>（实际入账金额以发卡行实时汇率为准）。</p>
+<p>如果只打算试用一个月，付完款直接进 Google One 或 Google 账号的订阅管理页面取消自动续费，省得下个月忘了又扣一笔。取消之后，当月已经付过费的权益通常会保留到本计费周期结束，具体以取消确认页显示为准。</p>
+<p><img src="https://windrunner0707.tech/post-images/antigravity-sg-unionpay-flow.svg" alt="从免费版试用到新加坡区银联卡按月订阅 Google AI Pro 的操作路径" /></p>
+<p>实际绑卡时有两件小事值得留意。第一，银联卡能不能顺利通过取决于具体发卡行和卡种，以及卡片是否开启了境外线上支付和外币/订阅类交易。如果结账失败，不要在页面上连续反复点提交，先检查手机银行里的境外交易开关，或者换一张卡。第二，如果扣款已经成功、但 Antigravity 里看到的还是基础额度，先确认登录 Antigravity 的邮箱和开通订阅的 Google 账号是同一个，必要时彻底退出账号再重新登录刷新会话。</p>
+<h2 id="heading-2">三、下载安装与几种入口怎么选</h2>
+<p>账号和配额准备好了，去 <a href="https://antigravity.google/download">Antigravity 官方下载页</a> 下载客户端即可，完整的官方步骤也可以随时对照 <a href="https://antigravity.google/docs/getting-started">Getting Started 文档</a>。</p>
+<p>第一次接触可能会有点疑惑：它既有编辑器，又有桌面端，还有命令行，到底该装哪个？它们底层共享同一套 Agent 能力，只是界面形态不同，挑一个最贴近你平时工作习惯的入口就行：</p>
+<table>
+<thead>
+<tr>
+<th>入口形态</th>
+<th>大致定位</th>
+<th>更适合的使用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Antigravity IDE</td>
+<td>基于 VS Code 的独立 AI 编辑器</td>
+<td>习惯边看源码边改代码，需要 Tab 补全、行内修改（<code>⌘+I</code> / <code>Ctrl+I</code>）和编辑器内 Diff 审阅</td>
+</tr>
+<tr>
+<td>Antigravity 2.0（桌面 App）</td>
+<td>独立于编辑器的桌面应用</td>
+<td>同时管理多个项目上的 Agent 任务、用 <code>/</code> 命令和 <code>@</code> 引用上下文、跑定时任务</td>
+</tr>
+<tr>
+<td>Antigravity CLI（<code>agy</code>）</td>
+<td>轻量终端工具</td>
+<td>习惯在终端里写代码，和 Codex CLI、Claude Code 类似的工作节奏</td>
+</tr>
+</tbody>
+</table>
+<p>刚上手不用全装。如果你平时重度用 VS Code，直接从 Antigravity IDE 开始切换成本最低；如果你已经习惯把任务交给 Agent 在后台跑、自己主要看方案和验收结果，Antigravity 2.0 桌面 App 会更清爽；偏爱终端就跑 <code>agy</code>（配置文件在 <code>~/.gemini/antigravity-cli/settings.json</code>）。</p>
+<h2 id="heading-3">四、上手前先调好权限，再跑通第一个小任务</h2>
+<p>装好软件后，别急着让 Agent 去改主力业务仓库。先花两分钟打开 Settings 看一眼权限边界，至少确认下面三项：</p>
+<ol>
+<li><strong>Terminal Sandbox（终端沙箱）</strong>：建议保持开启。Agent 执行 shell 命令时会被限制在沙箱内，默认只读写当前工作区，不容易误伤本机其他目录。</li>
+<li><strong>Tool Execution Policy（命令执行策略）</strong>：可以在沙箱内自动执行、每次确认、严格模式等档位之间切换。刚上手选沙箱内自动或逐条确认，熟悉它的行为习惯后再按需要放宽。</li>
+<li><strong>项目级覆盖设置</strong>：Antigravity 支持全局配置和项目级配置分开管理（包括工作区外文件访问、网络访问策略等）。对包含敏感配置或生产脚本的仓库，单独把权限收紧会更踏实。</li>
+</ol>
+<p>权限确认完，拿一个没有敏感数据的小项目跑通第一个小任务。我的习惯和之前用其他 coding agent 一样：</p>
+<ul>
+<li>先切一个临时分支，保证随时能 <code>git reset</code> 回退；</li>
+<li>第一条消息先让它只读不改，摸清项目结构、启动方式和测试命令；</li>
+<li>确认它没理解跑偏，再交给它一个边界清楚的小任务，比如补几条单元测试、修一个明确可复现的 bug，或者给某个函数做局部重构；</li>
+<li>复杂一点的改动，先走 Planning 流程看它的修改计划，同意方案后再放手让它改文件、跑检查；</li>
+<li>如果同一个项目要长期用，把仓库约定写进项目里的 <code>.agents/</code>（Rules、Skills 或 MCP 配置），省得每次新开对话都重复解释背景。</li>
+</ul>
+<p><img src="https://windrunner0707.tech/post-images/antigravity-surfaces-and-workflow.svg" alt="Google Antigravity 三种入口形态、安全权限边界与首次上手闭环" /></p>
+<h2 id="heading-4">五、我自己的几点看法</h2>
+<p>我之前在博客里整理过一套由 OpenCode、Codex 和 Claude Code 组成的工具链。把 Google Antigravity 放进同一套视角里看，它有几个比较明显的特点。</p>
+<p>好的一面是整合度高。以前要在不同工具之间凑齐编辑器补全、终端 Agent、子代理并行、内置浏览器验证、定时任务和 Skills/MCP 管理，往往得装一堆插件再自己做胶水配置。Antigravity 把这些能力收进了一套产品里，权限控制也给得比较细，日常在写代码和管 Agent 之间切换，少折腾不少配置。</p>
+<p>不那么省心的地方主要在门槛上。一是 Google 账号地区校验比单纯看代理 IP 的服务严得多，很多人的时间不是花在学工具，而是花在排查账号资格和换区；二是订阅绑定在 Google One 体系里，如果手头没有合适的卡或不想折腾海外付款，成本会比直接充国内模型 API 高一截。</p>
+<p>我的建议是别一上来就追最高档订阅，也没必要因为试新工具就把原有工作流全拆掉。先按前面 4 个链接把账号地区理顺，用免费额度跑一两个真实小任务；觉得顺手，再按新加坡区 28.99 SGD 开一个月 Google AI Pro 深入用一轮，开完顺手关掉续费。一个月跑下来，值不值得留在主力工作台里，基本就清楚了。</p>
+]]></description>
+      <category>人工智能</category>
+      <enclosure url="https://windrunner0707.tech/post-images/google-antigravity-getting-started.webp" length="0" type="image/webp"></enclosure>
+    </item>
+    <item>
       <title>函数式编程：一种优雅但不必迷信的编程方式</title>
       <link>https://windrunner0707.tech/post/functional-programming-pragmatic-view/</link>
       <guid isPermaLink="true">https://windrunner0707.tech/post/functional-programming-pragmatic-view/</guid>
@@ -331,6 +419,120 @@ SPA
       <enclosure url="https://windrunner0707.tech/post-images/ai-shi-dai-hou-duan-gong-cheng-shi-wei-shi-me-ying-gai-xue-xi-qian-duan.webp" length="0" type="image/webp"></enclosure>
     </item>
     <item>
+      <title>万智牌入门：从五色颜色轮到一张牌的想象力</title>
+      <link>https://windrunner0707.tech/post/mtg-basics-color-pie/</link>
+      <guid isPermaLink="true">https://windrunner0707.tech/post/mtg-basics-color-pie/</guid>
+      <pubDate>Sun, 06 Sep 2026 00:00:00 +0800</pubDate>
+      <description><![CDATA[<p>第一次听说《万智牌》（Magic: The Gathering，常简称 MTG）时，我以为它只是“有插画的集换式卡牌游戏”。真正翻过几张牌、看过牌面之间如何配合以后，才发现它最迷人的地方，是把规则、世界观和美术放进了同一套语言里：你既在计算资源和节奏，也像在挑选自己想成为的魔法师。</p>
+<p>如果你正好对卡牌游戏感兴趣，这篇文章想从我觉得最有新意的设计讲起，再给出两条不容易踩坑的入门路径。</p>
+<!-- more -->
+<h2 id="heading">五色颜色轮：不是配色，而是一套性格系统</h2>
+<p>万智牌将法术与生物的力量划分为白、蓝、黑、红、绿五种颜色。它们并不只是牌框的颜色，更各自代表一组价值观、做事方式和擅长的策略。于是，一张牌的效果往往在你读完之前，就已经能从颜色里猜到几分它的性格。</p>
+<table>
+<thead>
+<tr>
+<th>颜色</th>
+<th>常见信念</th>
+<th>牌桌上的感觉</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>白色</td>
+<td>秩序、群体、保护、公平</td>
+<td>建立防线、强化同伴、用规则限制对手</td>
+</tr>
+<tr>
+<td>蓝色</td>
+<td>知识、理性、变化、掌控</td>
+<td>抽牌、预知、反制，在关键时刻改写计划</td>
+</tr>
+<tr>
+<td>黑色</td>
+<td>野心、代价、个人意志、死亡</td>
+<td>用生命或资源交换力量，从墓地与牺牲中获利</td>
+</tr>
+<tr>
+<td>红色</td>
+<td>情感、自由、冲动、火焰</td>
+<td>快速进攻、直接伤害、让局面立刻沸腾</td>
+</tr>
+<tr>
+<td>绿色</td>
+<td>生命、自然、传统、成长</td>
+<td>加速资源、召唤巨大生物，用体型压过对手</td>
+</tr>
+</tbody>
+</table>
+<p>这套设计最妙的是，它没有把任何一种价值简单写成“善”或“恶”。白色的秩序可以是守护弱者，也可能变成僵化控制；黑色追求力量，既可能冷酷，也可能坦诚地承认欲望与代价。红色的冲动有时鲁莽，有时又是拒绝伪装的真诚。</p>
+<p>颜色之间还有天然的亲疏关系：相邻颜色更容易在理念上找到共同点，相对颜色则常常冲突。把两种或更多颜色放进同一套牌，像是在让几种处世哲学谈判。比如蓝白倾向于控制与秩序，红绿更愿意直接用生物和力量解决问题；黑绿则会把死亡看成生命循环的一部分。即使不熟悉规则，光从这些组合出发，也很容易记住不同套牌的气质。</p>
+<p><img src="https://windrunner0707.tech/post-images/wan-zhi-pai-color-pie.png" alt="万智牌五色颜色轮" /></p>
+<p><em>五色颜色轮示意图。图片来源：<a href="https://aetherhub.com/Article/How-To-Play-Magic-The-Gathering---Ultimate-Guide">AetherHub</a>。</em></p>
+<h2 id="heading-1">一张牌也是一扇世界的窗</h2>
+<p>万智牌的牌面美术并不只是“给效果配一张图”。它要在很小的画幅里，交代生物的种族、法术发生的瞬间、一个位面的风土，甚至角色正在面对的抉择。</p>
+<p>有些牌是宏大的：巨龙越过城墙、风暴吞没海面、军团在旷野集结；也有些画面特别克制：旅人站在异世界的街口，炼金师低头处理一支药剂，一只小小的精怪藏在树叶之间。很多时候，你还没理解卡牌文字，就已经从光线、构图和角色姿态感受到它属于哪个世界。</p>
+<p>这种美术与机制互相呼应的感觉很特别。绿色生物往往有繁茂、野性和重量感；蓝色法术则常带有水流、星空、实验室或幻象。它不是硬性的规定，但长期积累下来，会让一套牌拥有很完整的视觉记忆。对只想收藏或欣赏插画的人来说，单卡也完全可以是独立的小型艺术品。</p>
+<h3 id="heading-2">五色各挑一张：从牌面读出它的性格</h3>
+<p>下面这五张都是实际印刷过的卡牌。它们未必是每种颜色最强的代表，却很适合放在一起看：从天使、法术到精灵，画面与规则文字共同完成了角色塑造。</p>
+<div style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start;">
+  <figure style="width:150px; margin:0;">
+    <a href="https://scryfall.com/card/fdn/740/serra-angel" target="_blank" rel="noopener"><img src="https://windrunner0707.tech/post-images/mtg-serra-angel.jpg" alt="Serra Angel，白色卡牌" loading="lazy"></a>
+    <figcaption><strong>白：Serra Angel</strong><br>洁白的羽翼、庄严的盔甲与警戒异能，让“守护”变得一眼可见。</figcaption>
+  </figure>
+  <figure style="width:150px; margin:0;">
+    <a href="https://scryfall.com/card/dsc/114/counterspell" target="_blank" rel="noopener"><img src="https://windrunner0707.tech/post-images/mtg-counterspell.jpg" alt="Counterspell，蓝色卡牌" loading="lazy"></a>
+    <figcaption><strong>蓝：Counterspell</strong><br>只用两个字就取消一个法术，是蓝色“掌控与反应”的经典表达。</figcaption>
+  </figure>
+  <figure style="width:150px; margin:0;">
+    <a href="https://scryfall.com/card/cmm/150/demonic-tutor" target="_blank" rel="noopener"><img src="https://windrunner0707.tech/post-images/mtg-demonic-tutor.jpg" alt="Demonic Tutor，黑色卡牌" loading="lazy"></a>
+    <figcaption><strong>黑：Demonic Tutor</strong><br>以恶魔交易换取所求之物，把野心与代价写在同一张牌上。</figcaption>
+  </figure>
+  <figure style="width:150px; margin:0;">
+    <a href="https://scryfall.com/card/msc/806/lightning-bolt" target="_blank" rel="noopener"><img src="https://windrunner0707.tech/post-images/mtg-lightning-bolt.jpg" alt="Lightning Bolt，红色卡牌" loading="lazy"></a>
+    <figcaption><strong>红：Lightning Bolt</strong><br>闪电直击目标；直接、迅速而不讲道理，正是红色的节奏。</figcaption>
+  </figure>
+  <figure style="width:150px; margin:0;">
+    <a href="https://scryfall.com/card/fdn/227/llanowar-elves" target="_blank" rel="noopener"><img src="https://windrunner0707.tech/post-images/mtg-llanowar-elves.jpg" alt="Llanowar Elves，绿色卡牌" loading="lazy"></a>
+    <figcaption><strong>绿：Llanowar Elves</strong><br>小小的精灵连接自然与资源，为后续的大生物生长蓄力。</figcaption>
+  </figure>
+</div>
+<p><em>牌图与牌面资料由 <a href="https://scryfall.com/">Scryfall</a> 提供；万智牌及相关卡图版权归 Wizards of the Coast 所有。</em></p>
+<h2 id="-ip-">与热门 IP 联动，让熟悉的角色进入牌桌</h2>
+<p>近年的《Universes Beyond》系列让万智牌和许多热门 IP 产生联动。无论是《指环王》里的中土冒险、《战锤 40,000》的宇宙战争、《辐射》的废土，还是《最终幻想》等作品，都曾以万智牌的规则语言重新呈现。</p>
+<p>联动吸引人的地方不只是“角色上了卡”。设计师会尝试把原作最有辨识度的东西翻译成游戏机制：例如把远征、阵营、装备、同伴或宿命做成可互动的牌桌体验。熟悉原作的人能发现彩蛋；没接触过原作的人，也能借由一张卡进入一个新世界。</p>
+<p>当然，联动产品很容易让人产生“每套都想买”的冲动。把它们当作喜欢的主题或收藏方向会更轻松，不必把跟上所有产品当成入门门槛。</p>
+<h2 id="heading-3">新手先抓住三个概念就够了</h2>
+<p>万智牌的规则很深，但第一局并不需要背完。先理解下面三件事，已经足够开始玩：</p>
+<ol>
+<li><strong>地牌提供法术力。</strong> 大多数牌需要支付对应颜色的法术力才能使用，地牌通常就是资源来源。</li>
+<li><strong>生物会进攻与阻挡。</strong> 生物右下角的数字一般表示力量与防御力；进攻方宣告攻击，防守方选择是否阻挡。</li>
+<li><strong>每回合都在做取舍。</strong> 是先展开生物、留资源应对对手，还是把一张强力法术留到更合适的时机？这种取舍正是游戏的核心乐趣。</li>
+</ol>
+<p>先用现成套牌多打几局，比一开始钻进所有时序细节更有效。遇到规则问题再查，记忆会牢得多。</p>
+<h2 id="-mtga">入门怎么选：线上用 MTGA，线下从成套产品或单卡开始</h2>
+<h3 id="-mtg-arena-">想低成本熟悉规则：从 MTG Arena 开始</h3>
+<p>如果还不确定自己是否喜欢，最推荐先玩 <strong>MTG Arena（MTGA）</strong>。它会自动处理许多规则与结算，教程和对局也能帮助你很快理解回合流程、法术力与战斗。更重要的是，线上试错的成本低：你可以多换几种颜色和策略，不必一开始就为实体卡作大额投入。</p>
+<p><img src="https://windrunner0707.tech/post-images/mtg-arena-gameplay.jpg" alt="MTG Arena 对局界面" /></p>
+<p><em>MTG Arena 对局界面。图片来源：<a href="https://minireview.io/ccg/magic-the-gathering-arena">MiniReview</a>。</em></p>
+<p>刚入门时不必急着组“最强套牌”。先挑一套看起来顺眼、打法直观的预组或新手套牌，连续玩十几局，慢慢体会什么时候该铺场、什么时候该保留手牌。知道自己喜欢快攻、控制、大生物还是组合技之后，再投入资源会更准确。</p>
+<h3 id="heading-4">想和朋友线下休闲：优先买单卡或预组套牌</h3>
+<p>线下的乐趣和线上不同：洗牌的手感、桌面上逐渐铺开的画面、朋友围着一局牌讨论，都是实体卡难以替代的部分。</p>
+<p>如果目标是休闲玩，比较实用的做法有两种：</p>
+<ul>
+<li><strong>买现成预组套牌。</strong> 它能让你开盒就玩，牌之间已有基本配合，特别适合和朋友约一局、或尝试某个主题。多人休闲常见的指挥官预组也是很方便的入口。</li>
+<li><strong>直接买单卡来组牌。</strong> 当你已经知道喜欢的主题或卡表时，买单卡通常比反复开补充包更可控：预算花在真正会用到、也真正喜欢的牌上。</li>
+</ul>
+<p>补充包当然有拆卡的惊喜，也很适合轮抽、现开等玩法；但如果目的只是凑齐一副可玩的实体套牌，它并不是最高效的途径。和固定朋友群一起玩时，还可以先约好预算与强度范围，让每个人的体验更接近。</p>
+<p><img src="https://windrunner0707.tech/post-images/wan-zhi-pai-foundations-tabletop.jpg" alt="Magic Foundations 产品宣传图" /></p>
+<p><em>适合新手认识产品风格的 Foundations 宣传图。图片来源：<a href="https://bardsandcards.com/products/fri-12-6-2024-6-pm-friday-night-magic-foundations-draft">Bards &amp; Cards</a>。</em></p>
+<h2 id="heading-5">从一副喜欢的牌开始</h2>
+<p>万智牌有足够深的规则，让人花很多年研究；也有足够多的美术、世界观和主题，让人只把它当作一项轻松的爱好。无需一开始就记住所有系列、格式和术语。</p>
+<p>选一种让你有感觉的颜色，找一张愿意反复看的插画，或从喜欢的联动 IP 入门都可以。等你第一次发现两张牌恰好能形成漂亮配合，或者看到自己喜欢的角色在牌桌上完成一次戏剧性的逆转，就会明白它为什么能让这么多人一直玩下去。</p>
+]]></description>
+      <category>万智牌</category>
+      <enclosure url="https://windrunner0707.tech/post-images/wan-zhi-pai-foundations-cover.webp" length="0" type="image/webp"></enclosure>
+    </item>
+    <item>
       <title>银行在线开户流程架构设计：API-Led、状态机与异步风控</title>
       <link>https://windrunner0707.tech/post/bank-online-onboarding-architecture/</link>
       <guid isPermaLink="true">https://windrunner0707.tech/post/bank-online-onboarding-architecture/</guid>
@@ -616,120 +818,6 @@ public TransitionResult transition(TransitionCommand cmd) {
       <category>架构设计</category>
       <category>分布式系统</category>
       <enclosure url="https://windrunner0707.tech/post-images/yin-hang-zai-xian-kai-hu-liu-cheng-jia-gou-she-ji.webp" length="0" type="image/webp"></enclosure>
-    </item>
-    <item>
-      <title>万智牌入门：从五色颜色轮到一张牌的想象力</title>
-      <link>https://windrunner0707.tech/post/mtg-basics-color-pie/</link>
-      <guid isPermaLink="true">https://windrunner0707.tech/post/mtg-basics-color-pie/</guid>
-      <pubDate>Sun, 06 Sep 2026 00:00:00 +0800</pubDate>
-      <description><![CDATA[<p>第一次听说《万智牌》（Magic: The Gathering，常简称 MTG）时，我以为它只是“有插画的集换式卡牌游戏”。真正翻过几张牌、看过牌面之间如何配合以后，才发现它最迷人的地方，是把规则、世界观和美术放进了同一套语言里：你既在计算资源和节奏，也像在挑选自己想成为的魔法师。</p>
-<p>如果你正好对卡牌游戏感兴趣，这篇文章想从我觉得最有新意的设计讲起，再给出两条不容易踩坑的入门路径。</p>
-<!-- more -->
-<h2 id="heading">五色颜色轮：不是配色，而是一套性格系统</h2>
-<p>万智牌将法术与生物的力量划分为白、蓝、黑、红、绿五种颜色。它们并不只是牌框的颜色，更各自代表一组价值观、做事方式和擅长的策略。于是，一张牌的效果往往在你读完之前，就已经能从颜色里猜到几分它的性格。</p>
-<table>
-<thead>
-<tr>
-<th>颜色</th>
-<th>常见信念</th>
-<th>牌桌上的感觉</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>白色</td>
-<td>秩序、群体、保护、公平</td>
-<td>建立防线、强化同伴、用规则限制对手</td>
-</tr>
-<tr>
-<td>蓝色</td>
-<td>知识、理性、变化、掌控</td>
-<td>抽牌、预知、反制，在关键时刻改写计划</td>
-</tr>
-<tr>
-<td>黑色</td>
-<td>野心、代价、个人意志、死亡</td>
-<td>用生命或资源交换力量，从墓地与牺牲中获利</td>
-</tr>
-<tr>
-<td>红色</td>
-<td>情感、自由、冲动、火焰</td>
-<td>快速进攻、直接伤害、让局面立刻沸腾</td>
-</tr>
-<tr>
-<td>绿色</td>
-<td>生命、自然、传统、成长</td>
-<td>加速资源、召唤巨大生物，用体型压过对手</td>
-</tr>
-</tbody>
-</table>
-<p>这套设计最妙的是，它没有把任何一种价值简单写成“善”或“恶”。白色的秩序可以是守护弱者，也可能变成僵化控制；黑色追求力量，既可能冷酷，也可能坦诚地承认欲望与代价。红色的冲动有时鲁莽，有时又是拒绝伪装的真诚。</p>
-<p>颜色之间还有天然的亲疏关系：相邻颜色更容易在理念上找到共同点，相对颜色则常常冲突。把两种或更多颜色放进同一套牌，像是在让几种处世哲学谈判。比如蓝白倾向于控制与秩序，红绿更愿意直接用生物和力量解决问题；黑绿则会把死亡看成生命循环的一部分。即使不熟悉规则，光从这些组合出发，也很容易记住不同套牌的气质。</p>
-<p><img src="https://windrunner0707.tech/post-images/wan-zhi-pai-color-pie.png" alt="万智牌五色颜色轮" /></p>
-<p><em>五色颜色轮示意图。图片来源：<a href="https://aetherhub.com/Article/How-To-Play-Magic-The-Gathering---Ultimate-Guide">AetherHub</a>。</em></p>
-<h2 id="heading-1">一张牌也是一扇世界的窗</h2>
-<p>万智牌的牌面美术并不只是“给效果配一张图”。它要在很小的画幅里，交代生物的种族、法术发生的瞬间、一个位面的风土，甚至角色正在面对的抉择。</p>
-<p>有些牌是宏大的：巨龙越过城墙、风暴吞没海面、军团在旷野集结；也有些画面特别克制：旅人站在异世界的街口，炼金师低头处理一支药剂，一只小小的精怪藏在树叶之间。很多时候，你还没理解卡牌文字，就已经从光线、构图和角色姿态感受到它属于哪个世界。</p>
-<p>这种美术与机制互相呼应的感觉很特别。绿色生物往往有繁茂、野性和重量感；蓝色法术则常带有水流、星空、实验室或幻象。它不是硬性的规定，但长期积累下来，会让一套牌拥有很完整的视觉记忆。对只想收藏或欣赏插画的人来说，单卡也完全可以是独立的小型艺术品。</p>
-<h3 id="heading-2">五色各挑一张：从牌面读出它的性格</h3>
-<p>下面这五张都是实际印刷过的卡牌。它们未必是每种颜色最强的代表，却很适合放在一起看：从天使、法术到精灵，画面与规则文字共同完成了角色塑造。</p>
-<div style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start;">
-  <figure style="width:150px; margin:0;">
-    <a href="https://scryfall.com/card/fdn/740/serra-angel" target="_blank" rel="noopener"><img src="https://windrunner0707.tech/post-images/mtg-serra-angel.jpg" alt="Serra Angel，白色卡牌" loading="lazy"></a>
-    <figcaption><strong>白：Serra Angel</strong><br>洁白的羽翼、庄严的盔甲与警戒异能，让“守护”变得一眼可见。</figcaption>
-  </figure>
-  <figure style="width:150px; margin:0;">
-    <a href="https://scryfall.com/card/dsc/114/counterspell" target="_blank" rel="noopener"><img src="https://windrunner0707.tech/post-images/mtg-counterspell.jpg" alt="Counterspell，蓝色卡牌" loading="lazy"></a>
-    <figcaption><strong>蓝：Counterspell</strong><br>只用两个字就取消一个法术，是蓝色“掌控与反应”的经典表达。</figcaption>
-  </figure>
-  <figure style="width:150px; margin:0;">
-    <a href="https://scryfall.com/card/cmm/150/demonic-tutor" target="_blank" rel="noopener"><img src="https://windrunner0707.tech/post-images/mtg-demonic-tutor.jpg" alt="Demonic Tutor，黑色卡牌" loading="lazy"></a>
-    <figcaption><strong>黑：Demonic Tutor</strong><br>以恶魔交易换取所求之物，把野心与代价写在同一张牌上。</figcaption>
-  </figure>
-  <figure style="width:150px; margin:0;">
-    <a href="https://scryfall.com/card/msc/806/lightning-bolt" target="_blank" rel="noopener"><img src="https://windrunner0707.tech/post-images/mtg-lightning-bolt.jpg" alt="Lightning Bolt，红色卡牌" loading="lazy"></a>
-    <figcaption><strong>红：Lightning Bolt</strong><br>闪电直击目标；直接、迅速而不讲道理，正是红色的节奏。</figcaption>
-  </figure>
-  <figure style="width:150px; margin:0;">
-    <a href="https://scryfall.com/card/fdn/227/llanowar-elves" target="_blank" rel="noopener"><img src="https://windrunner0707.tech/post-images/mtg-llanowar-elves.jpg" alt="Llanowar Elves，绿色卡牌" loading="lazy"></a>
-    <figcaption><strong>绿：Llanowar Elves</strong><br>小小的精灵连接自然与资源，为后续的大生物生长蓄力。</figcaption>
-  </figure>
-</div>
-<p><em>牌图与牌面资料由 <a href="https://scryfall.com/">Scryfall</a> 提供；万智牌及相关卡图版权归 Wizards of the Coast 所有。</em></p>
-<h2 id="-ip-">与热门 IP 联动，让熟悉的角色进入牌桌</h2>
-<p>近年的《Universes Beyond》系列让万智牌和许多热门 IP 产生联动。无论是《指环王》里的中土冒险、《战锤 40,000》的宇宙战争、《辐射》的废土，还是《最终幻想》等作品，都曾以万智牌的规则语言重新呈现。</p>
-<p>联动吸引人的地方不只是“角色上了卡”。设计师会尝试把原作最有辨识度的东西翻译成游戏机制：例如把远征、阵营、装备、同伴或宿命做成可互动的牌桌体验。熟悉原作的人能发现彩蛋；没接触过原作的人，也能借由一张卡进入一个新世界。</p>
-<p>当然，联动产品很容易让人产生“每套都想买”的冲动。把它们当作喜欢的主题或收藏方向会更轻松，不必把跟上所有产品当成入门门槛。</p>
-<h2 id="heading-3">新手先抓住三个概念就够了</h2>
-<p>万智牌的规则很深，但第一局并不需要背完。先理解下面三件事，已经足够开始玩：</p>
-<ol>
-<li><strong>地牌提供法术力。</strong> 大多数牌需要支付对应颜色的法术力才能使用，地牌通常就是资源来源。</li>
-<li><strong>生物会进攻与阻挡。</strong> 生物右下角的数字一般表示力量与防御力；进攻方宣告攻击，防守方选择是否阻挡。</li>
-<li><strong>每回合都在做取舍。</strong> 是先展开生物、留资源应对对手，还是把一张强力法术留到更合适的时机？这种取舍正是游戏的核心乐趣。</li>
-</ol>
-<p>先用现成套牌多打几局，比一开始钻进所有时序细节更有效。遇到规则问题再查，记忆会牢得多。</p>
-<h2 id="-mtga">入门怎么选：线上用 MTGA，线下从成套产品或单卡开始</h2>
-<h3 id="-mtg-arena-">想低成本熟悉规则：从 MTG Arena 开始</h3>
-<p>如果还不确定自己是否喜欢，最推荐先玩 <strong>MTG Arena（MTGA）</strong>。它会自动处理许多规则与结算，教程和对局也能帮助你很快理解回合流程、法术力与战斗。更重要的是，线上试错的成本低：你可以多换几种颜色和策略，不必一开始就为实体卡作大额投入。</p>
-<p><img src="https://windrunner0707.tech/post-images/mtg-arena-gameplay.jpg" alt="MTG Arena 对局界面" /></p>
-<p><em>MTG Arena 对局界面。图片来源：<a href="https://minireview.io/ccg/magic-the-gathering-arena">MiniReview</a>。</em></p>
-<p>刚入门时不必急着组“最强套牌”。先挑一套看起来顺眼、打法直观的预组或新手套牌，连续玩十几局，慢慢体会什么时候该铺场、什么时候该保留手牌。知道自己喜欢快攻、控制、大生物还是组合技之后，再投入资源会更准确。</p>
-<h3 id="heading-4">想和朋友线下休闲：优先买单卡或预组套牌</h3>
-<p>线下的乐趣和线上不同：洗牌的手感、桌面上逐渐铺开的画面、朋友围着一局牌讨论，都是实体卡难以替代的部分。</p>
-<p>如果目标是休闲玩，比较实用的做法有两种：</p>
-<ul>
-<li><strong>买现成预组套牌。</strong> 它能让你开盒就玩，牌之间已有基本配合，特别适合和朋友约一局、或尝试某个主题。多人休闲常见的指挥官预组也是很方便的入口。</li>
-<li><strong>直接买单卡来组牌。</strong> 当你已经知道喜欢的主题或卡表时，买单卡通常比反复开补充包更可控：预算花在真正会用到、也真正喜欢的牌上。</li>
-</ul>
-<p>补充包当然有拆卡的惊喜，也很适合轮抽、现开等玩法；但如果目的只是凑齐一副可玩的实体套牌，它并不是最高效的途径。和固定朋友群一起玩时，还可以先约好预算与强度范围，让每个人的体验更接近。</p>
-<p><img src="https://windrunner0707.tech/post-images/wan-zhi-pai-foundations-tabletop.jpg" alt="Magic Foundations 产品宣传图" /></p>
-<p><em>适合新手认识产品风格的 Foundations 宣传图。图片来源：<a href="https://bardsandcards.com/products/fri-12-6-2024-6-pm-friday-night-magic-foundations-draft">Bards &amp; Cards</a>。</em></p>
-<h2 id="heading-5">从一副喜欢的牌开始</h2>
-<p>万智牌有足够深的规则，让人花很多年研究；也有足够多的美术、世界观和主题，让人只把它当作一项轻松的爱好。无需一开始就记住所有系列、格式和术语。</p>
-<p>选一种让你有感觉的颜色，找一张愿意反复看的插画，或从喜欢的联动 IP 入门都可以。等你第一次发现两张牌恰好能形成漂亮配合，或者看到自己喜欢的角色在牌桌上完成一次戏剧性的逆转，就会明白它为什么能让这么多人一直玩下去。</p>
-]]></description>
-      <category>万智牌</category>
-      <enclosure url="https://windrunner0707.tech/post-images/wan-zhi-pai-foundations-cover.webp" length="0" type="image/webp"></enclosure>
     </item>
     <item>
       <title>Vibe Coding 工具链实践：OpenCode、Codex、Claude Code 与 CC Switch</title>
@@ -1692,233 +1780,6 @@ WHERE stock_key = :stockKey
       <category>云原生</category>
       <category>架构设计</category>
       <enclosure url="https://windrunner0707.tech/post-images/jin-rong-xiang-mu-zhong-de-gitops-shi-jian-fu-pan-unsplash.webp" length="0" type="image/webp"></enclosure>
-    </item>
-    <item>
-      <title>面试八股文的实际应用：用绞杀者模式完成商品与库存微服务解耦</title>
-      <link>https://windrunner0707.tech/post/strangler-fig-microservice-decoupling/</link>
-      <guid isPermaLink="true">https://windrunner0707.tech/post/strangler-fig-microservice-decoupling/</guid>
-      <pubDate>Thu, 25 Dec 2025 00:00:00 +0800</pubDate>
-      <description><![CDATA[<p>很多面试题看起来像是在背概念：微服务为什么要独立数据库？<code>ThreadLocal</code> 有什么风险？AOP 适合解决什么问题？配置中心如何实现动态开关？同步调用和异步调用有什么区别？</p>
-<p>做系统改造时，这些“八股文”常常会在同一天出现。一个动态开关，背后可能同时牵出 <code>ThreadLocal</code>、AOP、配置中心、线程池和跨服务调用。</p>
-<p>本文以一次商品与库存微服务解耦为背景，复盘如何使用绞杀者模式、动态 Toggle、AOP、Apollo、<code>ThreadLocal</code> 和 HTTP 接口，在不中断线上业务的前提下，将共享数据库逐步改造成边界清晰的微服务架构。</p>
-<!-- more -->
-<h2 id="heading">一、项目背景：服务拆开了，数据库却没有拆开</h2>
-<p>系统中已经存在商品服务和库存服务。从部署形态上看，它们是两个微服务；但从数据层看，两个服务仍然访问同一个数据库，而且数据库中混杂了商品、库存等多个业务领域的数据表。</p>
-<p>这种架构属于“应用层拆分、数据层未拆分”。它在微服务改造初期很常见，但会留下几个问题：</p>
-<ul>
-<li>商品服务可以绕过库存服务，直接查询甚至修改库存表；</li>
-<li>库存服务也可能依赖商品领域的表结构；</li>
-<li>一方修改表结构，另一方可能被动受到影响；</li>
-<li>两个服务无法真正独立发布、扩容和演进；</li>
-<li>数据库成为隐藏的集成层，服务边界只停留在代码和部署层面。</li>
-</ul>
-<p>“微服务独享数据库”在这里有了很具体的目标：收回数据所有权。一个领域的数据由拥有该领域的服务管理，其他服务通过稳定契约访问。</p>
-<p>把表复制到另一个库还不够。改造后，库存数据由库存服务负责，商品服务只能通过 HTTP 接口获取，不再直接读取库存领域的数据。</p>
-<h2 id="heading-1">二、为什么不能一次性切换</h2>
-<p>最直接的方案是修改商品服务的代码，把原有数据库查询全部替换成库存服务 HTTP 调用，然后一次发布上线。</p>
-<p>但真实生产环境很少允许这样做。新接口可能存在字段映射错误、超时、容量不足或边界场景遗漏。一旦全量切换出现问题，影响的是所有流量；如果回滚还需要重新发版，故障恢复时间会被拉长。</p>
-<p>这正是绞杀者模式（Strangler Fig Pattern）的典型使用场景：保留旧能力，在外围逐步建立新能力，让流量分批迁移，确认稳定后再删除旧实现。</p>
-<p>在本项目中，两条链路并存：</p>
-<pre><code class="language-text">Toggle 关闭：业务接口 -&gt; 原有 DAO -&gt; 共享数据库
-Toggle 开启：业务接口 -&gt; HTTP Client -&gt; 库存服务 -&gt; 库存数据库
-</code></pre>
-<p>旧链路提供稳定基线和快速回退能力，新链路承载未来架构。Toggle 决定当前请求走哪条链路。</p>
-<p>这也是灰度发布相关八股文的实际含义：灰度不只是“先发一台机器”，还可以是在同一版本中保留两套实现，通过配置动态选择执行路径。</p>
-<h2 id="toggle-">三、Toggle 设计：把切换能力放在请求上下文中</h2>
-<p>项目使用 Apollo 管理动态配置。运维或研发人员可以在不重新发版的情况下修改开关，使指定接口在新旧链路之间切换。</p>
-<p>核心实现是一个枚举单例：</p>
-<pre><code class="language-java">public enum ToggleUtils {
-    INSTANCE;
-
-    private final ThreadLocal&lt;Boolean&gt; toggle = new ThreadLocal&lt;&gt;();
-
-    public void set(Boolean toggle) {
-        this.toggle.set(toggle);
-    }
-
-    public boolean isOn() {
-        return Boolean.TRUE.equals(toggle.get());
-    }
-
-    public void remove() {
-        toggle.remove();
-    }
-}
-</code></pre>
-<p>这里同时对应三个常见知识点。</p>
-<h3 id="1-">1. 为什么使用枚举单例</h3>
-<p>Toggle 工具类本身不需要保存多份实例。枚举单例写法简洁，并且由 JVM 保证实例唯一，天然避免反射和反序列化创建额外实例的问题。</p>
-<p>不过需要注意：单例只保证 <code>ToggleUtils</code> 实例唯一，并不代表所有请求共享同一个 Toggle 值。真正实现请求隔离的是内部的 <code>ThreadLocal</code>。</p>
-<h3 id="2--threadlocal">2. 为什么使用 ThreadLocal</h3>
-<p>一次请求会经过 Controller、Service、DAO 或 HTTP Client 等多层调用。如果在每一层方法参数中都增加 <code>boolean toggle</code>，会污染大量接口，而且很多中间方法只负责透传这个参数。</p>
-<p><code>ThreadLocal</code> 把 Toggle 值绑定到当前线程。入口处设置一次，同一线程中的下游代码便可随时读取，不需要逐层修改方法签名。</p>
-<p>它适合保存这类与单次请求相关、需要跨层传递的上下文信息，例如 traceId、租户 ID、用户信息和灰度标记。</p>
-<h3 id="3--remove">3. 为什么必须 remove</h3>
-<p>Web 容器通常使用线程池处理请求。请求结束后，工作线程不会销毁，而是回到线程池等待下一次复用。如果只调用 <code>set()</code> 而不调用 <code>remove()</code>，下一个请求可能读到上一个请求遗留的开关值，产生流量串线。</p>
-<p>对于 <code>ThreadLocal</code>，内存泄漏只是风险之一；在这个场景中，更危险的是业务上下文污染。因此必须在 <code>finally</code> 语义下清理。</p>
-<h2 id="aop">四、AOP：统一完成开关的读取与清理</h2>
-<p>如果每个接口都手工读取 Apollo 配置、写入 <code>ThreadLocal</code>，再在结束时清理，代码会重复且容易漏掉。项目使用注解和 AOP 统一处理这类横切逻辑。</p>
-<p>整体过程如下：</p>
-<pre><code class="language-text">请求进入
-  -&gt; AOP 根据注解取得当前接口的 URI
-  -&gt; 读取 Apollo 中该 URI 对应的 Toggle
-  -&gt; 写入 ThreadLocal
-  -&gt; 执行业务代码
-  -&gt; 根据 Toggle 选择 HTTP 或原数据库查询
-  -&gt; 请求结束后清理 ThreadLocal
-</code></pre>
-<p>示意代码如下：</p>
-<pre><code class="language-java">@Around(&quot;@annotation(toggleRoute)&quot;)
-public Object route(ProceedingJoinPoint point, ToggleRoute toggleRoute) throws Throwable {
-    boolean enabled = toggleService.isEnabled(toggleRoute.uri());
-    ToggleUtils.INSTANCE.set(enabled);
-    try {
-        return point.proceed();
-    } finally {
-        ToggleUtils.INSTANCE.remove();
-    }
-}
-</code></pre>
-<p>原设计使用 <code>@Before</code> 获取注解中的 URI，并在 <code>@After</code> 清理。实际编码时更推荐 <code>@Around + try/finally</code>，因为它能更直观地保证：无论业务正常返回还是抛出异常，清理逻辑都会执行。</p>
-<p>AOP 在这里不承载业务规则，只负责读取配置、建立上下文和释放上下文。这类逻辑横跨多个业务模块，却不属于某个具体领域，适合交给 AOP 处理。</p>
-<h2 id="threadlocal-">五、同步与异步：ThreadLocal 为什么会失效</h2>
-<p>同步调用中，请求的入口和下游逻辑通常在同一个线程执行，因此可以直接从 <code>ThreadLocal</code> 读取 Toggle：</p>
-<pre><code class="language-java">public StockInfo queryStock(String skuId) {
-    if (ToggleUtils.INSTANCE.isOn()) {
-        return inventoryClient.queryStock(skuId);
-    }
-    return legacyStockRepository.queryStock(skuId);
-}
-</code></pre>
-<p>但异步任务提交到线程池后，会切换到另一个线程。普通 <code>ThreadLocal</code> 的数据不会自动传播到新线程，所以异步线程中读取到的可能是 <code>null</code>，也可能在错误实现下读到线程池残留的旧值。</p>
-<p>更稳妥的处理方式是：在进入异步线程之前，从当前线程取出 Toggle，然后显式作为参数向下传递。</p>
-<pre><code class="language-java">boolean toggle = ToggleUtils.INSTANCE.isOn();
-
-executor.execute(() -&gt; {
-    if (toggle) {
-        inventoryClient.refreshStock();
-    } else {
-        legacyStockRepository.refreshStock();
-    }
-});
-</code></pre>
-<p>显式传参虽然朴素，却最容易理解和验证。若系统中有大量上下文需要在线程池间传播，也可以使用任务装饰器统一复制和清理上下文，但仍要避免直接依赖 <code>InheritableThreadLocal</code>：线程池中的线程通常早已创建，它并不能可靠解决线程复用下的上下文传递问题。</p>
-<h2 id="-http-">六、从本地查询变成 HTTP 调用，代价不只是多了一次网络请求</h2>
-<p>Toggle 开启后，原来的进程内数据库查询变成跨服务 HTTP 调用。数据库解耦带来了更清晰的领域边界，也引入了分布式系统的新问题。</p>
-<h3 id="1--1">1. 超时</h3>
-<p>HTTP Client 必须设置连接超时和读取超时。没有超时的远程调用可能长期占用业务线程，最终拖垮商品服务的线程池。</p>
-<p>超时时间不能简单设置得越长越好。它需要小于上游请求的剩余时间预算，并为重试、降级和响应返回预留空间。</p>
-<h3 id="2-">2. 重试与幂等</h3>
-<p>查询接口通常可以在有限次数内重试，但应只对超时、连接失败等瞬时故障重试，不能对所有异常无差别重试。否则库存服务故障时，重试会放大流量，形成重试风暴。</p>
-<p>如果未来迁移写接口，还必须考虑幂等键、重复请求和“请求已成功但响应丢失”等问题。读接口的切换只是解耦的第一步。</p>
-<h3 id="3-">3. 熔断、隔离与降级</h3>
-<p>库存服务异常时，商品服务不能无限等待。应通过线程池或信号量隔离、熔断和限流控制故障范围。</p>
-<p>是否允许 Toggle 自动回退到旧数据库，需要谨慎决定。自动回退可以提高可用性，但也可能掩盖新旧数据不一致，并让已经计划下线的数据库依赖长期存在。更稳妥的做法是明确降级策略，并记录每一次回退。</p>
-<h3 id="4-">4. 接口契约</h3>
-<p>共享数据库时，调用方依赖的是表结构；改成 HTTP 后，依赖变成 API 契约。库存服务应返回稳定的领域模型，而不是把数据库字段原样暴露出去。</p>
-<p>接口需要明确字段语义、空值规则、错误码、版本兼容策略和分页方式。否则只是把“表耦合”替换成“接口耦合”。</p>
-<h2 id="heading-2">七、如何安全地完成灰度切换</h2>
-<p>有了 Toggle，并不等于迁移就安全了。完整的切换过程还需要可观测、可验证和可回滚。</p>
-<h3 id="heading-3">阶段一：建立新链路，但默认关闭</h3>
-<p>先完成库存服务接口和商品服务 HTTP Client，上线时保持 Toggle 关闭。此时线上仍走旧数据库，主要验证代码发布没有副作用。</p>
-<h3 id="heading-4">阶段二：影子读与结果比对</h3>
-<p>在条件允许时，可以仍以旧链路结果为准，同时异步调用新链路，把两边的结果进行比对，但不影响用户响应。</p>
-<p>比对时不能只比较整个 JSON 是否完全相同，还要区分：</p>
-<ul>
-<li>真正的数据不一致；</li>
-<li>字段默认值或排序差异；</li>
-<li>新旧链路读取时间不同造成的短暂差异；</li>
-<li>接口转换逻辑造成的精度、单位或空值差异。</li>
-</ul>
-<h3 id="heading-5">阶段三：小流量开启</h3>
-<p>按接口、租户、门店、用户哈希或机器维度逐步放量。Apollo 负责动态配置，Toggle 负责请求级路由。</p>
-<p>重点观察新旧链路的请求量、成功率、P95/P99 延迟、超时率、错误码分布、线程池队列、连接池使用率以及结果差异率。</p>
-<h3 id="heading-6">阶段四：全量切换并保留观察期</h3>
-<p>新链路全量运行后，旧链路暂时保留，但不再承接正常流量。观察期内如果出现严重问题，可以快速关闭 Toggle 回退。</p>
-<h3 id="heading-7">阶段五：删除旧链路</h3>
-<p>绞杀式重构的终点不是 Toggle 永久存在。确认新链路稳定后，应删除旧 DAO、共享库账号、相关配置和双路判断代码。</p>
-<p>只有撤销商品服务对库存表的数据库权限，数据所有权才算真正收回。否则旧路径虽然不再使用，架构耦合依然存在。</p>
-<p><img src="https://windrunner0707.tech/post-images/strangler-migration-phases.svg" alt="通过请求级 Toggle 在共享数据库旧链路与库存 HTTP API 新链路之间灰度迁移" /></p>
-<p><em>图：绞杀者迁移用开关控制风险，但终点必须是删除旧路径，而不是永久维护双路逻辑。</em></p>
-<h2 id="heading-8">八、这个项目把哪些“八股文”串了起来</h2>
-<p>回看整个项目，会发现多个面试知识点都对应着真实的工程决策：</p>
-<table>
-<thead>
-<tr>
-<th>八股知识点</th>
-<th>项目中的实际作用</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>微服务独立数据库</td>
-<td>明确商品与库存的数据所有权，避免跨领域直接操作表</td>
-</tr>
-<tr>
-<td>DDD / 限界上下文</td>
-<td>判断哪些表、模型和能力属于商品领域，哪些属于库存领域</td>
-</tr>
-<tr>
-<td>绞杀者模式</td>
-<td>保留旧链路并逐步迁移流量，降低一次性重构风险</td>
-</tr>
-<tr>
-<td>配置中心 Apollo</td>
-<td>动态管理开关，无需发版即可放量或回滚</td>
-</tr>
-<tr>
-<td>AOP</td>
-<td>统一读取接口配置、建立和清理请求上下文</td>
-</tr>
-<tr>
-<td>单例模式</td>
-<td>提供全局唯一的 Toggle 上下文管理入口</td>
-</tr>
-<tr>
-<td>ThreadLocal</td>
-<td>在同步调用链中传递请求级灰度标记</td>
-</tr>
-<tr>
-<td>线程池与异步编程</td>
-<td>解释上下文为何丢失，并决定显式传参或统一包装任务</td>
-</tr>
-<tr>
-<td>HTTP / RPC 治理</td>
-<td>处理超时、重试、熔断、隔离、限流和接口契约</td>
-</tr>
-<tr>
-<td>灰度发布</td>
-<td>小流量验证新链路，用指标决定是否继续放量</td>
-</tr>
-<tr>
-<td>可观测性</td>
-<td>用日志、指标和链路追踪证明新链路是否可靠</td>
-</tr>
-</tbody>
-</table>
-<p>我后来学这类知识时，会顺手多问三句：它解决什么工程问题？适用边界在哪里？用上以后又会引入什么麻烦？能回答这三句，比背一个标准答案有用。</p>
-<h2 id="heading-9">九、容易踩的坑</h2>
-<p>下面这些坑，有的在项目中真的遇到过，有的是上线前反复检查才避开的：</p>
-<ol>
-<li><strong>把 Toggle 当成永久架构。</strong> Toggle 是迁移脚手架，不是最终业务模型。长期保留会让测试组合成倍增加。</li>
-<li><strong>只切代码，不收数据库权限。</strong> 调用方仍有权限直连领域表，就无法阻止未来再次产生耦合。</li>
-<li><strong>ThreadLocal 未清理。</strong> 在线程池环境中会造成请求上下文串线，必须在 <code>finally</code> 中 <code>remove()</code>。</li>
-<li><strong>异步任务直接读取 ThreadLocal。</strong> 切换线程后上下文不会可靠继承，应在提交任务前捕获并显式传递。</li>
-<li><strong>无条件自动回退。</strong> 回退可能提高可用性，也可能隐藏数据问题；必须监控并限制。</li>
-<li><strong>只看成功率，不看数据正确性。</strong> HTTP 200 不代表库存结果正确，新旧结果比对是迁移期间的重要证据。</li>
-<li><strong>全量后立即删除旧链路。</strong> 应先经过稳定观察期，但也要为最终删除设定明确日期和验收条件。</li>
-</ol>
-<h2 id="heading-10">改造结束以后</h2>
-<p>商品与库存解耦从拆数据库开始，最后却动到了数据所有权、服务边界和调用关系。</p>
-<p>绞杀者模式解决迁移节奏问题，Apollo 和 Toggle 提供动态放量与回滚能力，AOP 负责统一建立请求上下文，<code>ThreadLocal</code> 负责同步链路中的上下文传递，显式参数解决异步线程切换，而超时、重试、熔断和可观测性则为新的 HTTP 链路兜底。</p>
-<p>这些知识点拆开看很像面试题，在项目里却会纠缠在一起。微服务边界决定迁移目标，Toggle 和 Apollo 控制节奏，AOP 与 <code>ThreadLocal</code> 处理请求上下文，新增的 HTTP 链路又带来超时和重试。</p>
-<p>当新链路稳定后，最容易被拖延的反而是最后一步：删除 Toggle、旧 DAO 和共享库权限。不做这一步，前面的改造只是又多了一条路。</p>
-]]></description>
-      <category>面试八股文</category>
-      <category>Java</category>
-      <category>微服务</category>
-      <category>架构设计</category>
-      <enclosure url="https://windrunner0707.tech/post-images/mian-shi-ba-gu-wen-de-shi-ji-ying-yong-wei-fu-wu-jiao-sha-shi-jie-ou.jpg" length="0" type="image/jpeg"></enclosure>
     </item>
   </channel>
 </rss>

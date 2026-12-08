@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="t d">
+  <title id="t">Google Antigravity 入口形态、权限边界与首次上手闭环</title>
+  <desc id="d">展示 Antigravity IDE、Antigravity 2.0 桌面 App 和 agy CLI 三种入口共享沙箱与权限控制，以及切分支、只读摸底、Planning 审方案和小任务验收的四步上手流程。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#112938"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0 0 L9 3.5 L0 7 Z" fill="#67e8f9"/>
+    </marker>
+    <marker id="arrow-muted" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0 0 L8 3.5 L0 7 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="760" rx="28" fill="url(#bg)"/>
+
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif">
+    <text x="64" y="76" fill="#f8fafc" font-size="34" font-weight="700">入口选择、安全边界与最小上手闭环</text>
+    <text x="64" y="114" fill="#94a3b8" font-size="19">不用把三种客户端一次全装：挑一个顺手的入口，配好沙箱权限，再从小任务跑起</text>
+
+    <!-- Top row: 3 surfaces -->
+    <g transform="translate(64 156)">
+      <rect width="396" height="162" rx="20" fill="#162438" stroke="#2d6077" stroke-width="2"/>
+      <text x="26" y="46" fill="#67e8f9" font-size="23" font-weight="700">Antigravity IDE</text>
+      <text x="26" y="82" fill="#e2e8f0" font-size="17">基于 VS Code 的独立 AI 编辑器</text>
+      <text x="26" y="112" fill="#94a3b8" font-size="16">Tab 补全 · ⌘+I 行内修改 · 可视化 Diff</text>
+      <text x="26" y="140" fill="#7dd3fc" font-size="14">适合：习惯边看源码边改代码</text>
+    </g>
+
+    <g transform="translate(502 156)">
+      <rect width="396" height="162" rx="20" fill="#162438" stroke="#38bdf8" stroke-width="2"/>
+      <text x="26" y="46" fill="#38bdf8" font-size="22" font-weight="700">Antigravity 2.0 桌面 App</text>
+      <text x="26" y="82" fill="#e2e8f0" font-size="17">独立于编辑器的多任务 Agent 工作台</text>
+      <text x="26" y="112" fill="#94a3b8" font-size="16">/ 斜杠命令 · @ 引用上下文 · 定时任务</text>
+      <text x="26" y="140" fill="#7dd3fc" font-size="14">适合：并行管理多项目任务与验收</text>
+    </g>
+
+    <g transform="translate(940 156)">
+      <rect width="396" height="162" rx="20" fill="#162438" stroke="#2d6077" stroke-width="2"/>
+      <text x="26" y="46" fill="#67e8f9" font-size="23" font-weight="700">Antigravity CLI（agy）</text>
+      <text x="26" y="82" fill="#e2e8f0" font-size="17">轻量终端命令行界面</text>
+      <text x="26" y="112" fill="#94a3b8" font-size="16">运行 agy 启动 · settings.json 配置</text>
+      <text x="26" y="140" fill="#7dd3fc" font-size="14">适合：偏爱命令行与终端工作流</text>
+    </g>
+
+    <!-- Downward connectors to middle layer -->
+    <g stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrow-muted)">
+      <line x1="262" y1="318" x2="262" y2="366"/>
+      <line x1="700" y1="318" x2="700" y2="366"/>
+      <line x1="1138" y1="318" x2="1138" y2="366"/>
+    </g>
+
+    <!-- Middle layer: Safety & Customization -->
+    <g transform="translate(64 374)">
+      <rect width="1272" height="114" rx="20" fill="#132234" stroke="#f59e0b" stroke-width="2"/>
+      <text x="28" y="42" fill="#fbbf24" font-size="19" font-weight="700">上手前先确认：共享权限边界与项目约定（Settings &amp; .agents/）</text>
+
+      <rect x="28" y="58" width="388" height="38" rx="10" fill="#0f172a" stroke="#334155"/>
+      <text x="44" y="82" fill="#e2e8f0" font-size="15">1. 开启 Terminal Sandbox，限制本机读写范围</text>
+
+      <rect x="442" y="58" width="388" height="38" rx="10" fill="#0f172a" stroke="#334155"/>
+      <text x="458" y="82" fill="#e2e8f0" font-size="15">2. 命令执行策略先选沙箱自动或逐条确认</text>
+
+      <rect x="856" y="58" width="388" height="38" rx="10" fill="#0f172a" stroke="#334155"/>
+      <text x="872" y="82" fill="#e2e8f0" font-size="15">3. 用 .agents/ 沉淀 Rules、Skills 与 MCP</text>
+    </g>
+
+    <!-- Downward arrow to bottom workflow -->
+    <line x1="700" y1="488" x2="700" y2="534" stroke="#67e8f9" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <!-- Bottom row: 4-step minimal loop -->
+    <g stroke="#67e8f9" stroke-width="3" fill="none" marker-end="url(#arrow)">
+      <line x1="350" y1="622" x2="386" y2="622"/>
+      <line x1="680" y1="622" x2="716" y2="622"/>
+      <line x1="1010" y1="622" x2="1046" y2="622"/>
+    </g>
+
+    <g transform="translate(64 544)">
+      <rect width="282" height="156" rx="18" fill="#162436" stroke="#14b8a6" stroke-width="2"/>
+      <text x="24" y="42" fill="#5eead4" font-size="15" font-weight="700">第 1 步</text>
+      <text x="24" y="76" fill="#f8fafc" font-size="22" font-weight="700">切临时分支</text>
+      <text x="24" y="110" fill="#cbd5e1" font-size="16">挑无敏感数据的小仓库</text>
+      <text x="24" y="136" fill="#94a3b8" font-size="15">保证随时可以 git reset</text>
+    </g>
+
+    <g transform="translate(394 544)">
+      <rect width="282" height="156" rx="18" fill="#162436" stroke="#14b8a6" stroke-width="2"/>
+      <text x="24" y="42" fill="#5eead4" font-size="15" font-weight="700">第 2 步</text>
+      <text x="24" y="76" fill="#f8fafc" font-size="22" font-weight="700">先只读摸底</text>
+      <text x="24" y="110" fill="#cbd5e1" font-size="16">第一轮只读不改文件</text>
+      <text x="24" y="136" fill="#94a3b8" font-size="15">说出结构、启动与测试命令</text>
+    </g>
+
+    <g transform="translate(724 544)">
+      <rect width="282" height="156" rx="18" fill="#162436" stroke="#14b8a6" stroke-width="2"/>
+      <text x="24" y="42" fill="#5eead4" font-size="15" font-weight="700">第 3 步</text>
+      <text x="24" y="76" fill="#f8fafc" font-size="22" font-weight="700">Planning 审方案</text>
+      <text x="24" y="110" fill="#cbd5e1" font-size="16">复杂改动先看修改计划</text>
+      <text x="24" y="136" fill="#94a3b8" font-size="15">确认边界没跑偏再执行</text>
+    </g>
+
+    <g transform="translate(1054 544)">
+      <rect width="282" height="156" rx="18" fill="#162436" stroke="#14b8a6" stroke-width="2"/>
+      <text x="24" y="42" fill="#5eead4" font-size="15" font-weight="700">第 4 步</text>
+      <text x="24" y="76" fill="#f8fafc" font-size="22" font-weight="700">小任务验收</text>
+      <text x="24" y="110" fill="#cbd5e1" font-size="16">补单测、修 Bug 或局部重构</text>
+      <text x="24" y="136" fill="#94a3b8" font-size="15">核对 Diff 并复跑测试检查</text>
+    </g>
+  </g>
+</svg>

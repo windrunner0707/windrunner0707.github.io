@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720" role="img" aria-labelledby="t d">
+  <title id="t">Google Antigravity 账号地区排查 4 步流程</title>
+  <desc id="d">处理账号没有资格使用反重力报错的 4 个步骤：查支持地区、查服务条款国家版本、开 TUN 或全局提交改区表单、核对节点 IP 地区，并在审核同步后复查重登。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#102a3c"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0 0 L9 3.5 L0 7 Z" fill="#67e8f9"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="720" rx="28" fill="url(#bg)"/>
+
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif">
+    <text x="64" y="78" fill="#f8fafc" font-size="34" font-weight="700">账号资格排查：4 步处理「没有资格使用反重力」</text>
+    <text x="64" y="118" fill="#94a3b8" font-size="19">Antigravity 会核对 Google 账号本身绑定的国家/地区，光切换代理节点往往不够</text>
+
+    <!-- Arrows between steps -->
+    <g stroke="#67e8f9" stroke-width="3" fill="none" marker-end="url(#arrow)">
+      <line x1="350" y1="325" x2="386" y2="325"/>
+      <line x1="680" y1="325" x2="716" y2="325"/>
+      <line x1="1010" y1="325" x2="1046" y2="325"/>
+    </g>
+
+    <!-- Step 1 -->
+    <g transform="translate(64 170)">
+      <rect width="282" height="310" rx="22" fill="#162235" stroke="#2d5a7b" stroke-width="2"/>
+      <rect x="24" y="24" width="90" height="30" rx="15" fill="#164e63"/>
+      <text x="69" y="44" text-anchor="middle" fill="#67e8f9" font-size="14" font-weight="600">STEP 01</text>
+      <text x="24" y="92" fill="#f8fafc" font-size="24" font-weight="700">查支持地区</text>
+      <text x="24" y="132" fill="#cbd5e1" font-size="17">先对照官方 FAQ 列表</text>
+      <text x="24" y="160" fill="#cbd5e1" font-size="17">确认打算使用的目标地区</text>
+      <text x="24" y="188" fill="#cbd5e1" font-size="17">（如新加坡、美国）在名单内</text>
+      <rect x="20" y="232" width="242" height="54" rx="12" fill="#0f172a" stroke="#1e3a5f"/>
+      <text x="34" y="255" fill="#7dd3fc" font-size="13" font-family="ui-monospace, SFMono-Regular, monospace">antigravity.google</text>
+      <text x="34" y="275" fill="#94a3b8" font-size="12" font-family="ui-monospace, SFMono-Regular, monospace">/docs/faq#geographical...</text>
+    </g>
+
+    <!-- Step 2 -->
+    <g transform="translate(394 170)">
+      <rect width="282" height="310" rx="22" fill="#162235" stroke="#2d5a7b" stroke-width="2"/>
+      <rect x="24" y="24" width="90" height="30" rx="15" fill="#164e63"/>
+      <text x="69" y="44" text-anchor="middle" fill="#67e8f9" font-size="14" font-weight="600">STEP 02</text>
+      <text x="24" y="92" fill="#f8fafc" font-size="24" font-weight="700">查账号关联地区</text>
+      <text x="24" y="132" fill="#cbd5e1" font-size="17">登录账号打开服务条款页</text>
+      <text x="24" y="160" fill="#cbd5e1" font-size="17">看顶部显示的国家/地区版本</text>
+      <text x="24" y="188" fill="#cbd5e1" font-size="17">确认是否落在不支持区域</text>
+      <rect x="20" y="232" width="242" height="54" rx="12" fill="#0f172a" stroke="#1e3a5f"/>
+      <text x="34" y="255" fill="#7dd3fc" font-size="13" font-family="ui-monospace, SFMono-Regular, monospace">policies.google.com</text>
+      <text x="34" y="275" fill="#94a3b8" font-size="12" font-family="ui-monospace, SFMono-Regular, monospace">/terms</text>
+    </g>
+
+    <!-- Step 3 -->
+    <g transform="translate(724 170)">
+      <rect width="282" height="310" rx="22" fill="#18273d" stroke="#38bdf8" stroke-width="2.5"/>
+      <rect x="24" y="24" width="90" height="30" rx="15" fill="#0369a1"/>
+      <text x="69" y="44" text-anchor="middle" fill="#e0f2fe" font-size="14" font-weight="600">STEP 03</text>
+      <rect x="124" y="24" width="134" height="30" rx="15" fill="#78350f"/>
+      <text x="191" y="44" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="600">开 TUN / 全局</text>
+      <text x="24" y="92" fill="#f8fafc" font-size="24" font-weight="700">提交改区表单</text>
+      <text x="24" y="132" fill="#e2e8f0" font-size="17">先切到 TUN 或全局代理模式</text>
+      <text x="24" y="160" fill="#e2e8f0" font-size="17">提交国家/地区关联修改申请</text>
+      <text x="24" y="188" fill="#e2e8f0" font-size="17">避免浏览器分流导致识别错位</text>
+      <rect x="20" y="232" width="242" height="54" rx="12" fill="#0f172a" stroke="#0284c7"/>
+      <text x="34" y="255" fill="#7dd3fc" font-size="13" font-family="ui-monospace, SFMono-Regular, monospace">policies.google.com</text>
+      <text x="34" y="275" fill="#94a3b8" font-size="12" font-family="ui-monospace, SFMono-Regular, monospace">/country-association-form</text>
+    </g>
+
+    <!-- Step 4 -->
+    <g transform="translate(1054 170)">
+      <rect width="282" height="310" rx="22" fill="#162235" stroke="#2d5a7b" stroke-width="2"/>
+      <rect x="24" y="24" width="90" height="30" rx="15" fill="#164e63"/>
+      <text x="69" y="44" text-anchor="middle" fill="#67e8f9" font-size="14" font-weight="600">STEP 04</text>
+      <text x="24" y="92" fill="#f8fafc" font-size="24" font-weight="700">查节点出口地区</text>
+      <text x="24" y="132" fill="#cbd5e1" font-size="17">查看当前出口 IP 归属地区</text>
+      <text x="24" y="160" fill="#cbd5e1" font-size="17">确认网络出口与申请目标一致</text>
+      <text x="24" y="188" fill="#cbd5e1" font-size="17">提交前后都建议核对一次</text>
+      <rect x="20" y="232" width="242" height="54" rx="12" fill="#0f172a" stroke="#1e3a5f"/>
+      <text x="34" y="255" fill="#7dd3fc" font-size="13" font-family="ui-monospace, SFMono-Regular, monospace">ping0.cc</text>
+      <text x="34" y="275" fill="#94a3b8" font-size="12" font-family="ui-monospace, SFMono-Regular, monospace">/ip</text>
+    </g>
+
+    <!-- Bottom verification bar -->
+    <g transform="translate(64 530)">
+      <rect width="1272" height="128" rx="20" fill="#132234" stroke="#334155" stroke-width="2"/>
+      <rect x="28" y="26" width="126" height="32" rx="16" fill="#0f766e"/>
+      <text x="91" y="47" text-anchor="middle" fill="#ccfbf1" font-size="15" font-weight="600">提交后复查</text>
+      <text x="174" y="48" fill="#f8fafc" font-size="20" font-weight="600">审核通过并同步后，再重新登录 Antigravity</text>
+      <text x="28" y="84" fill="#cbd5e1" font-size="17">1. 回到 policies.google.com/terms 确认国家版本已经变更，一般不会在提交瞬间生效</text>
+      <text x="28" y="112" fill="#94a3b8" font-size="16">2. 顺手检查 Google Pay 里是否还挂着不支持地区的旧付款资料，以及确认使用的是个人 @gmail.com 账号</text>
+    </g>
+  </g>
+</svg>
